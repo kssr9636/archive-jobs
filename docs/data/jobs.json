@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29 14:03",
+  "updated_at": "2026-11-30 07:50",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -10,43 +10,6 @@
     "한국관광공사"
   ],
   "jobs": [
-    {
-      "category": [
-        "청년인턴"
-      ],
-      "id": "alio-307291",
-      "source": "잡알리오",
-      "org": "공간정보산업진흥원",
-      "title": "공간정보산업진흥원 청년인턴 채용 공고",
-      "hire_type": "청년인턴(체험형)",
-      "status": "모집중",
-      "region": "경기",
-      "headcount": 6,
-      "start": "2026-11-20",
-      "end": "2026-11-29",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55617836&view_type=etc&ref=recruit_manage",
-      "first_seen": "2026-11-21",
-      "focus": false
-    },
-    {
-      "category": [
-        "청년인턴"
-      ],
-      "id": "nara-400196",
-      "source": "나라일터",
-      "org": "공간정보산업진흥원",
-      "title": "2026년 공간정보산업진흥원 청년인턴 채용 공고",
-      "hire_type": "공공기관",
-      "status": "",
-      "region": "경기",
-      "headcount": "",
-      "start": "2026-11-20",
-      "end": "2026-11-29",
-      "note": "",
-      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400196&searchJobsecode=020&menuNo=401&selMenuNo=400",
-      "first_seen": "2026-11-21",
-      "focus": false
-    },
     {
       "category": [
         "문화재단"
@@ -1416,7 +1379,7 @@
       "org": "목포문화재단",
       "title": "목포시립도서관 개관시간연장사업 기간제근로자 채용 공고",
       "hire_type": "기간제",
-      "status": "모집예정",
+      "status": "모집중",
       "region": "전남광주통합특별시",
       "headcount": "4",
       "start": "2026-11-30",
@@ -1784,24 +1747,6 @@
       "category": [
         "사서·도서관"
       ],
-      "id": "cleaneye-81725",
-      "source": "클린아이 잡플러스",
-      "org": "화성시인재육성재단",
-      "title": "화성시인재육성재단 2026년 제12차 직원 공개채용(도서관실무/장애인)",
-      "hire_type": "기간제",
-      "status": "모집예정",
-      "region": "경기도",
-      "headcount": "2",
-      "start": "2026-12-02",
-      "end": "2026-12-08",
-      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81725",
-      "first_seen": "2026-11-27",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
       "id": "cleaneye-81727",
       "source": "클린아이 잡플러스",
       "org": "화성시인재육성재단",
@@ -1813,6 +1758,24 @@
       "start": "2026-12-02",
       "end": "2026-12-08",
       "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81727",
+      "first_seen": "2026-11-27",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "cleaneye-81725",
+      "source": "클린아이 잡플러스",
+      "org": "화성시인재육성재단",
+      "title": "화성시인재육성재단 2026년 제12차 직원 공개채용(도서관실무/장애인)",
+      "hire_type": "기간제",
+      "status": "모집예정",
+      "region": "경기도",
+      "headcount": "2",
+      "start": "2026-12-02",
+      "end": "2026-12-08",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81725",
       "first_seen": "2026-11-27",
       "focus": false
     },
@@ -1922,7 +1885,7 @@
       "org": "인천광역시연수구시설안전관리공단",
       "title": "2026년 제2회 직무중심 직원채용 공고",
       "hire_type": "일반정규직",
-      "status": "모집예정",
+      "status": "모집중",
       "region": "인천광역시",
       "headcount": "1",
       "start": "2026-11-30",
