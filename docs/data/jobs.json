@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30 07:50",
+  "updated_at": "2026-11-30 14:16",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -1522,6 +1522,24 @@
     },
     {
       "category": [
+        "청년인턴"
+      ],
+      "id": "alio-307587",
+      "source": "잡알리오",
+      "org": "주택관리공단(주)",
+      "title": "채용형 인턴 채용공고(주택관리공단 서울지사)",
+      "hire_type": "청년인턴(채용형)",
+      "status": "모집중",
+      "region": "서울",
+      "headcount": 1,
+      "start": "2026-11-30",
+      "end": "2026-12-07",
+      "url": "www.kohom.or.kr",
+      "first_seen": "2026-11-30",
+      "focus": false
+    },
+    {
+      "category": [
         "문화재단"
       ],
       "id": "artmore-95798",
@@ -1915,6 +1933,25 @@
     },
     {
       "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "city-www.paju.go.kr/user/board/BD_board.view.do?seq=20261130131936775&bbsCd=1022&q_ctgCd=4064",
+      "source": "파주시청",
+      "org": "파주시청",
+      "title": "2027년 우계기념관 기간제근로자 채용 공고",
+      "hire_type": "",
+      "status": "",
+      "region": "경기 파주",
+      "headcount": "",
+      "start": "2026-11-30",
+      "end": "2026-12-09",
+      "url": "https://www.paju.go.kr/user/board/BD_board.view.do?seq=20261130131936775&bbsCd=1022&q_ctgCd=4064",
+      "sticky": true,
+      "first_seen": "2026-11-30",
+      "focus": false
+    },
+    {
+      "category": [
         "사서·도서관"
       ],
       "id": "cleaneye-81379",
@@ -2153,6 +2190,25 @@
       "end": "2026-12-14",
       "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81484",
       "first_seen": "2026-11-23",
+      "focus": false
+    },
+    {
+      "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "nara-400827",
+      "source": "나라일터",
+      "org": "문화체육관광부 국립한글박물관",
+      "title": "2027년 국립한글박물관 교육강사 모집 공고",
+      "hire_type": "국가기관",
+      "status": "",
+      "region": "서울",
+      "headcount": "",
+      "start": "2026-12-09",
+      "end": "2026-12-14",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400827&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-11-30",
       "focus": false
     },
     {
