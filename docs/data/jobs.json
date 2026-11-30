@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30 14:16",
+  "updated_at": "2026-11-30 19:14",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -1145,6 +1145,26 @@
       "focus": false
     },
     {
+      "id": "manual-yonsei-archives-2026-12-contract",
+      "source": "직접 추가",
+      "org": "연세대학교 학술문화처 기록관",
+      "title": "기록관리팀 계약직원 채용 - 학교 역사 기록의 보존관리 (1명)",
+      "category": [
+        "기록물"
+      ],
+      "hire_type": "계약직 (1년, 최대 1년 11개월)",
+      "region": "서울 신촌",
+      "start": "2026-11-25",
+      "end": "2026-12-06",
+      "note": "기록물관리전문요원 필수 · 영어 요건 없음 · 이메일 archives@yonsei.ac.kr · 면접 12/10~11 · 근무 12/21~",
+      "url": "https://archives.yonsei.ac.kr/News_Notice/view/287",
+      "status": "",
+      "headcount": "",
+      "sticky": true,
+      "first_seen": "2026-11-30",
+      "focus": false
+    },
+    {
       "category": [
         "박물관·역사관·문학관",
         "문화재단"
@@ -1765,24 +1785,6 @@
       "category": [
         "사서·도서관"
       ],
-      "id": "cleaneye-81727",
-      "source": "클린아이 잡플러스",
-      "org": "화성시인재육성재단",
-      "title": "화성시인재육성재단 2026년 제12차 직원 공개채용(도서관실무/주말초단)",
-      "hire_type": "기간제",
-      "status": "모집예정",
-      "region": "경기도",
-      "headcount": "1",
-      "start": "2026-12-02",
-      "end": "2026-12-08",
-      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81727",
-      "first_seen": "2026-11-27",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
       "id": "cleaneye-81725",
       "source": "클린아이 잡플러스",
       "org": "화성시인재육성재단",
@@ -1794,6 +1796,24 @@
       "start": "2026-12-02",
       "end": "2026-12-08",
       "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81725",
+      "first_seen": "2026-11-27",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "cleaneye-81727",
+      "source": "클린아이 잡플러스",
+      "org": "화성시인재육성재단",
+      "title": "화성시인재육성재단 2026년 제12차 직원 공개채용(도서관실무/주말초단)",
+      "hire_type": "기간제",
+      "status": "모집예정",
+      "region": "경기도",
+      "headcount": "1",
+      "start": "2026-12-02",
+      "end": "2026-12-08",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81727",
       "first_seen": "2026-11-27",
       "focus": false
     },
@@ -1989,6 +2009,25 @@
     },
     {
       "category": [
+        "기록물"
+      ],
+      "id": "nara-400908",
+      "source": "나라일터",
+      "org": "중대범죄수사청",
+      "title": "중대범죄수사청 경력경쟁채용시험 공고(전문경력관, 연구직, 전산·방송통신직)",
+      "hire_type": "국가기관",
+      "status": "",
+      "region": "서울",
+      "headcount": "",
+      "start": "2026-12-07",
+      "end": "2026-12-10",
+      "note": "본문: 기록연구사 3명",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400908&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-11-30",
+      "focus": false
+    },
+    {
+      "category": [
         "사서·도서관"
       ],
       "id": "nara-400658",
@@ -2115,6 +2154,24 @@
       "end": "2026-12-11",
       "url": "https://www.aks.ac.kr/cop/bbs/selectBoardArticle.do?nttId=323724&bbsId=BBSMSTR_000000000082",
       "first_seen": "2026-11-28",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "cleaneye-81856",
+      "source": "클린아이 잡플러스",
+      "org": "화성시문화관광재단",
+      "title": "(재)화성시문화관광재단 향남복합문화센터도서관 2027년 제1회 주말 기간제근로자 채용공고",
+      "hire_type": "기간제",
+      "status": "모집예정",
+      "region": "경기도",
+      "headcount": "1",
+      "start": "2026-12-04",
+      "end": "2026-12-11",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81856",
+      "first_seen": "2026-11-30",
       "focus": false
     },
     {
@@ -2338,6 +2395,25 @@
       "end": "2026-12-17",
       "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81799",
       "first_seen": "2026-11-28",
+      "focus": false
+    },
+    {
+      "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "nara-400880",
+      "source": "나라일터",
+      "org": "부산광역시",
+      "title": "(재공모) 현대미술관장(개방형직위) 공개모집 공고",
+      "hire_type": "지방자치단체",
+      "status": "",
+      "region": "부산",
+      "headcount": "",
+      "start": "2026-12-11",
+      "end": "2026-12-17",
+      "note": "본문: 선발직급 : 지방학예연구관(일반직 또는 일반임기제 4급 상당)",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400880&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-11-30",
       "focus": false
     },
     {
