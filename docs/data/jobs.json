@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01 15:13",
+  "updated_at": "2026-12-02 08:46",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -10,176 +10,6 @@
     "한국관광공사"
   ],
   "jobs": [
-    {
-      "category": [
-        "문화재단"
-      ],
-      "id": "artmore-95779",
-      "source": "아트모아",
-      "org": "(재)구리문화재단",
-      "title": "2026년 2차 구리문화재단 공연장 서비스인력 모집",
-      "hire_type": "관계없음",
-      "status": "",
-      "region": "경기 구리시",
-      "headcount": "",
-      "start": "2026-11-20",
-      "end": "2026-12-01",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95779",
-      "sticky": true,
-      "first_seen": "2026-11-20",
-      "focus": false
-    },
-    {
-      "category": [
-        "청년인턴"
-      ],
-      "id": "alio-307162",
-      "source": "잡알리오",
-      "org": "(재)우체국물류지원단",
-      "title": "2027년도 우체국물류지원단 1분기 정기채용(체험형 청년인턴) 공고",
-      "hire_type": "청년인턴(체험형)",
-      "status": "모집중",
-      "region": "서울,경기,전남광주",
-      "headcount": 13,
-      "start": "2026-11-17",
-      "end": "2026-12-01",
-      "url": "https://pola.plusrecruit.co.kr",
-      "first_seen": "2026-11-18",
-      "focus": false
-    },
-    {
-      "category": [
-        "청년인턴"
-      ],
-      "id": "alio-307161",
-      "source": "잡알리오",
-      "org": "(재)우체국물류지원단",
-      "title": "2027년도 우체국물류지원단 1분기 정기채용(채용형 청년인턴) 공고",
-      "hire_type": "청년인턴(채용형)",
-      "status": "모집중",
-      "region": "서울",
-      "headcount": 6,
-      "start": "2026-11-17",
-      "end": "2026-12-01",
-      "url": "https://pola.plusrecruit.co.kr",
-      "first_seen": "2026-11-18",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
-      "id": "artmore-95823",
-      "source": "아트모아",
-      "org": "곰달래도서관",
-      "title": "[급구] 강서구립 곰달래도서관 개관연장사서 채용 ...",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "서울특별시 강서구",
-      "headcount": "",
-      "start": "2026-11-24",
-      "end": "2026-12-01",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95823",
-      "sticky": true,
-      "first_seen": "2026-11-25",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
-      "id": "nara-400238",
-      "source": "나라일터",
-      "org": "문화체육관광부 한국정책방송원",
-      "title": "한국정책방송원 공무직(아카이브) 근로자 채용 공고",
-      "hire_type": "국가기관",
-      "status": "",
-      "region": "세종",
-      "headcount": "",
-      "start": "2026-11-25",
-      "end": "2026-12-01",
-      "note": "",
-      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400238&searchJobsecode=020&menuNo=401&selMenuNo=400",
-      "first_seen": "2026-11-23",
-      "focus": false
-    },
-    {
-      "id": "manual-seoul-gongmu-2027-1-records",
-      "source": "직접 추가",
-      "org": "서울특별시 (공무직)",
-      "title": "2027년 제1차 서울특별시 공무직 채용 - 일반종사원(기록물) 2명",
-      "category": [
-        "기록물"
-      ],
-      "hire_type": "공무직",
-      "region": "서울 (본청 또는 서울·경기 사업장)",
-      "start": "2026-11-27",
-      "end": "2026-12-01",
-      "note": "필수: 컴활 1·2급 또는 워드프로세서 · 공공기관 기록물 경력 우대 · 서류→인성검사→면접 · 마감 12/1 18:00",
-      "url": "https://seoulgongmu.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=272939",
-      "status": "",
-      "headcount": "",
-      "sticky": true,
-      "first_seen": "2026-11-24",
-      "focus": false
-    },
-    {
-      "id": "manual-yonsei-2027-8-records",
-      "source": "직접 추가",
-      "org": "연세대학교",
-      "title": "정규직원(8급) 채용 - 행정 <기록물관리>",
-      "category": [
-        "기록물"
-      ],
-      "hire_type": "정규직",
-      "region": "서울 신촌 또는 인천 송도",
-      "start": "2026-11-23",
-      "end": "2026-12-01",
-      "note": "연봉 약 4,250~4,800만 원 · 기록물관리전문요원(2027.2 취득 예정 포함) · 토익 800+ 필수(지원 시점 보유) · 학점 3.0+ · 마감 12/1 17:00",
-      "url": "https://www.yonsei.ac.kr/sc/212/subview.do",
-      "status": "",
-      "headcount": "",
-      "sticky": true,
-      "first_seen": "2026-11-21",
-      "focus": false
-    },
-    {
-      "category": [
-        "문화재단"
-      ],
-      "id": "artmore-95782",
-      "source": "아트모아",
-      "org": "재단법인 하남문화재단",
-      "title": "2026년 제6회 하남문화재단 직원채용 공고 - (육아휴직대체)",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "경기 하남시",
-      "headcount": "",
-      "start": "2026-11-20",
-      "end": "2026-12-01",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95782",
-      "sticky": true,
-      "first_seen": "2026-11-21",
-      "focus": false
-    },
-    {
-      "category": [
-        "청년인턴"
-      ],
-      "id": "alio-307060",
-      "source": "잡알리오",
-      "org": "한국사회복지협의회",
-      "title": "한국사회복지협의회 2026년 제4차 직원 채용 공고",
-      "hire_type": "무기계약직,비정규직,청년인턴(체험형)",
-      "status": "모집중",
-      "region": "서울,세종",
-      "headcount": 6,
-      "start": "2026-11-17",
-      "end": "2026-12-01",
-      "url": "https://www.bokji.net/not/recru/01_01.bokji?BOARDIDX=33246",
-      "first_seen": "2026-11-17",
-      "focus": false
-    },
     {
       "category": [
         "사서·도서관"
@@ -1043,20 +873,21 @@
     },
     {
       "category": [
-        "청년인턴"
+        "사서·도서관"
       ],
-      "id": "alio-307587",
-      "source": "잡알리오",
-      "org": "주택관리공단(주)",
-      "title": "채용형 인턴 채용공고(주택관리공단 서울지사)",
-      "hire_type": "청년인턴(채용형)",
-      "status": "모집중",
-      "region": "서울",
-      "headcount": 1,
-      "start": "2026-11-30",
+      "id": "artmore-95921",
+      "source": "아트모아",
+      "org": "（사）인천광역시도서관발전진흥원-율목도서관",
+      "title": "율목도서관 2027년 기간제근로자(야간) 채용 공...",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "인천광역시 제물포구",
+      "headcount": "",
+      "start": "2026-12-01",
       "end": "2026-12-07",
-      "url": "www.kohom.or.kr",
-      "first_seen": "2026-11-30",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95921",
+      "sticky": true,
+      "first_seen": "2026-12-02",
       "focus": false
     },
     {
@@ -1269,6 +1100,24 @@
       "category": [
         "청년인턴"
       ],
+      "id": "alio-307671",
+      "source": "잡알리오",
+      "org": "주택관리공단(주)",
+      "title": "채용형 인턴 채용공고(주택관리공단 서울지사)",
+      "hire_type": "청년인턴(채용형)",
+      "status": "모집중",
+      "region": "서울",
+      "headcount": 3,
+      "start": "2026-12-01",
+      "end": "2026-12-08",
+      "url": "www.kohom.or.kr",
+      "first_seen": "2026-12-02",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
       "id": "alio-307272",
       "source": "잡알리오",
       "org": "한국국제협력단",
@@ -1305,17 +1154,17 @@
       "category": [
         "사서·도서관"
       ],
-      "id": "cleaneye-81725",
+      "id": "cleaneye-81727",
       "source": "클린아이 잡플러스",
       "org": "화성시인재육성재단",
-      "title": "화성시인재육성재단 2026년 제12차 직원 공개채용(도서관실무/장애인)",
+      "title": "화성시인재육성재단 2026년 제12차 직원 공개채용(도서관실무/주말초단)",
       "hire_type": "기간제",
-      "status": "모집예정",
+      "status": "모집중",
       "region": "경기도",
-      "headcount": "2",
+      "headcount": "1",
       "start": "2026-12-02",
       "end": "2026-12-08",
-      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81725",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81727",
       "first_seen": "2026-11-27",
       "focus": false
     },
@@ -1323,17 +1172,17 @@
       "category": [
         "사서·도서관"
       ],
-      "id": "cleaneye-81727",
+      "id": "cleaneye-81725",
       "source": "클린아이 잡플러스",
       "org": "화성시인재육성재단",
-      "title": "화성시인재육성재단 2026년 제12차 직원 공개채용(도서관실무/주말초단)",
+      "title": "화성시인재육성재단 2026년 제12차 직원 공개채용(도서관실무/장애인)",
       "hire_type": "기간제",
-      "status": "모집예정",
+      "status": "모집중",
       "region": "경기도",
-      "headcount": "1",
+      "headcount": "2",
       "start": "2026-12-02",
       "end": "2026-12-08",
-      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81727",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81725",
       "first_seen": "2026-11-27",
       "focus": false
     },
@@ -1643,6 +1492,25 @@
     },
     {
       "category": [
+        "문화재단"
+      ],
+      "id": "artmore-95912",
+      "source": "아트모아",
+      "org": "수성문화재단",
+      "title": "2027년 (재)수성문화재단 문화도시본부 꿈꾸는 예술터 문화도시 조성 전문인력 공개채용 공고",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "대구 수성구",
+      "headcount": "",
+      "start": "2026-12-01",
+      "end": "2026-12-11",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95912",
+      "sticky": true,
+      "first_seen": "2026-12-02",
+      "focus": false
+    },
+    {
+      "category": [
         "사서·도서관"
       ],
       "id": "cleaneye-81635",
@@ -1676,6 +1544,25 @@
       "note": "",
       "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400571&searchJobsecode=020&menuNo=401&selMenuNo=400",
       "first_seen": "2026-11-26",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "artmore-95917",
+      "source": "아트모아",
+      "org": "충남도서관",
+      "title": "2027년 충남도서관 기간제근로자 채용(사무:도서...",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "충청남도 홍성군",
+      "headcount": "",
+      "start": "2026-12-01",
+      "end": "2026-12-11",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95917",
+      "sticky": true,
+      "first_seen": "2026-12-02",
       "focus": false
     },
     {
@@ -1922,6 +1809,25 @@
     },
     {
       "category": [
+        "기록물",
+        "박물관·역사관·문학관"
+      ],
+      "id": "alio-307684",
+      "source": "잡알리오",
+      "org": "국립해양생물자원관",
+      "title": "2027년 제1차 신규직원(일반직, 공무직, 기간제) 제한경쟁 채용",
+      "hire_type": "정규직,무기계약직,비정규직,청년인턴(체험형)",
+      "status": "모집중",
+      "region": "충남",
+      "headcount": 29,
+      "start": "2026-12-01",
+      "end": "2026-12-15",
+      "url": "https://mabik.recruiter.co.kr",
+      "first_seen": "2026-12-02",
+      "focus": false
+    },
+    {
+      "category": [
         "문화재단"
       ],
       "id": "artmore-95827",
@@ -1937,6 +1843,25 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95827",
       "sticky": true,
       "first_seen": "2026-11-25",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관",
+        "청년인턴"
+      ],
+      "id": "alio-307686",
+      "source": "잡알리오",
+      "org": "한국문학번역원",
+      "title": "2027년도 제1차 한국문학번역원 NCS기반 공개채용 공고",
+      "hire_type": "정규직,무기계약직,비정규직,청년인턴(체험형)",
+      "status": "모집중",
+      "region": "서울",
+      "headcount": 28,
+      "start": "2026-12-01",
+      "end": "2026-12-15",
+      "url": "https://ltikorea.recruiter.co.kr/career/home",
+      "first_seen": "2026-12-02",
       "focus": false
     },
     {
@@ -1992,6 +1917,24 @@
       "end": "2026-12-16",
       "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81613",
       "first_seen": "2026-11-25",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "alio-307678",
+      "source": "잡알리오",
+      "org": "한국한의약진흥원",
+      "title": "한국한의약진흥원 2026년도 제4차 채용(육아휴직대체 계약직 및 사회형평적(장애인)청년인턴)",
+      "hire_type": "비정규직,청년인턴(체험형)",
+      "status": "모집중",
+      "region": "서울,경북",
+      "headcount": 8,
+      "start": "2026-12-01",
+      "end": "2026-12-16",
+      "url": " https://nikom.recruiter.co.kr/career/jobs/136221",
+      "first_seen": "2026-12-02",
       "focus": false
     },
     {
@@ -2085,6 +2028,25 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95844",
       "sticky": true,
       "first_seen": "2026-11-26",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "artmore-95920",
+      "source": "아트모아",
+      "org": "(주)퍼플나무",
+      "title": "[인턴직/경력직]공공기관사업 기획 및 정부용역 프...",
+      "hire_type": "정규직",
+      "status": "",
+      "region": "서울특별시 양천구",
+      "headcount": "",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95920",
+      "sticky": true,
+      "first_seen": "2026-12-02",
       "focus": false
     },
     {
