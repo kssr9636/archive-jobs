@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01 08:21",
+  "updated_at": "2026-12-01 15:18",
   "sources": [
     "나라일터",
     "클린아이 잡플러스",
@@ -149,6 +149,21 @@
       "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65705&isLinkage=Y&mId=0401020100",
       "sticky": true,
       "first_seen": "2026-11-30"
+    },
+    {
+      "category": [
+        "사회복지"
+      ],
+      "id": "board-www.andong.go.kr/portal/bbs/view.do?bIdx=783086&ptIdx=69&mId=0602020000",
+      "source": "안동시청 구인구직",
+      "org": "안동시청",
+      "title": "2027년 사랑밭주간보호센터(지적발달장애) (사회복지사정규직) 채용 공고",
+      "region": "안동",
+      "start": "2026-12-01",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/bbs/view.do?bIdx=783086&ptIdx=69&mId=0602020000",
+      "sticky": true,
+      "first_seen": "2026-12-01"
     },
     {
       "category": [
@@ -489,6 +504,21 @@
       "category": [
         "관공서 기간제·공무직"
       ],
+      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32194&dn=",
+      "source": "예천군청 채용공고",
+      "org": "예천군청",
+      "title": "2027년 종합민원과 기간제 근로자 채용공고",
+      "region": "예천",
+      "start": "2026-12-01",
+      "end": null,
+      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32194&dn=",
+      "sticky": true,
+      "first_seen": "2026-12-01"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
       "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32180&dn=",
       "source": "예천군청 채용공고",
       "org": "예천군청",
@@ -549,6 +579,36 @@
       "category": [
         "사회복지"
       ],
+      "id": "board-www.ycg.kr/open.content/ko/participate/recruit/?i=190716",
+      "source": "예천군청 구인정보",
+      "org": "예천군청",
+      "title": "예천시니어클럽 직원(사회복지사및 일자리담당자등) 채용",
+      "region": "예천",
+      "start": "2026-12-01",
+      "end": null,
+      "url": "https://www.ycg.kr/open.content/ko/participate/recruit/?i=190716",
+      "sticky": true,
+      "first_seen": "2026-12-01"
+    },
+    {
+      "category": [
+        "사회복지"
+      ],
+      "id": "board-www.ycg.kr/open.content/ko/participate/recruit/?i=190715",
+      "source": "예천군청 구인정보",
+      "org": "예천군청",
+      "title": "참길지역아동센터 생활복지사 채용 공고",
+      "region": "예천",
+      "start": "2026-12-01",
+      "end": null,
+      "url": "https://www.ycg.kr/open.content/ko/participate/recruit/?i=190715",
+      "sticky": true,
+      "first_seen": "2026-12-01"
+    },
+    {
+      "category": [
+        "사회복지"
+      ],
       "id": "board-www.ycg.kr/open.content/ko/participate/recruit/?i=190596",
       "source": "예천군청 구인정보",
       "org": "예천군청",
@@ -564,16 +624,16 @@
       "category": [
         "사회복지"
       ],
-      "id": "board-www.ycg.kr/open.content/ko/participate/recruit/?i=190389",
+      "id": "board-www.ycg.kr/open.content/ko/participate/recruit/?i=190389&p=2",
       "source": "예천군청 구인정보",
       "org": "예천군청",
       "title": "2027년 대한노인회 예천군지회 노인일자리 및 사회활동 지원사업 참여자 모집",
       "region": "예천",
       "start": "2026-11-26",
       "end": null,
-      "url": "https://www.ycg.kr/open.content/ko/participate/recruit/?i=190389",
+      "url": "https://www.ycg.kr/open.content/ko/participate/recruit/?i=190389&p=2",
       "sticky": true,
-      "first_seen": "2026-11-27"
+      "first_seen": "2026-12-01"
     },
     {
       "category": [
@@ -594,16 +654,16 @@
       "category": [
         "사회복지"
       ],
-      "id": "board-www.ycg.kr/open.content/ko/participate/recruit/?i=190078&p=2",
+      "id": "board-www.ycg.kr/open.content/ko/participate/recruit/?i=190078&p=3",
       "source": "예천군청 구인정보",
       "org": "예천군청",
       "title": "2027년 예천시니어클럽 노인일자리 및 사회활동지원사업 참여자 모집 공고",
       "region": "예천",
       "start": "2026-11-19",
       "end": null,
-      "url": "https://www.ycg.kr/open.content/ko/participate/recruit/?i=190078&p=2",
+      "url": "https://www.ycg.kr/open.content/ko/participate/recruit/?i=190078&p=3",
       "sticky": true,
-      "first_seen": "2026-11-25"
+      "first_seen": "2026-12-01"
     },
     {
       "category": [

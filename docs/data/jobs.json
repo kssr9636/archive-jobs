@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01 08:14",
+  "updated_at": "2026-12-01 15:13",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -746,7 +746,7 @@
       "category": [
         "문화재단"
       ],
-      "id": "artmore-95856",
+      "id": "artmore-95910",
       "source": "아트모아",
       "org": "(재)한국문화재단",
       "title": "[리틀엔젤스예술단] 위촉 무용강사 모집 (한국무용/발레)",
@@ -754,11 +754,11 @@
       "status": "",
       "region": "서울 광진구",
       "headcount": "",
-      "start": "2026-11-26",
+      "start": "2026-12-01",
       "end": "2026-12-07",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95856",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95910",
       "sticky": true,
-      "first_seen": "2026-11-26",
+      "first_seen": "2026-12-01",
       "focus": false
     },
     {
@@ -1305,24 +1305,6 @@
       "category": [
         "사서·도서관"
       ],
-      "id": "cleaneye-81727",
-      "source": "클린아이 잡플러스",
-      "org": "화성시인재육성재단",
-      "title": "화성시인재육성재단 2026년 제12차 직원 공개채용(도서관실무/주말초단)",
-      "hire_type": "기간제",
-      "status": "모집예정",
-      "region": "경기도",
-      "headcount": "1",
-      "start": "2026-12-02",
-      "end": "2026-12-08",
-      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81727",
-      "first_seen": "2026-11-27",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
       "id": "cleaneye-81725",
       "source": "클린아이 잡플러스",
       "org": "화성시인재육성재단",
@@ -1334,6 +1316,24 @@
       "start": "2026-12-02",
       "end": "2026-12-08",
       "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81725",
+      "first_seen": "2026-11-27",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "cleaneye-81727",
+      "source": "클린아이 잡플러스",
+      "org": "화성시인재육성재단",
+      "title": "화성시인재육성재단 2026년 제12차 직원 공개채용(도서관실무/주말초단)",
+      "hire_type": "기간제",
+      "status": "모집예정",
+      "region": "경기도",
+      "headcount": "1",
+      "start": "2026-12-02",
+      "end": "2026-12-08",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81727",
       "first_seen": "2026-11-27",
       "focus": false
     },
@@ -1586,6 +1586,63 @@
     },
     {
       "category": [
+        "문화재단"
+      ],
+      "id": "artmore-95909",
+      "source": "아트모아",
+      "org": "금호문화재단",
+      "title": "2027 금호미술관 전시 코디네이터 채용 공고",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "서울 종로구",
+      "headcount": "",
+      "start": "2026-12-01",
+      "end": "2026-12-11",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95909",
+      "sticky": true,
+      "first_seen": "2026-12-01",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "city-www.gimpo.go.kr/portal/selectBbsNttView.do?key=1007&bbsNo=288&searchCnd=all&deleteAt=N&pageUnit=10&pageIndex=1&nttNo=1039790",
+      "source": "김포시청",
+      "org": "김포시청",
+      "title": "[김포시] 2027년 김포시 도서관과 기간제근로자 채용 공고",
+      "hire_type": "",
+      "status": "",
+      "region": "경기 김포",
+      "headcount": "",
+      "start": "2026-12-01",
+      "end": "2026-12-11",
+      "url": "https://www.gimpo.go.kr/portal/selectBbsNttView.do?key=1007&bbsNo=288&searchCnd=all&deleteAt=N&pageUnit=10&pageIndex=1&nttNo=1039790",
+      "sticky": true,
+      "first_seen": "2026-12-01",
+      "focus": false
+    },
+    {
+      "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "nara-400941",
+      "source": "나라일터",
+      "org": "문화체육관광부 대한민국역사박물관",
+      "title": "대한민국역사박물관 청원경찰 채용 공고",
+      "hire_type": "국가기관",
+      "status": "",
+      "region": "서울",
+      "headcount": "",
+      "start": "2026-12-09",
+      "end": "2026-12-11",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400941&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-01",
+      "focus": false
+    },
+    {
+      "category": [
         "사서·도서관"
       ],
       "id": "cleaneye-81635",
@@ -1823,6 +1880,44 @@
       "end": "2026-12-14",
       "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81587",
       "first_seen": "2026-11-25",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "nara-400974",
+      "source": "나라일터",
+      "org": "재단법인자동차손해배상진흥원",
+      "title": "자동차손해배상진흥원 청년인턴(체험형) 채용공고",
+      "hire_type": "공공기관",
+      "status": "",
+      "region": "서울",
+      "headcount": "",
+      "start": "2026-11-27",
+      "end": "2026-12-14",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400974&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-01",
+      "focus": false
+    },
+    {
+      "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "nara-400968",
+      "source": "나라일터",
+      "org": "국립새만금간척박물관",
+      "title": "국립새만금간척박물관 2026년 제2차 직원 채용 공고",
+      "hire_type": "공공기관",
+      "status": "",
+      "region": "전북",
+      "headcount": "",
+      "start": "2026-12-04",
+      "end": "2026-12-15",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400968&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-01",
       "focus": false
     },
     {
