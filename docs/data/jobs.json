@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02 08:46",
+  "updated_at": "2026-12-02 15:05",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -1341,6 +1341,24 @@
     },
     {
       "category": [
+        "청년인턴"
+      ],
+      "id": "alio-307704",
+      "source": "잡알리오",
+      "org": "한국장애인고용공단",
+      "title": "[한국장애인고용공단 일산직업능력개발원] 특정업무직(여성사감) 및 체험형 청년인턴(정신보건사) 채용",
+      "hire_type": "무기계약직,비정규직,청년인턴(체험형)",
+      "status": "모집중",
+      "region": "경기",
+      "headcount": 2,
+      "start": "2026-12-02",
+      "end": "2026-12-09",
+      "url": "https://www.kead.or.kr/bbs/deptgongji/bbsPage.do?menuId=MENU0895",
+      "first_seen": "2026-12-02",
+      "focus": false
+    },
+    {
+      "category": [
         "사서·도서관"
       ],
       "id": "cleaneye-81379",
@@ -1393,6 +1411,60 @@
       "note": "본문: 기록연구사 3명",
       "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400908&searchJobsecode=020&menuNo=401&selMenuNo=400",
       "first_seen": "2026-11-30",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "alio-307718",
+      "source": "잡알리오",
+      "org": "한국장애인고용공단",
+      "title": "[한국장애인고용공단 보조공학센터] 기간제 근로자(체험형 청년인턴) 채용 공고",
+      "hire_type": "청년인턴(체험형)",
+      "status": "모집중",
+      "region": "서울",
+      "headcount": 5,
+      "start": "2026-12-02",
+      "end": "2026-12-10",
+      "url": "https://www.kead.or.kr/bbs/deptgongji/bbsView.do?pageIndex=1&menuId=MENU0895&bbsCode=deptgongji&bbsCnId=217992",
+      "first_seen": "2026-12-02",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "alio-307717",
+      "source": "잡알리오",
+      "org": "한국장애인고용공단",
+      "title": "[한국장애인고용공단 서울지역본부] 체험형 청년인턴 채용 공고",
+      "hire_type": "청년인턴(체험형)",
+      "status": "모집중",
+      "region": "서울,강원",
+      "headcount": 31,
+      "start": "2026-12-02",
+      "end": "2026-12-10",
+      "url": "https://kead-with.careerlink.kr",
+      "first_seen": "2026-12-02",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "alio-307709",
+      "source": "잡알리오",
+      "org": "한국장애인고용공단",
+      "title": "[한국장애인고용공단 경기지역본부] 체험형 청년인턴 채용 공고",
+      "hire_type": "청년인턴(체험형)",
+      "status": "모집중",
+      "region": "인천,경기",
+      "headcount": 25,
+      "start": "2026-12-02",
+      "end": "2026-12-10",
+      "url": "https://kead-with.careerlink.kr/",
+      "first_seen": "2026-12-02",
       "focus": false
     },
     {
@@ -2069,6 +2141,26 @@
     },
     {
       "category": [
+        "국제기구 인턴"
+      ],
+      "id": "mofa-35632",
+      "source": "외교부 국제기구인사센터",
+      "org": "유엔개발계획(UNDP) 서울정책센터 2027년 상반기",
+      "title": "유엔개발계획(UNDP) 서울정책센터 2027년 상반기 인턴 모집 공고",
+      "hire_type": "인턴",
+      "status": "",
+      "region": "국내(서울 등)",
+      "headcount": "",
+      "start": "2026-12-01",
+      "end": "2027-01-01",
+      "note": "문의: info.kr@undp.org",
+      "url": "https://unojobs.mofa.go.kr/",
+      "sticky": true,
+      "first_seen": "2026-12-02",
+      "focus": false
+    },
+    {
+      "category": [
         "사서·도서관"
       ],
       "id": "artmore-95805",
@@ -2236,6 +2328,26 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95678",
       "sticky": true,
       "first_seen": "2026-11-14",
+      "focus": false
+    },
+    {
+      "category": [
+        "박물관·역사관·문학관",
+        "문화재단"
+      ],
+      "id": "artmore-95928",
+      "source": "아트모아",
+      "org": "태진문화재단",
+      "title": "[플랫폼엘 아트센터] 학예팀 큐레이터 채용 공고 (학예사 자격증 필수)",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "서울 강남구",
+      "headcount": "",
+      "start": "2026-12-02",
+      "end": null,
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95928",
+      "sticky": true,
+      "first_seen": "2026-12-02",
       "focus": false
     }
   ]
