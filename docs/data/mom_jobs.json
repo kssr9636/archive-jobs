@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03 09:01",
+  "updated_at": "2026-12-03 15:23",
   "sources": [
     "나라일터",
     "클린아이 잡플러스",
@@ -66,6 +66,20 @@
       "category": [
         "관공서 기간제·공무직"
       ],
+      "id": "cleaneye-82064",
+      "source": "클린아이 잡플러스",
+      "org": "안동시한국정신문화재단",
+      "title": "(재)한국정신문화재단 마이스본부장 채용 공고",
+      "region": "안동",
+      "start": "2026-12-03",
+      "end": "2026-12-14",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82064",
+      "first_seen": "2026-12-03"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
       "id": "cleaneye-81883",
       "source": "클린아이 잡플러스",
       "org": "경북문화재단",
@@ -94,21 +108,6 @@
     },
     {
       "category": [
-        "관공서 기간제·공무직"
-      ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65715&isLinkage=Y&mId=0401020100",
-      "source": "안동시청 고시공고",
-      "org": "안동시청",
-      "title": "2027년도 하회마을 및 병산서원 기간제근로자 채용 공고",
-      "region": "안동",
-      "start": "2026-12-01",
-      "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65715&isLinkage=Y&mId=0401020100",
-      "sticky": true,
-      "first_seen": "2026-12-01"
-    },
-    {
-      "category": [
         "사회복지"
       ],
       "id": "board-www.andong.go.kr/portal/bbs/view.do?bIdx=783086&ptIdx=69&mId=0602020000",
@@ -119,6 +118,21 @@
       "start": "2026-12-01",
       "end": null,
       "url": "https://www.andong.go.kr/portal/bbs/view.do?bIdx=783086&ptIdx=69&mId=0602020000",
+      "sticky": true,
+      "first_seen": "2026-12-01"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65715&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "2027년도 하회마을 및 병산서원 기간제근로자 채용 공고",
+      "region": "안동",
+      "start": "2026-12-01",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65715&isLinkage=Y&mId=0401020100",
       "sticky": true,
       "first_seen": "2026-12-01"
     },
