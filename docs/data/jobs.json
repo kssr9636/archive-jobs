@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03 15:19",
+  "updated_at": "2026-12-04 08:48",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -10,230 +10,6 @@
     "한국관광공사"
   ],
   "jobs": [
-    {
-      "category": [
-        "사서·도서관"
-      ],
-      "id": "cleaneye-81485",
-      "source": "클린아이 잡플러스",
-      "org": "동작문화재단",
-      "title": "2026년 제13차 직원 채용 공고",
-      "hire_type": "기간제",
-      "status": "모집중",
-      "region": "서울특별시",
-      "headcount": "1",
-      "start": "2026-11-23",
-      "end": "2026-12-03",
-      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81485",
-      "first_seen": "2026-11-23",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
-      "id": "nara-400470",
-      "source": "나라일터",
-      "org": "문화체육관광부 국립중앙박물관 부여박물관 학예연구실",
-      "title": "2026년 국립부여박물관 공무직 근로자(학예보조)(일반경쟁/장애인제한경쟁) 채용 공고",
-      "hire_type": "국가기관",
-      "status": "",
-      "region": "충남",
-      "headcount": "",
-      "start": "2026-11-30",
-      "end": "2026-12-03",
-      "note": "",
-      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400470&searchJobsecode=020&menuNo=401&selMenuNo=400",
-      "first_seen": "2026-11-25",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
-      "id": "nara-400462",
-      "source": "나라일터",
-      "org": "문화체육관광부 국립중앙박물관 청주박물관 학예연구실",
-      "title": "2026년 국립청주박물관 공무직(학예 보조-교육) 채용 공고",
-      "hire_type": "국가기관",
-      "status": "",
-      "region": "충북",
-      "headcount": "",
-      "start": "2026-11-26",
-      "end": "2026-12-03",
-      "note": "",
-      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400462&searchJobsecode=020&menuNo=401&selMenuNo=400",
-      "first_seen": "2026-11-25",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
-      "id": "nara-308692",
-      "source": "나라일터",
-      "org": "서울특별시 서대문구",
-      "title": "서대문자연사박물관 시간선택제임기제공무원(기념품점 운영) 채용 공고",
-      "hire_type": "지방자치단체",
-      "status": "",
-      "region": "서울",
-      "headcount": "",
-      "start": "2026-12-01",
-      "end": "2026-12-03",
-      "note": "",
-      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=308692&searchJobsecode=020&menuNo=401&selMenuNo=400",
-      "first_seen": "2026-11-16",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
-      "id": "cleaneye-81350",
-      "source": "클린아이 잡플러스",
-      "org": "성북문화재단",
-      "title": "(제27-2호)성북문화재단 기간직 채용 공고(기간직,(보조금_개관시간연장), 다급상당, 사서)",
-      "hire_type": "기간제",
-      "status": "모집중",
-      "region": "서울특별시",
-      "headcount": "5",
-      "start": "2026-11-24",
-      "end": "2026-12-03",
-      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81350",
-      "first_seen": "2026-11-18",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
-      "id": "cleaneye-81349",
-      "source": "클린아이 잡플러스",
-      "org": "성북문화재단",
-      "title": "(제27-1호)성북문화재단 기간직 채용 공고(기간직, 나급, 사서)",
-      "hire_type": "기간제",
-      "status": "모집중",
-      "region": "서울특별시",
-      "headcount": "1",
-      "start": "2026-11-24",
-      "end": "2026-12-03",
-      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81349",
-      "first_seen": "2026-11-18",
-      "focus": false
-    },
-    {
-      "category": [
-        "기록물",
-        "박물관·역사관·문학관"
-      ],
-      "id": "cleaneye-81348",
-      "source": "클린아이 잡플러스",
-      "org": "성북문화재단",
-      "title": "(재공고)(제26-29호)성북문화재단 기간직 채용 공고(기간직, 휴직대체, 나급, 기록물관리자)",
-      "hire_type": "기간제",
-      "status": "모집중",
-      "region": "서울특별시",
-      "headcount": "1",
-      "start": "2026-11-24",
-      "end": "2026-12-03",
-      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81348",
-      "first_seen": "2026-11-18",
-      "focus": false
-    },
-    {
-      "category": [
-        "문화재단"
-      ],
-      "id": "artmore-95771",
-      "source": "아트모아",
-      "org": "엘지연암문화재단",
-      "title": "LG아트센터 공연기획팀(기획제작) 정규직 경력사원 채용",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "서울 강서구",
-      "headcount": "",
-      "start": "2026-11-19",
-      "end": "2026-12-03",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95771",
-      "sticky": true,
-      "first_seen": "2026-11-20",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
-      "id": "cleaneye-81427",
-      "source": "클린아이 잡플러스",
-      "org": "재단법인 달성교육재단",
-      "title": "2027년 달성어린이숲도서관 기간제근로자 채용 공고( 주중,미화)",
-      "hire_type": "기간제",
-      "status": "모집중",
-      "region": "대구광역시",
-      "headcount": "7",
-      "start": "2026-11-21",
-      "end": "2026-12-03",
-      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81427",
-      "first_seen": "2026-11-20",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
-      "id": "nara-308273",
-      "source": "나라일터",
-      "org": "재단법인동대문문화재단",
-      "title": "2026년 제3차 동대문문화재단 직원 채용 공고",
-      "hire_type": "공공기관",
-      "status": "",
-      "region": "서울",
-      "headcount": "",
-      "start": "2026-11-25",
-      "end": "2026-12-03",
-      "note": "직급: 정규직_사서직8급(사서), 기간제근로자_사서",
-      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=308273&searchJobsecode=020&menuNo=401&selMenuNo=400",
-      "first_seen": "2026-11-13",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
-      "id": "city-www.paju.go.kr/user/board/BD_board.view.do?seq=20261126091706340&bbsCd=1022&q_ctgCd=4064",
-      "source": "파주시청",
-      "org": "파주시청",
-      "title": "2027년 교하도서관 및 분관3개소 기간제근로자 채용 공고",
-      "hire_type": "",
-      "status": "",
-      "region": "경기 파주",
-      "headcount": "",
-      "start": "2026-11-26",
-      "end": "2026-12-03",
-      "url": "https://www.paju.go.kr/user/board/BD_board.view.do?seq=20261126091706340&bbsCd=1022&q_ctgCd=4064",
-      "sticky": true,
-      "first_seen": "2026-11-26",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
-      "id": "city-www.paju.go.kr/user/board/BD_board.view.do?seq=20261125092958965&bbsCd=1022&q_ctgCd=4064",
-      "source": "파주시청",
-      "org": "파주시청",
-      "title": "2027년 문산도서관 기간제근로자 채용 공고",
-      "hire_type": "",
-      "status": "",
-      "region": "경기 파주",
-      "headcount": "",
-      "start": "2026-11-25",
-      "end": "2026-12-03",
-      "url": "https://www.paju.go.kr/user/board/BD_board.view.do?seq=20261125092958965&bbsCd=1022&q_ctgCd=4064",
-      "sticky": true,
-      "first_seen": "2026-11-25",
-      "focus": false
-    },
     {
       "category": [
         "문화재단"
@@ -1098,24 +874,6 @@
       "category": [
         "사서·도서관"
       ],
-      "id": "cleaneye-81727",
-      "source": "클린아이 잡플러스",
-      "org": "화성시인재육성재단",
-      "title": "화성시인재육성재단 2026년 제12차 직원 공개채용(도서관실무/주말초단)",
-      "hire_type": "기간제",
-      "status": "모집중",
-      "region": "경기도",
-      "headcount": "1",
-      "start": "2026-12-02",
-      "end": "2026-12-08",
-      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81727",
-      "first_seen": "2026-11-27",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
       "id": "cleaneye-81725",
       "source": "클린아이 잡플러스",
       "org": "화성시인재육성재단",
@@ -1127,6 +885,24 @@
       "start": "2026-12-02",
       "end": "2026-12-08",
       "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81725",
+      "first_seen": "2026-11-27",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "cleaneye-81727",
+      "source": "클린아이 잡플러스",
+      "org": "화성시인재육성재단",
+      "title": "화성시인재육성재단 2026년 제12차 직원 공개채용(도서관실무/주말초단)",
+      "hire_type": "기간제",
+      "status": "모집중",
+      "region": "경기도",
+      "headcount": "1",
+      "start": "2026-12-02",
+      "end": "2026-12-08",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81727",
       "first_seen": "2026-11-27",
       "focus": false
     },
@@ -1310,7 +1086,7 @@
       "org": "영등포문화재단",
       "title": "영등포문화재단 신규직원(블라인드) 채용 공고(27.01.01.임용) 22명",
       "hire_type": "기간제",
-      "status": "모집예정",
+      "status": "모집중",
       "region": "서울특별시",
       "headcount": "22",
       "start": "2026-12-04",
@@ -1645,7 +1421,7 @@
       "org": "화성시문화관광재단",
       "title": "(재)화성시문화관광재단 향남복합문화센터도서관 2027년 제1회 주말 기간제근로자 채용공고",
       "hire_type": "기간제",
-      "status": "모집예정",
+      "status": "모집중",
       "region": "경기도",
       "headcount": "1",
       "start": "2026-12-04",
@@ -1709,6 +1485,24 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95944",
       "sticky": true,
       "first_seen": "2026-12-03",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "cleaneye-82077",
+      "source": "클린아이 잡플러스",
+      "org": "경기신용보증재단",
+      "title": "2026년 경기신용보증재단 제1차 장애인 청년인턴(체험형) 자체채용 채용공고",
+      "hire_type": "인턴",
+      "status": "모집중",
+      "region": "경기도",
+      "headcount": "8",
+      "start": "2026-12-03",
+      "end": "2026-12-13",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82077",
+      "first_seen": "2026-12-04",
       "focus": false
     },
     {
