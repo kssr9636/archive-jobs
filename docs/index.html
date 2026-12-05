@@ -62,6 +62,8 @@
   .focus h2 { font-size: 1.05rem; margin: 0 0 10px; color: var(--soon); }
   .focus .job { border-color: var(--soon); }
   .focus p { margin: 0; font-size: .9rem; color: var(--muted); }
+  .day { font-size: .95rem; margin: 10px 0 0; color: var(--new); }
+  .day:first-child { margin-top: 0; }
   .empty { text-align: center; color: var(--muted); padding: 40px 0; }
   footer { margin-top: 28px; color: var(--muted); font-size: .8rem; }
   footer a { color: var(--accent); }
@@ -90,6 +92,12 @@
       <option value="청년인턴">청년인턴 (서울·경기·인천)</option>
       <option value="국제기구 인턴">국제기구 인턴 (국내)</option>
       <option value="관심기관">관심기관 (대통령기록관·국가기록원·도서관·고양문화재단)</option>
+    </select>
+    <select id="fresh" aria-label="새로 들어온 공고">
+      <option value="">수집일 전체</option>
+      <option value="0">오늘 새로 들어온 공고</option>
+      <option value="2">최근 3일 새 공고</option>
+      <option value="6">최근 7일 새 공고 (날짜별)</option>
     </select>
     <select id="type" aria-label="고용형태"><option value="">고용형태 전체</option></select>
     <select id="region" aria-label="지역"><option value="">지역 전체</option></select>
@@ -128,6 +136,8 @@ function render() {
   const q = $("q").value.trim().toLowerCase();
   const cat = $("cat").value;
   const type = $("type").value, region = $("region").value;
+  const freshDays = $("fresh").value;
+  const since = freshDays === "" ? "" : new Date(todayKST() - Number(freshDays) * 86400000).toISOString().slice(0, 10);
   const today = todayKST().toISOString().slice(0, 10);
   const weekAgo = new Date(todayKST() - 6 * 86400000).toISOString().slice(0, 10);
 
@@ -138,7 +148,10 @@ function render() {
     .filter(j => !cat || (j.category || []).includes(cat))
     .filter(j => !type || (j.hire_type || "").includes(type))
     .filter(j => !region || (j.region || "").includes(region))
-    .sort((a, b) => (a.left ?? 9999) - (b.left ?? 9999));
+    .filter(j => !since || (j.first_seen || "") >= since)
+    .sort((a, b) => since && a.first_seen !== b.first_seen
+      ? (a.first_seen < b.first_seen ? 1 : -1)
+      : (a.left ?? 9999) - (b.left ?? 9999));
 
   const urgent = shown.filter(j => j.left !== null && j.left <= 3).length;
   const fresh = shown.filter(j => j.first_seen >= weekAgo).length;
@@ -152,7 +165,17 @@ function render() {
     .sort((a, b) => (a.left ?? 9999) - (b.left ?? 9999));
   if (focus.length) $("focusList").innerHTML = focus.map(card).join("");
   if (!shown.length) {
-    $("list").innerHTML = `<p class="empty">${jobs.length ? "조건에 맞는 공고가 없습니다." : "현재 진행 중인 기록물관리 공고가 없습니다.<br>매일 자동으로 다시 확인합니다."}</p>`;
+    $("list").innerHTML = `<p class="empty">${since ? "이 기간에 새로 들어온 공고가 없습니다." : jobs.length ? "조건에 맞는 공고가 없습니다." : "현재 진행 중인 기록물관리 공고가 없습니다.<br>매일 자동으로 다시 확인합니다."}</p>`;
+    return;
+  }
+  if (since) {  // 새 공고 보기: 처음 들어온 날짜별로 묶어서 보여줍니다
+    const days = {};
+    shown.forEach(j => (days[j.first_seen] = days[j.first_seen] || []).push(j));
+    $("list").innerHTML = Object.keys(days).sort().reverse().map(d => {
+      const w = "일월화수목금토"[new Date(d + "T00:00:00Z").getUTCDay()];
+      return `<h3 class="day">${d.slice(5).replace("-", "/")} (${w}) 새로 들어온 공고 · ${days[d].length}건</h3>` +
+        days[d].map(card).join("");
+    }).join("");
     return;
   }
   $("list").innerHTML = shown.map(card).join("");
@@ -197,7 +220,7 @@ fetch("data/jobs.json?t=" + Date.now())
   })
   .catch(() => { $("updated").textContent = "공고 목록을 불러오지 못했습니다. 잠시 후 다시 열어 주세요."; });
 
-["q", "cat", "type", "region"].forEach(id => $(id).addEventListener("input", render));
+["q", "cat", "fresh", "type", "region"].forEach(id => $(id).addEventListener("input", render));
 </script>
 </body>
 </html>
