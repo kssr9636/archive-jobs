@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05 13:59",
+  "updated_at": "2026-12-05 19:24",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -758,7 +758,7 @@
       "headcount": 3,
       "start": "2026-12-01",
       "end": "2026-12-08",
-      "url": "www.kohom.or.kr",
+      "url": "https://www.kohom.or.kr",
       "first_seen": "2026-12-02",
       "focus": false
     },
@@ -1859,7 +1859,7 @@
       "headcount": 8,
       "start": "2026-12-01",
       "end": "2026-12-16",
-      "url": " https://nikom.recruiter.co.kr/career/jobs/136221",
+      "url": "https://nikom.recruiter.co.kr/career/jobs/136221",
       "first_seen": "2026-12-02",
       "focus": false
     },
@@ -1970,7 +1970,7 @@
       "headcount": 4,
       "start": "2026-12-03",
       "end": "2026-12-17",
-      "url": "없음.",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307740",
       "first_seen": "2026-12-03",
       "focus": false
     },
