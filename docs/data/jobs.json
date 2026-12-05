@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05 19:32",
+  "updated_at": "2026-12-06 07:48",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -10,25 +10,6 @@
     "한국관광공사"
   ],
   "jobs": [
-    {
-      "category": [
-        "문화재단"
-      ],
-      "id": "artmore-95788",
-      "source": "아트모아",
-      "org": "재단법인 경강문화유산연구원",
-      "title": "매장유산(문화재) 조사연구원 채용 공고",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "서울특별시 광진구",
-      "headcount": "",
-      "start": "2026-11-20",
-      "end": "2026-12-05",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95788",
-      "sticky": true,
-      "first_seen": "2026-11-21",
-      "focus": false
-    },
     {
       "category": [
         "문화재단"
