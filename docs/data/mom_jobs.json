@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05 08:02",
+  "updated_at": "2026-12-05 14:05",
   "sources": [
     "나라일터",
     "클린아이 잡플러스",
@@ -94,21 +94,6 @@
       "category": [
         "관공서 기간제·공무직"
       ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65827&isLinkage=Y&mId=0401020100",
-      "source": "안동시청 고시공고",
-      "org": "안동시청",
-      "title": "농업기술센터 기간제 근로자(조직배양 업무보조 및 온실관리)채용 공고",
-      "region": "안동",
-      "start": "2026-12-04",
-      "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65827&isLinkage=Y&mId=0401020100",
-      "sticky": true,
-      "first_seen": "2026-12-04"
-    },
-    {
-      "category": [
-        "관공서 기간제·공무직"
-      ],
       "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65792&isLinkage=Y&mId=0401020100",
       "source": "안동시청 고시공고",
       "org": "안동시청",
@@ -117,6 +102,21 @@
       "start": "2026-12-04",
       "end": null,
       "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65792&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-04"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65827&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "농업기술센터 기간제 근로자(조직배양 업무보조 및 온실관리)채용 공고",
+      "region": "안동",
+      "start": "2026-12-04",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65827&isLinkage=Y&mId=0401020100",
       "sticky": true,
       "first_seen": "2026-12-04"
     },
