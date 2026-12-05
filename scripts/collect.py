@@ -183,6 +183,16 @@ def fetch_cleaneye(key: str) -> list[dict]:
 ALIO_URL = "https://apis.data.go.kr/1051000/recruitment/list"
 
 
+def fix_url(url, fallback: str = "") -> str:
+    """'www.○○.kr'처럼 https://가 빠진 주소는 붙여 주고, '없음' 같은 글자는 대신 fallback 주소를 씁니다."""
+    url = (url or "").strip()
+    if re.match(r"https?://", url):
+        return url
+    if re.match(r"[\w-]+(\.[\w-]+)+(/|$)", url):
+        return "https://" + url
+    return fallback
+
+
 def fetch_alio(key: str) -> list[dict]:
     jobs, page, seen = [], 1, 0
     while True:
@@ -222,7 +232,7 @@ def fetch_alio(key: str) -> list[dict]:
                 "headcount": it.get("recrutNope") or "",
                 "start": to_date(it.get("pbancBgngYmd")),
                 "end": to_date(it.get("pbancEndYmd")),
-                "url": it.get("srcUrl") or (f"https://job.alio.go.kr/recruitview.do?idx={sn}" if sn else ""),
+                "url": fix_url(it.get("srcUrl"), f"https://job.alio.go.kr/recruitview.do?idx={sn}" if sn else ""),
             })
         if not batch or seen >= int(data.get("totalCount") or 0):
             break
@@ -654,6 +664,7 @@ def main() -> None:
             continue  # 마감일을 모르는 시·구청 공고는 게시 후 30일까지만
         if job["end"] and job["end"] < today:  # 마감 지난 공고 제외
             continue
+        job["url"] = fix_url(job["url"], job["url"].strip())  # 모든 수집처 링크 정리
         if any(w in job["title"] for w in NOT_POSTING):  # 합격자 발표 등 제외
             continue
         if ENDED_RE.search(job["title"]):  # 제목에 '종료'·'모집완료' 등이 적힌 끝난 공고 제외
