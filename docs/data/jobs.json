@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 07:48",
+  "updated_at": "2026-12-07 07:50",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -10,121 +10,6 @@
     "한국관광공사"
   ],
   "jobs": [
-    {
-      "category": [
-        "문화재단"
-      ],
-      "id": "artmore-95829",
-      "source": "아트모아",
-      "org": "라인문화재단",
-      "title": "[라인문화재단] 미술관 공간기획, 운영기획, 운영관리, 상업시설 판매운영/공익재단 관리팀",
-      "hire_type": "정규직",
-      "status": "",
-      "region": "서울 강남구",
-      "headcount": "",
-      "start": "2026-11-25",
-      "end": "2026-12-06",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95829",
-      "sticky": true,
-      "first_seen": "2026-11-25",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
-      "id": "cleaneye-81540",
-      "source": "클린아이 잡플러스",
-      "org": "세미원",
-      "title": "2026년도 (재)세미원 공무직(학예사) 채용 공고",
-      "hire_type": "무기계약직",
-      "status": "모집중",
-      "region": "경기도",
-      "headcount": "1",
-      "start": "2026-11-24",
-      "end": "2026-12-06",
-      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81540",
-      "first_seen": "2026-11-24",
-      "focus": false
-    },
-    {
-      "id": "manual-yonsei-archives-2026-12-contract",
-      "source": "직접 추가",
-      "org": "연세대학교 학술문화처 기록관",
-      "title": "기록관리팀 계약직원 채용 - 학교 역사 기록의 보존관리 (1명)",
-      "category": [
-        "기록물"
-      ],
-      "hire_type": "계약직 (1년, 최대 1년 11개월)",
-      "region": "서울 신촌",
-      "start": "2026-11-25",
-      "end": "2026-12-06",
-      "note": "기록물관리전문요원 필수 · 영어 요건 없음 · 이메일 archives@yonsei.ac.kr · 면접 12/10~11 · 근무 12/21~",
-      "url": "https://archives.yonsei.ac.kr/News_Notice/view/287",
-      "status": "",
-      "headcount": "",
-      "sticky": true,
-      "first_seen": "2026-11-30",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관",
-        "문화재단"
-      ],
-      "id": "artmore-95822",
-      "source": "아트모아",
-      "org": "재단법인 세미원",
-      "title": "2026년도 공무직(학예사) 채용공고",
-      "hire_type": "정규직",
-      "status": "",
-      "region": "경기도 양평군",
-      "headcount": "",
-      "start": "2026-11-24",
-      "end": "2026-12-06",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95822",
-      "sticky": true,
-      "first_seen": "2026-11-25",
-      "focus": false
-    },
-    {
-      "category": [
-        "문화재단"
-      ],
-      "id": "artmore-95769",
-      "source": "아트모아",
-      "org": "재단법인 포항문화재단",
-      "title": "포항문화재단 시설운영팀 기간제근로자(하우스매니저) 채용 공고",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "경북 포항시",
-      "headcount": "",
-      "start": "2026-11-19",
-      "end": "2026-12-06",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95769",
-      "sticky": true,
-      "first_seen": "2026-11-20",
-      "focus": false
-    },
-    {
-      "category": [
-        "문화재단"
-      ],
-      "id": "artmore-95812",
-      "source": "아트모아",
-      "org": "재단법인 한화문화재단",
-      "title": "퐁피두센터 한화, 어시스턴트 큐레이터 채용",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "서울 영등포구",
-      "headcount": "",
-      "start": "2026-11-24",
-      "end": "2026-12-06",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95812",
-      "sticky": true,
-      "first_seen": "2026-11-25",
-      "focus": false
-    },
     {
       "category": [
         "문화재단"
