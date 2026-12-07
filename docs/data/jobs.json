@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07 07:50",
+  "updated_at": "2026-12-08 08:08",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -10,381 +10,6 @@
     "한국관광공사"
   ],
   "jobs": [
-    {
-      "category": [
-        "문화재단"
-      ],
-      "id": "artmore-95870",
-      "source": "아트모아",
-      "org": "(재)금천문화재단",
-      "title": "금천문화재단 2026년 제4차(재공고) 및 제5차 공개채용 공고",
-      "hire_type": "정규직",
-      "status": "",
-      "region": "서울 금천구",
-      "headcount": "",
-      "start": "2026-11-27",
-      "end": "2026-12-07",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95870",
-      "sticky": true,
-      "first_seen": "2026-11-28",
-      "focus": false
-    },
-    {
-      "category": [
-        "문화재단"
-      ],
-      "id": "artmore-95910",
-      "source": "아트모아",
-      "org": "(재)한국문화재단",
-      "title": "[리틀엔젤스예술단] 위촉 무용강사 모집 (한국무용/발레)",
-      "hire_type": "관계없음",
-      "status": "",
-      "region": "서울 광진구",
-      "headcount": "",
-      "start": "2026-12-01",
-      "end": "2026-12-07",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95910",
-      "sticky": true,
-      "first_seen": "2026-12-01",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
-      "id": "artmore-95959",
-      "source": "아트모아",
-      "org": "(주)오픈갤러리",
-      "title": "[오픈갤러리] 학예팀 신입 채용",
-      "hire_type": "정규직",
-      "status": "",
-      "region": "서울 성동구",
-      "headcount": "",
-      "start": "2026-12-04",
-      "end": "2026-12-07",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95959",
-      "sticky": true,
-      "first_seen": "2026-12-05",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
-      "id": "nara-400720",
-      "source": "나라일터",
-      "org": "광주교육대학교",
-      "title": "광주교육대학교 2026년 제15회 앵커사업 기간제근로자(사무원·학예사) 채용 공고",
-      "hire_type": "국가기관",
-      "status": "",
-      "region": "",
-      "headcount": "",
-      "start": "2026-12-01",
-      "end": "2026-12-07",
-      "note": "",
-      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400720&searchJobsecode=020&menuNo=401&selMenuNo=400",
-      "first_seen": "2026-11-27",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
-      "id": "artmore-95877",
-      "source": "아트모아",
-      "org": "국립세종도서관",
-      "title": "국립세종도서관 서비스이용과 공무직 근로자 채용 공...",
-      "hire_type": "정규직",
-      "status": "",
-      "region": "세종특별자치시 다솜3로",
-      "headcount": "",
-      "start": "2026-11-27",
-      "end": "2026-12-07",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95877",
-      "sticky": true,
-      "first_seen": "2026-11-28",
-      "focus": false
-    },
-    {
-      "category": [
-        "기록물"
-      ],
-      "id": "alio-307334",
-      "source": "잡알리오",
-      "org": "국방기술진흥연구소",
-      "title": "국방기술진흥연구소 2026년 하반기 기간제 정기채용_전문자격(변호사, 기록물관리자, 안전관리자)",
-      "hire_type": "비정규직",
-      "status": "모집중",
-      "region": "경남",
-      "headcount": 3,
-      "start": "2026-11-23",
-      "end": "2026-12-07",
-      "url": "https://www.krit.re.kr/",
-      "first_seen": "2026-11-23",
-      "focus": false
-    },
-    {
-      "category": [
-        "청년인턴"
-      ],
-      "id": "alio-307331",
-      "source": "잡알리오",
-      "org": "국제식물검역인증원",
-      "title": "2027년 신규직원 및 기간제근로자(장애인) 채용계획 공고",
-      "hire_type": "비정규직,청년인턴(채용형)",
-      "status": "모집중",
-      "region": "부산,인천,울산,경기,전북,전남광주,경북",
-      "headcount": 5,
-      "start": "2026-11-23",
-      "end": "2026-12-07",
-      "url": "https://www.ipab.or.kr/kor/CMS/Board/Board.do?mCode=MN015&mode=view&mgr_seq=50&board_seq=8262",
-      "first_seen": "2026-11-23",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
-      "id": "cleaneye-81728",
-      "source": "클린아이 잡플러스",
-      "org": "김대중노벨평화상기념관",
-      "title": "(재)김대중노벨평화상기념관 계약직 공개 채용 재공고(2026-014호)",
-      "hire_type": "일반계약직",
-      "status": "모집중",
-      "region": "전남광주통합특별시",
-      "headcount": "1",
-      "start": "2026-11-27",
-      "end": "2026-12-07",
-      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81728",
-      "first_seen": "2026-11-27",
-      "focus": false
-    },
-    {
-      "category": [
-        "문화재단"
-      ],
-      "id": "artmore-95859",
-      "source": "아트모아",
-      "org": "남양주문화재단",
-      "title": "남양주문화재단 기간제 직원 채용 모집 공고",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "경기 남양주시",
-      "headcount": "",
-      "start": "2026-11-26",
-      "end": "2026-12-07",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95859",
-      "sticky": true,
-      "first_seen": "2026-11-27",
-      "focus": false
-    },
-    {
-      "category": [
-        "문화재단"
-      ],
-      "id": "artmore-95841",
-      "source": "아트모아",
-      "org": "남양주문화재단",
-      "title": "2027년 제1회 남양주문화재단 직원 채용",
-      "hire_type": "정규직",
-      "status": "",
-      "region": "경기 남양주시",
-      "headcount": "",
-      "start": "2026-11-25",
-      "end": "2026-12-07",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95841",
-      "sticky": true,
-      "first_seen": "2026-11-26",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
-      "id": "cleaneye-81796",
-      "source": "클린아이 잡플러스",
-      "org": "목포문화재단",
-      "title": "목포시립도서관 개관시간연장사업 기간제근로자 채용 공고",
-      "hire_type": "기간제",
-      "status": "모집중",
-      "region": "전남광주통합특별시",
-      "headcount": "4",
-      "start": "2026-11-30",
-      "end": "2026-12-07",
-      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81796",
-      "first_seen": "2026-11-28",
-      "focus": false
-    },
-    {
-      "category": [
-        "관심기관",
-        "사서·도서관"
-      ],
-      "id": "nara-400706",
-      "source": "나라일터",
-      "org": "문화체육관광부 국립중앙도서관 국립세종도서관",
-      "title": "국립세종도서관 서비스이용과 공무직근로자 채용 공고",
-      "hire_type": "국가기관",
-      "status": "",
-      "region": "세종",
-      "headcount": "",
-      "start": "2026-12-01",
-      "end": "2026-12-07",
-      "note": "",
-      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400706&searchJobsecode=020&menuNo=401&selMenuNo=400",
-      "first_seen": "2026-11-27",
-      "focus": false
-    },
-    {
-      "category": [
-        "문화재단"
-      ],
-      "id": "artmore-95735",
-      "source": "아트모아",
-      "org": "서울문화재단",
-      "title": "2026년 서울문화재단 제3차 직원 공개채용",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "서울 동대문구",
-      "headcount": "",
-      "start": "2026-11-16",
-      "end": "2026-12-07",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95735",
-      "sticky": true,
-      "first_seen": "2026-11-17",
-      "focus": false
-    },
-    {
-      "category": [
-        "문화재단"
-      ],
-      "id": "artmore-95837",
-      "source": "아트모아",
-      "org": "성남문화재단",
-      "title": "성남아트센터 하우스매니저(기간제근로자) 채용 공고",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "경기 성남시",
-      "headcount": "",
-      "start": "2026-11-25",
-      "end": "2026-12-07",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95837",
-      "sticky": true,
-      "first_seen": "2026-11-26",
-      "focus": false
-    },
-    {
-      "category": [
-        "청년인턴"
-      ],
-      "id": "alio-307297",
-      "source": "잡알리오",
-      "org": "세종학당재단",
-      "title": "2027년 세종학당재단 상반기 체험형 청년인턴 채용 공고",
-      "hire_type": "청년인턴(체험형)",
-      "status": "모집중",
-      "region": "서울",
-      "headcount": 6,
-      "start": "2026-11-20",
-      "end": "2026-12-07",
-      "url": "http://www.ksif.or.kr/index.do, https://ksif.fairyhr.com/",
-      "first_seen": "2026-11-21",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
-      "id": "nara-401271",
-      "source": "나라일터",
-      "org": "인천광역시교육청 신송고등학교",
-      "title": "2026학년도 신송고등학교 계약제 교원(시간강사) 채용 계획",
-      "hire_type": "교육청",
-      "status": "",
-      "region": "인천",
-      "headcount": "",
-      "start": "2026-12-14",
-      "end": "2026-12-07",
-      "note": "본문: 1. 채용 기간: 2026.12.14. ~ 2026.12.18.(사서)",
-      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=401271&searchJobsecode=020&menuNo=401&selMenuNo=400",
-      "first_seen": "2026-12-04",
-      "focus": false
-    },
-    {
-      "category": [
-        "청년인턴"
-      ],
-      "id": "alio-307307",
-      "source": "잡알리오",
-      "org": "재단법인 건설기술교육원",
-      "title": "2026년 5차 기간제 근로자 채용공고",
-      "hire_type": "비정규직,청년인턴(체험형)",
-      "status": "모집중",
-      "region": "서울,인천",
-      "headcount": 11,
-      "start": "2026-11-23",
-      "end": "2026-12-07",
-      "url": "https://www.kicte.or.kr/portal/community/noticeViewAction.do?buSeqNo=25222",
-      "first_seen": "2026-11-23",
-      "focus": false
-    },
-    {
-      "category": [
-        "문화재단"
-      ],
-      "id": "artmore-95860",
-      "source": "아트모아",
-      "org": "재단법인 영월문화관광재단",
-      "title": "2026년 (재)영월문화관광재단 제6회 직원 공...",
-      "hire_type": "정규직",
-      "status": "",
-      "region": "강원특별자치도 영월군",
-      "headcount": "",
-      "start": "2026-11-26",
-      "end": "2026-12-07",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95860",
-      "sticky": true,
-      "first_seen": "2026-11-27",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
-      "id": "nara-400560",
-      "source": "나라일터",
-      "org": "전남광주통합특별시",
-      "title": "2026년도 제12회 전남광주통합특별시 지방임기제공무원 임용시험 계획 공고",
-      "hire_type": "지방자치단체",
-      "status": "",
-      "region": "",
-      "headcount": "",
-      "start": "2026-12-03",
-      "end": "2026-12-07",
-      "note": "직급: 지방학예연구사(일반임기제/7급상당)",
-      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400560&searchJobsecode=020&menuNo=401&selMenuNo=400",
-      "first_seen": "2026-11-26",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
-      "id": "artmore-95921",
-      "source": "아트모아",
-      "org": "（사）인천광역시도서관발전진흥원-율목도서관",
-      "title": "율목도서관 2027년 기간제근로자(야간) 채용 공...",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "인천광역시 제물포구",
-      "headcount": "",
-      "start": "2026-12-01",
-      "end": "2026-12-07",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95921",
-      "sticky": true,
-      "first_seen": "2026-12-02",
-      "focus": false
-    },
     {
       "category": [
         "문화재단"
@@ -717,6 +342,25 @@
       "note": "",
       "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400741&searchJobsecode=020&menuNo=401&selMenuNo=400",
       "first_seen": "2026-11-27",
+      "focus": false
+    },
+    {
+      "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "artmore-95989",
+      "source": "아트모아",
+      "org": "(주)오픈갤러리",
+      "title": "[오픈갤러리] 학예팀 신입 채용",
+      "hire_type": "정규직",
+      "status": "",
+      "region": "서울 성동구",
+      "headcount": "",
+      "start": "2026-12-07",
+      "end": "2026-12-09",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95989",
+      "sticky": true,
+      "first_seen": "2026-12-08",
       "focus": false
     },
     {
@@ -1079,7 +723,7 @@
       "category": [
         "사서·도서관"
       ],
-      "id": "city-www.gimpo.go.kr/portal/selectBbsNttView.do?key=1007&bbsNo=288&searchCnd=all&deleteAt=N&pageUnit=10&pageIndex=1&nttNo=1039790",
+      "id": "city-www.gimpo.go.kr/portal/selectBbsNttView.do?key=1007&bbsNo=288&searchCnd=all&deleteAt=N&pageUnit=10&pageIndex=2&nttNo=1039790",
       "source": "김포시청",
       "org": "김포시청",
       "title": "[김포시] 2027년 김포시 도서관과 기간제근로자 채용 공고",
@@ -1089,9 +733,9 @@
       "headcount": "",
       "start": "2026-12-01",
       "end": "2026-12-11",
-      "url": "https://www.gimpo.go.kr/portal/selectBbsNttView.do?key=1007&bbsNo=288&searchCnd=all&deleteAt=N&pageUnit=10&pageIndex=1&nttNo=1039790",
+      "url": "https://www.gimpo.go.kr/portal/selectBbsNttView.do?key=1007&bbsNo=288&searchCnd=all&deleteAt=N&pageUnit=10&pageIndex=2&nttNo=1039790",
       "sticky": true,
-      "first_seen": "2026-12-01",
+      "first_seen": "2026-12-08",
       "focus": false
     },
     {
@@ -1489,6 +1133,25 @@
     },
     {
       "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "nara-401462",
+      "source": "나라일터",
+      "org": "문화체육관광부 국립한글박물관",
+      "title": "국립한글박물관 연구교육과 기간제 근로자(교육 프로그램) 채용 공고",
+      "hire_type": "국가기관",
+      "status": "",
+      "region": "서울",
+      "headcount": "",
+      "start": "2026-12-07",
+      "end": "2026-12-14",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=401462&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-08",
+      "focus": false
+    },
+    {
+      "category": [
         "청년인턴"
       ],
       "id": "alio-307547",
@@ -1677,6 +1340,25 @@
     },
     {
       "category": [
+        "청년인턴"
+      ],
+      "id": "artmore-95990",
+      "source": "아트모아",
+      "org": "국립정동극장",
+      "title": "국립정동극장 2026년 제7차 채용공고(청년인턴-하우스운영보조)",
+      "hire_type": "인턴",
+      "status": "",
+      "region": "서울 중구",
+      "headcount": "",
+      "start": "2026-12-07",
+      "end": "2026-12-16",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95990",
+      "sticky": true,
+      "first_seen": "2026-12-08",
+      "focus": false
+    },
+    {
+      "category": [
         "문화재단"
       ],
       "id": "artmore-95853",
@@ -1733,6 +1415,25 @@
     },
     {
       "category": [
+        "기록물"
+      ],
+      "id": "nara-401405",
+      "source": "나라일터",
+      "org": "전남광주통합특별시 구례군",
+      "title": "2026년도 제3회 구례군 지방임기제공무원(기록물관리) 임용계획",
+      "hire_type": "지방자치단체",
+      "status": "",
+      "region": "",
+      "headcount": "",
+      "start": "2026-12-14",
+      "end": "2026-12-16",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=401405&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-08",
+      "focus": false
+    },
+    {
+      "category": [
         "청년인턴"
       ],
       "id": "alio-307678",
@@ -1747,6 +1448,25 @@
       "end": "2026-12-16",
       "url": "https://nikom.recruiter.co.kr/career/jobs/136221",
       "first_seen": "2026-12-02",
+      "focus": false
+    },
+    {
+      "category": [
+        "문화재단"
+      ],
+      "id": "artmore-95988",
+      "source": "아트모아",
+      "org": "(재)광명문화재단",
+      "title": "2026년 제5회 (재)광명문화재단 직원 공개채용(정규직 및 기간제근로자)",
+      "hire_type": "정규직, 계약직",
+      "status": "",
+      "region": "경기 광명시",
+      "headcount": "",
+      "start": "2026-12-07",
+      "end": "2026-12-17",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95988",
+      "sticky": true,
+      "first_seen": "2026-12-08",
       "focus": false
     },
     {
@@ -1789,6 +1509,25 @@
     },
     {
       "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "nara-401398",
+      "source": "나라일터",
+      "org": "국가보훈부 국립대한민국임시정부기념관",
+      "title": "국립대한민국임시정부기념관 한시임기제6호(학예연구사) 경력경쟁채용 공고",
+      "hire_type": "국가기관",
+      "status": "",
+      "region": "서울",
+      "headcount": "",
+      "start": "2026-12-14",
+      "end": "2026-12-17",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=401398&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-08",
+      "focus": false
+    },
+    {
+      "category": [
         "사서·도서관"
       ],
       "id": "cleaneye-81799",
@@ -1796,7 +1535,7 @@
       "org": "범어도서관",
       "title": "2026년 제6차 범어도서관 기간제근로자 채용 공고",
       "hire_type": "기간제",
-      "status": "모집예정",
+      "status": "모집중",
       "region": "대구광역시",
       "headcount": "17",
       "start": "2026-12-08",
@@ -1840,6 +1579,80 @@
       "end": "2026-12-17",
       "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81803",
       "first_seen": "2026-11-28",
+      "focus": false
+    },
+    {
+      "category": [
+        "문화재단"
+      ],
+      "id": "artmore-95997",
+      "source": "아트모아",
+      "org": "재단법인 영덕문화관광재단",
+      "title": "2026년 재단법인 영덕문화관광재단 제8차 직원 채용 공고",
+      "hire_type": "계약직, 대체인력",
+      "status": "",
+      "region": "경북 영덕군",
+      "headcount": "",
+      "start": "2026-12-07",
+      "end": "2026-12-17",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95997",
+      "sticky": true,
+      "first_seen": "2026-12-08",
+      "focus": false
+    },
+    {
+      "category": [
+        "문화재단"
+      ],
+      "id": "artmore-95986",
+      "source": "아트모아",
+      "org": "파주문화재단",
+      "title": "2026년 제5차 파주문화재단 직원채용 공고",
+      "hire_type": "정규직, 계약직",
+      "status": "",
+      "region": "경기 파주시",
+      "headcount": "",
+      "start": "2026-12-07",
+      "end": "2026-12-17",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95986",
+      "sticky": true,
+      "first_seen": "2026-12-08",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "alio-307899",
+      "source": "잡알리오",
+      "org": "한국보훈복지의료공단",
+      "title": "[중앙보훈병원] 2027년 상반기 체험형 청년인턴(장애예술인, 든든동행파트너) 채용공고",
+      "hire_type": "청년인턴(체험형)",
+      "status": "모집중",
+      "region": "서울",
+      "headcount": 53,
+      "start": "2026-12-07",
+      "end": "2026-12-17",
+      "url": "https://www.bohun.or.kr/seoul/na/ntt/selectNttInfo.do?mi=32253&bbsId=1158&bbsSysId=seoul&nttSn=192115",
+      "first_seen": "2026-12-08",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "alio-307898",
+      "source": "잡알리오",
+      "org": "한국보훈복지의료공단",
+      "title": "[중앙보훈병원] 2027년 체험형 청년인턴(행정) 채용공고",
+      "hire_type": "청년인턴(체험형)",
+      "status": "모집중",
+      "region": "서울",
+      "headcount": 3,
+      "start": "2026-12-07",
+      "end": "2026-12-17",
+      "url": "https://www.bohun.or.kr/seoul/na/ntt/selectNttInfo.do?mi=32253&bbsId=1158&bbsSysId=seoul&nttSn=192114",
+      "first_seen": "2026-12-08",
       "focus": false
     },
     {
@@ -1919,6 +1732,25 @@
     },
     {
       "category": [
+        "문화재단"
+      ],
+      "id": "artmore-96000",
+      "source": "아트모아",
+      "org": "재단법인 제천문화관광재단",
+      "title": "2026년도 제4차 (재)제천문화재단 직원 채용 ...",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "충청북도 제천시",
+      "headcount": "",
+      "start": "2026-12-07",
+      "end": "2026-12-18",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96000",
+      "sticky": true,
+      "first_seen": "2026-12-08",
+      "focus": false
+    },
+    {
+      "category": [
         "사서·도서관"
       ],
       "id": "alio-307729",
@@ -1933,6 +1765,25 @@
       "end": "2026-12-18",
       "url": "https://copyright.recruiter.co.kr/",
       "first_seen": "2026-12-03",
+      "focus": false
+    },
+    {
+      "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "artmore-96003",
+      "source": "아트모아",
+      "org": "권정호 미술관",
+      "title": "권정호 미술관 '학예실장(경력직 큐레이터)' 모집...",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "대구광역시 동구",
+      "headcount": "",
+      "start": "2026-12-07",
+      "end": "2026-12-19",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96003",
+      "sticky": true,
+      "first_seen": "2026-12-08",
       "focus": false
     },
     {
@@ -1952,6 +1803,63 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95939",
       "sticky": true,
       "first_seen": "2026-12-03",
+      "focus": false
+    },
+    {
+      "category": [
+        "문화재단"
+      ],
+      "id": "artmore-95983",
+      "source": "아트모아",
+      "org": "재단법인 통영국제음악재단",
+      "title": "2027 통영국제음악재단 교육사업 지도자 및 강사 모집 공고(통영시립소년소녀합창단 지휘자/합창지도자)",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "경남 통영시",
+      "headcount": "",
+      "start": "2026-12-07",
+      "end": "2026-12-21",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95983",
+      "sticky": true,
+      "first_seen": "2026-12-08",
+      "focus": false
+    },
+    {
+      "category": [
+        "문화재단"
+      ],
+      "id": "artmore-95982",
+      "source": "아트모아",
+      "org": "재단법인 통영국제음악재단",
+      "title": "2027 통영국제음악재단 교육사업 지도자 및 강사 모집 공고(통영시민합창단 지휘자, 반주자, 합창지도자)",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "경남 통영시",
+      "headcount": "",
+      "start": "2026-12-07",
+      "end": "2026-12-21",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95982",
+      "sticky": true,
+      "first_seen": "2026-12-08",
+      "focus": false
+    },
+    {
+      "category": [
+        "문화재단"
+      ],
+      "id": "artmore-95980",
+      "source": "아트모아",
+      "org": "재단법인 통영국제음악재단",
+      "title": "2027 통영국제음악재단 교육사업 지도자 및 강사 모집 공고(통영시민오케스트라 음악감독/교육강사)",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "경남 통영시",
+      "headcount": "",
+      "start": "2026-12-07",
+      "end": "2026-12-21",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95980",
+      "sticky": true,
+      "first_seen": "2026-12-08",
       "focus": false
     },
     {
@@ -1990,6 +1898,26 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95844",
       "sticky": true,
       "first_seen": "2026-11-26",
+      "focus": false
+    },
+    {
+      "category": [
+        "관심기관",
+        "사서·도서관"
+      ],
+      "id": "artmore-95987",
+      "source": "아트모아",
+      "org": "(주)데이터클립",
+      "title": "[국립중앙도서관 실감체험관] 전시 운영 및 영어 도슨트 채용",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "서울 서초구",
+      "headcount": "",
+      "start": "2026-12-07",
+      "end": "2026-12-31",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95987",
+      "sticky": true,
+      "first_seen": "2026-12-08",
       "focus": false
     },
     {
