@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 08:12",
+  "updated_at": "2026-12-08 12:27",
   "sources": [
     "나라일터",
     "클린아이 잡플러스",
@@ -60,6 +60,21 @@
       "start": "2026-12-07",
       "end": null,
       "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65864&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-08"
+    },
+    {
+      "category": [
+        "사회복지"
+      ],
+      "id": "board-www.andong.go.kr/portal/bbs/view.do?bIdx=783279&ptIdx=69&mId=0602020000",
+      "source": "안동시청 구인구직",
+      "org": "안동시청",
+      "title": "의성주간보호센터 <사회복지사> 채용 공고",
+      "region": "안동",
+      "start": "2026-12-08",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/bbs/view.do?bIdx=783279&ptIdx=69&mId=0602020000",
       "sticky": true,
       "first_seen": "2026-12-08"
     },
@@ -243,21 +258,6 @@
       "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65625&isLinkage=Y&mId=0401020100",
       "sticky": true,
       "first_seen": "2026-12-01"
-    },
-    {
-      "category": [
-        "사회복지"
-      ],
-      "id": "board-www.andong.go.kr/portal/bbs/view.do?bIdx=782904&ptIdx=69&mId=0602020000",
-      "source": "안동시청 구인구직",
-      "org": "안동시청",
-      "title": "의성주간보호센터 <사회복지사> 채용 공고",
-      "region": "안동",
-      "start": "2026-11-23",
-      "end": null,
-      "url": "https://www.andong.go.kr/portal/bbs/view.do?bIdx=782904&ptIdx=69&mId=0602020000",
-      "sticky": true,
-      "first_seen": "2026-11-23"
     },
     {
       "category": [
@@ -658,21 +658,6 @@
       "category": [
         "관공서 기간제·공무직"
       ],
-      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32252&dn=",
-      "source": "예천군청 채용공고",
-      "org": "예천군청",
-      "title": "2027년 호명읍 쓰레기 불법투기 감시 및 환경노무 기간제근로자 채용",
-      "region": "예천",
-      "start": "2026-12-07",
-      "end": null,
-      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32252&dn=",
-      "sticky": true,
-      "first_seen": "2026-12-08"
-    },
-    {
-      "category": [
-        "관공서 기간제·공무직"
-      ],
       "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32232&dn=",
       "source": "예천군청 채용공고",
       "org": "예천군청",
@@ -683,6 +668,21 @@
       "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32232&dn=",
       "sticky": true,
       "first_seen": "2026-12-07"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32252&dn=",
+      "source": "예천군청 채용공고",
+      "org": "예천군청",
+      "title": "2027년 호명읍 쓰레기 불법투기 감시 및 환경노무 기간제근로자 채용",
+      "region": "예천",
+      "start": "2026-12-07",
+      "end": null,
+      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32252&dn=",
+      "sticky": true,
+      "first_seen": "2026-12-08"
     },
     {
       "category": [
@@ -944,16 +944,16 @@
       "category": [
         "사회복지"
       ],
-      "id": "board-www.ycg.kr/open.content/ko/participate/recruit/?i=190863",
+      "id": "board-www.ycg.kr/open.content/ko/participate/recruit/?i=190863&p=2",
       "source": "예천군청 구인정보",
       "org": "예천군청",
       "title": "(사)대한노인회 예천군지회 노인일자리 담당자 채용 공고",
       "region": "예천",
       "start": "2026-12-03",
       "end": null,
-      "url": "https://www.ycg.kr/open.content/ko/participate/recruit/?i=190863",
+      "url": "https://www.ycg.kr/open.content/ko/participate/recruit/?i=190863&p=2",
       "sticky": true,
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-08"
     },
     {
       "category": [
@@ -989,16 +989,16 @@
       "category": [
         "사회복지"
       ],
-      "id": "board-www.ycg.kr/open.content/ko/participate/recruit/?i=190715&p=2",
+      "id": "board-www.ycg.kr/open.content/ko/participate/recruit/?i=190715&p=3",
       "source": "예천군청 구인정보",
       "org": "예천군청",
       "title": "참길지역아동센터 생활복지사 채용 공고",
       "region": "예천",
       "start": "2026-12-01",
       "end": null,
-      "url": "https://www.ycg.kr/open.content/ko/participate/recruit/?i=190715&p=2",
+      "url": "https://www.ycg.kr/open.content/ko/participate/recruit/?i=190715&p=3",
       "sticky": true,
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-08"
     },
     {
       "category": [

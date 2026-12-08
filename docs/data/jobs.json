@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 08:08",
+  "updated_at": "2026-12-08 12:23",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -1490,6 +1490,25 @@
     },
     {
       "category": [
+        "문화재단"
+      ],
+      "id": "artmore-96006",
+      "source": "아트모아",
+      "org": "강원문화재단",
+      "title": "2026년 제3회 (재)강원문화재단 직원 공개모집 공고",
+      "hire_type": "정규직, 계약직",
+      "status": "",
+      "region": "강원특별자치도 춘천시",
+      "headcount": "",
+      "start": "2026-12-08",
+      "end": "2026-12-17",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96006",
+      "sticky": true,
+      "first_seen": "2026-12-08",
+      "focus": false
+    },
+    {
+      "category": [
         "사서·도서관"
       ],
       "id": "artmore-95937",
@@ -1694,6 +1713,26 @@
     },
     {
       "category": [
+        "관심기관",
+        "사서·도서관"
+      ],
+      "id": "artmore-95987",
+      "source": "아트모아",
+      "org": "(주)데이터클립",
+      "title": "[국립중앙도서관 실감체험관] 전시 운영 및 영어 도슨트 채용",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "서울 서초구",
+      "headcount": "",
+      "start": "2026-12-07",
+      "end": "2026-12-18",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95987",
+      "sticky": true,
+      "first_seen": "2026-12-08",
+      "focus": false
+    },
+    {
+      "category": [
         "사서·도서관"
       ],
       "id": "artmore-95974",
@@ -1807,63 +1846,6 @@
     },
     {
       "category": [
-        "문화재단"
-      ],
-      "id": "artmore-95983",
-      "source": "아트모아",
-      "org": "재단법인 통영국제음악재단",
-      "title": "2027 통영국제음악재단 교육사업 지도자 및 강사 모집 공고(통영시립소년소녀합창단 지휘자/합창지도자)",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "경남 통영시",
-      "headcount": "",
-      "start": "2026-12-07",
-      "end": "2026-12-21",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95983",
-      "sticky": true,
-      "first_seen": "2026-12-08",
-      "focus": false
-    },
-    {
-      "category": [
-        "문화재단"
-      ],
-      "id": "artmore-95982",
-      "source": "아트모아",
-      "org": "재단법인 통영국제음악재단",
-      "title": "2027 통영국제음악재단 교육사업 지도자 및 강사 모집 공고(통영시민합창단 지휘자, 반주자, 합창지도자)",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "경남 통영시",
-      "headcount": "",
-      "start": "2026-12-07",
-      "end": "2026-12-21",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95982",
-      "sticky": true,
-      "first_seen": "2026-12-08",
-      "focus": false
-    },
-    {
-      "category": [
-        "문화재단"
-      ],
-      "id": "artmore-95980",
-      "source": "아트모아",
-      "org": "재단법인 통영국제음악재단",
-      "title": "2027 통영국제음악재단 교육사업 지도자 및 강사 모집 공고(통영시민오케스트라 음악감독/교육강사)",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "경남 통영시",
-      "headcount": "",
-      "start": "2026-12-07",
-      "end": "2026-12-21",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95980",
-      "sticky": true,
-      "first_seen": "2026-12-08",
-      "focus": false
-    },
-    {
-      "category": [
         "박물관·역사관·문학관"
       ],
       "id": "nara-401105",
@@ -1883,6 +1865,24 @@
     },
     {
       "category": [
+        "청년인턴"
+      ],
+      "id": "alio-307910",
+      "source": "잡알리오",
+      "org": "한국행정연구원",
+      "title": "2026년 제4차 청년인턴(장애인 제한경쟁) 채용 공고",
+      "hire_type": "청년인턴(체험형)",
+      "status": "모집중",
+      "region": "서울",
+      "headcount": 4,
+      "start": "2026-12-08",
+      "end": "2026-12-22",
+      "url": "https://kipahr.recruiter.co.kr/appsite/company/index",
+      "first_seen": "2026-12-08",
+      "focus": false
+    },
+    {
+      "category": [
         "문화재단"
       ],
       "id": "artmore-95844",
@@ -1898,26 +1898,6 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95844",
       "sticky": true,
       "first_seen": "2026-11-26",
-      "focus": false
-    },
-    {
-      "category": [
-        "관심기관",
-        "사서·도서관"
-      ],
-      "id": "artmore-95987",
-      "source": "아트모아",
-      "org": "(주)데이터클립",
-      "title": "[국립중앙도서관 실감체험관] 전시 운영 및 영어 도슨트 채용",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "서울 서초구",
-      "headcount": "",
-      "start": "2026-12-07",
-      "end": "2026-12-31",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95987",
-      "sticky": true,
-      "first_seen": "2026-12-08",
       "focus": false
     },
     {
