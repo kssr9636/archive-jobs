@@ -1,25 +1,11 @@
 {
-  "updated_at": "2026-12-08 16:37",
+  "updated_at": "2026-12-09 08:06",
   "sources": [
     "나라일터",
     "클린아이 잡플러스",
     "시·군청 게시판"
   ],
   "jobs": [
-    {
-      "category": [
-        "관공서 기간제·공무직"
-      ],
-      "id": "cleaneye-81846",
-      "source": "클린아이 잡플러스",
-      "org": "경상북도안동의료원",
-      "title": "계약직 장례지도사 채용공고[긴급]",
-      "region": "안동",
-      "start": "2026-11-30",
-      "end": "2026-12-08",
-      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81846",
-      "first_seen": "2026-11-30"
-    },
     {
       "category": [
         "관공서 기간제·공무직"
@@ -33,6 +19,34 @@
       "end": "2026-12-14",
       "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82064",
       "first_seen": "2026-12-03"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "nara-401594",
+      "source": "나라일터",
+      "org": "국립경국대학교",
+      "title": "2026년 11차 국립경국대학교 글로컬대학 기간제 계약직원 공개채용 채용 공고",
+      "region": "안동",
+      "start": "2026-12-14",
+      "end": "2026-12-18",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=401594&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-09"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "cleaneye-82259",
+      "source": "클린아이 잡플러스",
+      "org": "안동시한국정신문화재단",
+      "title": "2027년 제1차 계약직 직원 채용 공고",
+      "region": "안동",
+      "start": "2026-12-07",
+      "end": "2026-12-18",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82259",
+      "first_seen": "2026-12-09"
     },
     {
       "category": [
@@ -52,16 +66,16 @@
       "category": [
         "관공서 기간제·공무직"
       ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65864&isLinkage=Y&mId=0401020100",
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65904&isLinkage=Y&mId=0401020100",
       "source": "안동시청 고시공고",
       "org": "안동시청",
-      "title": "농업기술센터 기간제근로자(종합검정실 업무보조) 채용 공고",
+      "title": "2026년 12월 안동시 생활폐기물처리시설 기간제 근로자 채용 공고",
       "region": "안동",
-      "start": "2026-12-07",
+      "start": "2026-12-09",
       "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65864&isLinkage=Y&mId=0401020100",
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65904&isLinkage=Y&mId=0401020100",
       "sticky": true,
-      "first_seen": "2026-12-08"
+      "first_seen": "2026-12-09"
     },
     {
       "category": [
@@ -167,6 +181,21 @@
       "url": "https://www.andong.go.kr/portal/bbs/view.do?bIdx=783086&ptIdx=69&mId=0602020000",
       "sticky": true,
       "first_seen": "2026-12-01"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65864&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "농업기술센터 기간제근로자(종합검정실 업무보조) 채용 공고",
+      "region": "안동",
+      "start": "2026-12-07",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65864&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-08"
     },
     {
       "category": [
@@ -583,6 +612,21 @@
       "category": [
         "관공서 기간제·공무직"
       ],
+      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32258&dn=",
+      "source": "예천군청 채용공고",
+      "org": "예천군청",
+      "title": "2027년 은풍면 이불빨래방 기간제근로자 채용 공고",
+      "region": "예천",
+      "start": "2026-12-09",
+      "end": null,
+      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32258&dn=",
+      "sticky": true,
+      "first_seen": "2026-12-09"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
       "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32249&dn=",
       "source": "예천군청 채용공고",
       "org": "예천군청",
@@ -673,16 +717,16 @@
       "category": [
         "관공서 기간제·공무직"
       ],
-      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32252&dn=",
+      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32252&p=2&dn=",
       "source": "예천군청 채용공고",
       "org": "예천군청",
       "title": "2027년 호명읍 쓰레기 불법투기 감시 및 환경노무 기간제근로자 채용",
       "region": "예천",
       "start": "2026-12-07",
       "end": null,
-      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32252&dn=",
+      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32252&p=2&dn=",
       "sticky": true,
-      "first_seen": "2026-12-08"
+      "first_seen": "2026-12-09"
     },
     {
       "category": [
@@ -794,16 +838,16 @@
       "category": [
         "관공서 기간제·공무직"
       ],
-      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32221&p=2&dn=",
+      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32221&p=3&dn=",
       "source": "예천군청 채용공고",
       "org": "예천군청",
       "title": "2027 예천군농업기술센터 기간제근로자 채용 공고",
       "region": "예천",
       "start": "2026-12-04",
       "end": null,
-      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32221&p=2&dn=",
+      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32221&p=3&dn=",
       "sticky": true,
-      "first_seen": "2026-12-07"
+      "first_seen": "2026-12-09"
     },
     {
       "category": [
@@ -929,16 +973,16 @@
       "category": [
         "사회복지"
       ],
-      "id": "board-www.ycg.kr/open.content/ko/participate/recruit/?i=190865",
+      "id": "board-www.ycg.kr/open.content/ko/participate/recruit/?i=190865&p=2",
       "source": "예천군청 구인정보",
       "org": "예천군청",
       "title": "예천재가노인통합지원센터 사회복지사(계약직) 채용",
       "region": "예천",
       "start": "2026-12-03",
       "end": null,
-      "url": "https://www.ycg.kr/open.content/ko/participate/recruit/?i=190865",
+      "url": "https://www.ycg.kr/open.content/ko/participate/recruit/?i=190865&p=2",
       "sticky": true,
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-09"
     },
     {
       "category": [
