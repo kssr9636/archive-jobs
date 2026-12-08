@@ -635,21 +635,34 @@ def main() -> None:
         print(f"[직접 추가] {len(manual)}건")
     except (OSError, ValueError) as e:
         print(f"[직접 추가] 읽지 못함: {e}")
+    failed = []
     for name, fetch, required in SOURCES:
         print(f"[{name}] 받아오는 중...")
-        try:
-            jobs = fetch(key)
-        except PermissionError as e:
-            print(f"  건너뜀: {e}")
-            continue
-        except Exception as e:  # noqa: BLE001
-            if required:
-                sys.exit(f"  [{name}] 실패: {e}")
-            print(f"  건너뜀(오류): {e}")
+        jobs, err = None, None
+        for attempt in range(3):  # 서버가 잠깐 오류를 내면 조금 기다렸다 다시 시도
+            try:
+                jobs = fetch(key)
+                break
+            except PermissionError as e:
+                err = e
+                break
+            except Exception as e:  # noqa: BLE001
+                err = e
+                print(f"  {attempt + 1}번째 시도 실패: {str(e)[:100]}")
+                if attempt < 2:
+                    time.sleep(30)
+        if jobs is None:
+            # 실패해도 전체를 멈추지 않고, 지난번에 받아 둔 이 수집처 공고를 그대로 유지합니다.
+            kept = [j for j in old.values() if j.get("source") == name]
+            print(f"  건너뜀(오류: {str(err)[:100]}) → 지난번 공고 {len(kept)}건 유지")
+            found.extend(kept)
+            failed.append(name)
             continue
         print(f"  → 기록물관리 관련 {len(jobs)}건")
         found.extend(jobs)
         sources.append(name)
+    if not sources:
+        sys.exit("모든 수집처가 실패해서 이번에는 저장하지 않습니다.")
 
     # 시·구청 게시판에서 밀려난 공고도 마감 전까지는 계속 보여줍니다.
     keep_from = (now - timedelta(days=CITY_KEEP_DAYS)).strftime("%Y-%m-%d")
