@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 14:05",
+  "updated_at": "2026-12-08 16:17",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -1000,6 +1000,25 @@
     },
     {
       "category": [
+        "사서·도서관"
+      ],
+      "id": "nara-401576",
+      "source": "나라일터",
+      "org": "인천광역시교육청 인천광역시동부교육지원청 만수북중학교",
+      "title": "2027학년도 계약제교원(사서, 특수, 국어) 채용",
+      "hire_type": "교육청",
+      "status": "",
+      "region": "인천",
+      "headcount": "",
+      "start": "2026-12-08",
+      "end": "2026-12-13",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=401576&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-08",
+      "focus": false
+    },
+    {
+      "category": [
         "문화재단"
       ],
       "id": "artmore-95932",
@@ -1623,6 +1642,25 @@
       "category": [
         "문화재단"
       ],
+      "id": "artmore-96009",
+      "source": "아트모아",
+      "org": "충북문화재단",
+      "title": "2026년 (재)충북문화재단 제6차 직원(기간제근로자) 공개채용 공고",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "충북 청주시",
+      "headcount": "",
+      "start": "2026-12-08",
+      "end": "2026-12-17",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96009",
+      "sticky": true,
+      "first_seen": "2026-12-08",
+      "focus": false
+    },
+    {
+      "category": [
+        "문화재단"
+      ],
       "id": "artmore-95986",
       "source": "아트모아",
       "org": "파주문화재단",
@@ -1771,6 +1809,24 @@
     },
     {
       "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "cleaneye-82236",
+      "source": "클린아이 잡플러스",
+      "org": "재단법인 전라남도문화재단",
+      "title": "2027년 1차 기간제근로자 채용 공고(홍보 콘텐츠 제작 및 관리-육아휴직 대체)",
+      "hire_type": "기간제",
+      "status": "모집중",
+      "region": "전남광주통합특별시",
+      "headcount": "1",
+      "start": "2026-12-08",
+      "end": "2026-12-18",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82236",
+      "first_seen": "2026-12-08",
+      "focus": false
+    },
+    {
+      "category": [
         "문화재단"
       ],
       "id": "artmore-96000",
@@ -1898,6 +1954,25 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95844",
       "sticky": true,
       "first_seen": "2026-11-26",
+      "focus": false
+    },
+    {
+      "category": [
+        "문화재단"
+      ],
+      "id": "artmore-96008",
+      "source": "아트모아",
+      "org": "(재)GS문화재단",
+      "title": "[GS문화재단] GS아트센터 하우스어셔 모집 공고(~12/25 서류 접수 마감)",
+      "hire_type": "시간선택제",
+      "status": "",
+      "region": "서울 강남구",
+      "headcount": "",
+      "start": "2026-12-08",
+      "end": "2026-12-25",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96008",
+      "sticky": true,
+      "first_seen": "2026-12-08",
       "focus": false
     },
     {
