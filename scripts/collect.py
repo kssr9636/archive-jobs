@@ -13,6 +13,7 @@ docs/data/jobs.json 파일로 저장합니다.
 실행 전에 환경변수 DATA_GO_KR_KEY 에 공공데이터포털 인증키를 넣어야 합니다.
 """
 
+import html
 import json
 import os
 import re
@@ -593,6 +594,47 @@ def fetch_kto(key: str) -> list[dict]:
     return jobs
 
 
+# ------------------------------------------------------------------ 한국기록전문가협회 채용공고 게시판
+ARCHIVISTS_URL = "https://www.archivists.or.kr/category/NOTICE/%EC%B1%84%EC%9A%A9%EA%B3%B5%EA%B3%A0"
+ARCH_END_RE = re.compile(r"접수\s*기간[^~]{0,40}~\s*(?:(20\d\d)\s*[.\-/년]\s*)?(\d{1,2})\s*[.\-/월]\s*(\d{1,2})")
+
+
+def fetch_archivists(key: str) -> list[dict]:
+    """기록물관리직 채용공고만 올라오는 협회 게시판. 대학·공단 등 다른 수집처에 없는 공고를 채워 줍니다."""
+    resp = requests.get(ARCHIVISTS_URL, headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
+    resp.raise_for_status()
+    jobs = []
+    for item in resp.text.split('<li class="item_category">')[1:]:
+        m_id = re.search(r'href="/(\d+)"', item)
+        m_title = re.search(r'data-tiara-copy="([^"]+)"', item)
+        if not (m_id and m_title):
+            continue
+        title = html.unescape(m_title.group(1))
+        if "채용" not in title:
+            continue
+        text = html.unescape(re.sub(r"<[^>]+>", " ", item))
+        dates = DATE_RE.findall(text)
+        posted = f"{dates[-1][0]}-{int(dates[-1][1]):02d}-{int(dates[-1][2]):02d}" if dates else None
+        end = None
+        m = ARCH_END_RE.search(text)
+        if m:
+            year = int(m.group(1) or (posted or "2000")[:4])
+            mon, day = int(m.group(2)), int(m.group(3))
+            if posted and not m.group(1) and mon < int(posted[5:7]):
+                year += 1
+            end = f"{year}-{mon:02d}-{day:02d}"
+        if not end:
+            continue  # 마감일을 알 수 없는 글은 건너뜀(오래된 글이 계속 남지 않게)
+        org = re.sub(r"^\s*\[[^\]]*\]\s*", "", title).split()[0]
+        jobs.append({
+            "category": ["기록물"], "id": f"archivists-{m_id.group(1)}", "source": "한국기록전문가협회",
+            "org": org, "title": re.sub(r"^\s*\[채용공고\]\s*", "", title), "hire_type": "", "status": "모집중",
+            "region": "", "start": posted, "end": end,
+            "url": f"https://www.archivists.or.kr/{m_id.group(1)}",
+        })
+    return jobs
+
+
 SOURCES = [
     ("클린아이 잡플러스", fetch_cleaneye, True),  # True = 꼭 성공해야 함
     ("잡알리오", fetch_alio, False),  # False = 실패해도 건너뜀
@@ -601,6 +643,7 @@ SOURCES = [
     ("아트모아", fetch_artmore, False),
     ("외교부 국제기구 인턴", fetch_mofa, False),
     ("한국관광공사", fetch_kto, False),
+    ("한국기록전문가협회", fetch_archivists, False),
 ]
 
 # 제목에 이미 끝났다고 적힌 공고(예: '종료 ○○ 채용', '[마감]', '(모집완료)')는 뺍니다.
