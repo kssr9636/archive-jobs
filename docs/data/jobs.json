@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09 08:02",
+  "updated_at": "2026-12-09 14:29",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -7,8 +7,7 @@
     "시·구청 홈페이지",
     "아트모아",
     "외교부 국제기구 인턴",
-    "한국관광공사",
-    "한국기록전문가협회"
+    "한국관광공사"
   ],
   "jobs": [
     {
@@ -441,6 +440,25 @@
       "note": "",
       "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=400941&searchJobsecode=020&menuNo=401&selMenuNo=400",
       "first_seen": "2026-12-01",
+      "focus": false
+    },
+    {
+      "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "nara-401645",
+      "source": "나라일터",
+      "org": "서울특별시 금천구",
+      "title": "시간선택제임기제 공무원(라급, 학예) 경력경쟁채용 공고",
+      "hire_type": "지방자치단체",
+      "status": "",
+      "region": "서울",
+      "headcount": "",
+      "start": "2026-12-07",
+      "end": "2026-12-11",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=401645&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-09",
       "focus": false
     },
     {
@@ -1569,6 +1587,42 @@
     },
     {
       "category": [
+        "사서·도서관"
+      ],
+      "id": "cleaneye-82278",
+      "source": "클린아이 잡플러스",
+      "org": "성동문화재단",
+      "title": "성동구립무지개도서관 성동책마루기간제 근로자(초단시간) 채용 공고",
+      "hire_type": "기간제",
+      "status": "모집예정",
+      "region": "서울특별시",
+      "headcount": "1",
+      "start": "2026-12-10",
+      "end": "2026-12-20",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82278",
+      "first_seen": "2026-12-09",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "cleaneye-82268",
+      "source": "클린아이 잡플러스",
+      "org": "성동문화재단",
+      "title": "성동구립금호도서관 기간제근로자(초단시간) 채용 공고",
+      "hire_type": "기간제",
+      "status": "모집예정",
+      "region": "서울특별시",
+      "headcount": "1",
+      "start": "2026-12-10",
+      "end": "2026-12-20",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82268",
+      "first_seen": "2026-12-09",
+      "focus": false
+    },
+    {
+      "category": [
         "문화재단"
       ],
       "id": "artmore-95939",
@@ -1674,7 +1728,7 @@
       "headcount": 2,
       "start": "2026-12-09",
       "end": "2026-12-23",
-      "url": "https://ksure-j.incruit.com",
+      "url": "https://www.ksure.or.kr/rh-kr/bbs/i-425/detail.do?ntt_sn=624572",
       "first_seen": "2026-12-09",
       "focus": false
     },
@@ -1692,7 +1746,7 @@
       "headcount": 1,
       "start": "2026-12-09",
       "end": "2026-12-24",
-      "url": "https://klac.or.kr/#",
+      "url": "https://klac.or.kr/notification/hireNotice/selectHireNoticeView.do?boardCode=241&contentId=AD_0000171589",
       "first_seen": "2026-12-09",
       "focus": false
     },
