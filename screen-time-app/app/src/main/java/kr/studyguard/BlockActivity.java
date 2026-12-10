@@ -34,7 +34,7 @@ public class BlockActivity extends Activity {
     private int pos;
     private boolean revealed;
 
-    private LinearLayout tabs;
+    private LinearLayout tabs, linkBox;
     private TextView cardTag, cardCount, cardFront, cardBack, revealBtn;
 
     @Override protected void onCreate(Bundle b) {
@@ -135,6 +135,10 @@ public class BlockActivity extends Activity {
         nav.addView(next, new LinearLayout.LayoutParams(ui.dp(52), ui.dp(52)));
         box.addView(nav, ui.top(Ui.fill(), 14));
 
+        /* ---------- 과목 바로가기 ---------- */
+        linkBox = ui.column();
+        box.addView(linkBox, ui.top(Ui.fill(), 22));
+
         /* ---------- 하루 서고 / 홈 ---------- */
         TextView haru = ui.text("📋  하루 서고에서 할 일 보기", 15, Color.WHITE, true);
         haru.setGravity(Gravity.CENTER);
@@ -143,7 +147,7 @@ public class BlockActivity extends Activity {
         haru.setOnClickListener(v -> {
             try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(HARU_URL))); } catch (Exception ignored) { }
         });
-        box.addView(haru, ui.top(Ui.fill(), 26));
+        box.addView(haru, ui.top(Ui.fill(), 18));
 
         TextView home = ui.text("홈 화면으로", 14, SOFT, false);
         home.setGravity(Gravity.CENTER);
@@ -200,6 +204,47 @@ public class BlockActivity extends Activity {
         if (pos >= cards.size()) pos = 0;
         revealed = false;
         show();
+        buildLinks();
+    }
+
+    /** 지금 고른 과목의 공부 아티팩트 + 내 바로가기를 두 칸씩 버튼으로 */
+    private void buildLinks() {
+        linkBox.removeAllViews();
+        List<Links.Link> all = new ArrayList<>(Links.forSubject(subject));
+        all.addAll(Links.mine(prefs));
+        if (all.isEmpty()) return;
+        String head = subject != null && !Links.forSubject(subject).isEmpty()
+                ? Cards.name(subject) + " 공부하러 가기" : "공부하러 가기";
+        TextView h = ui.text(head, 13, SOFT, true);
+        linkBox.addView(h, ui.top(Ui.wrap(), 0));
+        LinearLayout row = null;
+        for (int i = 0; i < all.size(); i++) {
+            Links.Link l = all.get(i);
+            if (i % 2 == 0) {
+                row = ui.row();
+                linkBox.addView(row, ui.top(Ui.fill(), 8));
+            }
+            TextView b = ui.text(l.name, 14, Ui.ACCENT_DEEP, true);
+            b.setGravity(Gravity.CENTER);
+            b.setSingleLine(true);
+            b.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            b.setPadding(ui.dp(10), ui.dp(12), ui.dp(10), ui.dp(12));
+            ui.pressable(b, 0xEEFFFFFF, 16);
+            b.setOnClickListener(v -> open(l.url));
+            LinearLayout.LayoutParams lp = Ui.weight(1);
+            if (i % 2 == 1) lp.leftMargin = ui.dp(8);
+            row.addView(b, lp);
+        }
+        // 홀수 개면 마지막 줄 오른쪽 빈칸 채우기
+        if (all.size() % 2 == 1) {
+            LinearLayout.LayoutParams lp = Ui.weight(1);
+            lp.leftMargin = ui.dp(8);
+            row.addView(new android.view.View(this), lp);
+        }
+    }
+
+    private void open(String url) {
+        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception ignored) { }
     }
 
     private void move(int d) {

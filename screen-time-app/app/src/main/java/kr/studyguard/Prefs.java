@@ -97,4 +97,8 @@ final class Prefs {
     /** 직접 만든 카드: 한 줄에 하나, "앞면 = 뒷면" */
     String myCards() { return sp.getString("myCards", ""); }
     void setMyCards(String s) { sp.edit().putString("myCards", s).apply(); }
+
+    /** 내 바로가기: 한 줄에 "이름 = 주소" */
+    String myLinks() { return sp.getString("myLinks", ""); }
+    void setMyLinks(String s) { sp.edit().putString("myLinks", s).apply(); }
 }

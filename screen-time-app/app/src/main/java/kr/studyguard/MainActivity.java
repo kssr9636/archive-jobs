@@ -221,6 +221,38 @@ public class MainActivity extends Activity {
         mk.addView(saveRow, ui.top(Ui.fill(), 10));
         root.addView(mk, ui.top(Ui.fill(), 14));
 
+        /* ---------- 내 바로가기 ---------- */
+        LinearLayout lk = ui.card("내 바로가기 만들기",
+                "잠금 화면에 공부 페이지 버튼을 더 놓아요. 한 줄에 '이름 = 주소'");
+        EditText links = new EditText(this);
+        links.setText(prefs.myLinks());
+        links.setMinLines(3);
+        links.setTextSize(15);
+        links.setGravity(Gravity.TOP | Gravity.START);
+        links.setHint("NCS 문제은행 = https://claude.ai/artifact/...\n채용공고 = https://claude.ai/artifact/...");
+        links.setBackground(Ui.round(Ui.BG, ui.dp(14)));
+        links.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
+        links.setEnabled(editable);
+        lk.addView(links, ui.top(Ui.fill(), 8));
+        TextView lkTip = ui.text(editable
+                ? "아티팩트 화면의 '공유 → 링크 복사'로 주소를 가져올 수 있어요."
+                : "집중 시간에는 바로가기를 바꿀 수 없어요. 위쪽 '그래도 설정 바꾸기'를 누르면 바꿀 수 있어요.",
+                12, Ui.MUTED, false);
+        lk.addView(lkTip, ui.top(Ui.fill(), 6));
+        if (editable) {
+            TextView saveL = ui.pill("저장하기", true);
+            saveL.setOnClickListener(v -> {
+                prefs.setMyLinks(links.getText().toString());
+                Toast.makeText(this, "바로가기를 저장했어요.", Toast.LENGTH_SHORT).show();
+                build();
+            });
+            LinearLayout saveLRow = ui.row();
+            saveLRow.setGravity(Gravity.END);
+            saveLRow.addView(saveL);
+            lk.addView(saveLRow, ui.top(Ui.fill(), 10));
+        }
+        root.addView(lk, ui.top(Ui.fill(), 14));
+
         TextView foot = ui.text("이 앱은 인터넷 권한이 없어서 휴대폰 정보를 밖으로 보내지 않아요.", 12, Ui.MUTED, false);
         foot.setGravity(Gravity.CENTER);
         root.addView(foot, ui.top(Ui.fill(), 20));
