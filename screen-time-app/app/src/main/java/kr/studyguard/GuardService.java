@@ -130,7 +130,7 @@ public class GuardService extends Service {
         lastQuery = now;
 
         Prefs p = new Prefs(this);
-        if (!p.enabled() || p.allowedNow()) return;
+        if (!p.enabled()) return;
 
         // 1) 잠근 앱이 화면 맨 앞에 열려 있으면 잠금 화면
         if (currentPkg != null && !currentPkg.equals(getPackageName())
@@ -143,6 +143,7 @@ public class GuardService extends Service {
         // 2) 잠근 앱이 작은 화면(PIP)으로 2초 넘게 떠 있으면: 영상·소리를 멈추고 잠금 화면
         if (now - lastPipAt < 3000) return;
         for (String pkg : p.blocked()) {
+            if (!p.shouldBlock(pkg)) continue;
             Long since = pausedSince.get(pkg);
             Integer st = state.get(pkg);
             if (st != null && st == 2 && since != null && now - since > 2000) {

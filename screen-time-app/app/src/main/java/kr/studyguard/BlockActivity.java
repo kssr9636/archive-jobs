@@ -68,13 +68,13 @@ public class BlockActivity extends Activity {
         title.setGravity(Gravity.CENTER);
         box.addView(title, ui.top(Ui.wrap(), 14));
 
-        TextView info = ui.text("'" + label(pkg) + "'은(는) 아래 시간에 열 수 있어요", 14, SOFT, false);
+        TextView info = ui.text("'" + label(pkg) + (prefs.ownLock(pkg) != null ? "'은(는) 지금 잠겨 있어요" : "'은(는) 아래 시간에 열 수 있어요"), 14, SOFT, false);
         info.setGravity(Gravity.CENTER);
         box.addView(info, ui.top(Ui.wrap(), 4));
 
         LinearLayout tagsRow = ui.row();
         tagsRow.setGravity(Gravity.CENTER);
-        tagsRow.addView(ui.tag("⏰ " + prefs.windowText(), Color.WHITE, 0x33FFFFFF));
+        tagsRow.addView(ui.tag(prefs.lockText(pkg), Color.WHITE, 0x33FFFFFF));
         if (Usage.granted(this) && pkg != null) {
             Map<String, Long> used = Usage.todayMinutes(this);
             Long m = used.get(pkg);

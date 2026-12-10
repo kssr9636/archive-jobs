@@ -34,11 +34,32 @@ public class ScreenshotTest {
         p.setWeekendFree(true);
         Set<String> b = new HashSet<>();
         b.add("com.google.android.youtube");
+        b.add("com.twitter.android");
         p.setBlocked(b);
         p.setLastSubject("comp");
         p.setMyCards("archive = 기록 보존소");
         p.setMyLinks("NCS 문제은행 = https://claude.ai/artifact/JNegV7jVudWNBrekyhePDw");
         p.setSiteBlock(true);
+        p.setOwnLock("com.google.android.youtube", 23 * 60, 7 * 60);
+        addApp(c, "com.google.android.youtube", "YouTube");
+        addApp(c, "com.twitter.android", "X");
+        addApp(c, "com.instagram.android", "Instagram");
+    }
+
+    /** 미리보기용 가짜 앱을 앱 목록에 넣기 */
+    private void addApp(Context c, String pkg, String label) {
+        android.content.pm.ResolveInfo ri = new android.content.pm.ResolveInfo();
+        android.content.pm.ActivityInfo ai = new android.content.pm.ActivityInfo();
+        ai.packageName = pkg;
+        ai.name = pkg + ".Main";
+        ai.nonLocalizedLabel = label;
+        ai.applicationInfo = new android.content.pm.ApplicationInfo();
+        ai.applicationInfo.packageName = pkg;
+        ri.activityInfo = ai;
+        ri.nonLocalizedLabel = label;
+        Intent i = new Intent(Intent.ACTION_MAIN);
+        i.addCategory(Intent.CATEGORY_LAUNCHER);
+        org.robolectric.Shadows.shadowOf(c.getPackageManager()).addResolveInfoForIntent(i, ri);
     }
 
     private void save(Activity a, String name) throws Exception {

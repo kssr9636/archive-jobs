@@ -132,6 +132,11 @@ public class MainActivity extends Activity {
         else if (!prefs.enabled()) { bfg = Ui.MUTED; bbg = Ui.ACCENT_WEAK; btxt = "잠금이 꺼져 있어요"; bsub = "'잠금 사용'을 켜면 시작돼요"; }
         else if (prefs.allowedNow()) { bfg = Ui.GOOD; bbg = Ui.GOOD_WEAK; btxt = "지금은 쉬는 시간이에요"; bsub = "사용 가능: " + prefs.windowText(); }
         else { bfg = Ui.ACCENT_DEEP; bbg = Ui.ACCENT_WEAK; btxt = "지금은 집중 시간이에요 🔒"; bsub = "사용 가능: " + prefs.windowText(); }
+        if (working) {
+            int ownLocked = 0;
+            for (String pk : prefs.blocked()) if (prefs.ownLock(pk) != null && prefs.shouldBlock(pk)) ownLocked++;
+            if (ownLocked > 0) bsub += "\n🌙 따로 정한 시간이라 지금 잠긴 앱 " + ownLocked + "개";
+        }
         banner.setBackground(Ui.round(bbg, ui.dp(18)));
         LinearLayout bt = ui.column();
         bt.addView(ui.text(btxt, 16, bfg, true));
@@ -409,10 +414,22 @@ public class MainActivity extends Activity {
         ImageView icon = new ImageView(this);
         if (a.icon != null) icon.setImageDrawable(a.icon);
         r.addView(icon, new LinearLayout.LayoutParams(ui.dp(36), ui.dp(36)));
+        LinearLayout nameCol = ui.column();
+        nameCol.setPadding(ui.dp(12), 0, ui.dp(8), 0);
         TextView name = ui.text(a.label, 15, Ui.FG, on);
-        name.setPadding(ui.dp(12), 0, ui.dp(8), 0);
         name.setSingleLine(true);
-        r.addView(name, Ui.weight(1));
+        nameCol.addView(name);
+        if (on) {
+            // 잠근 앱은 '언제 잠글지'를 앱마다 따로 정할 수 있음
+            int[] own = prefs.ownLock(a.pkg);
+            String when = own == null ? "⏰ 기본 시간 따름" + (editable ? " · 바꾸기" : "")
+                    : "🌙 " + (own[0] == own[1] ? "하루 종일 잠금" : Prefs.fmt(own[0]) + "~" + Prefs.fmt(own[1]) + "에만 잠금")
+                      + (editable ? " · 바꾸기" : "");
+            TextView w = ui.tag(when, own == null ? Ui.MUTED : Ui.ACCENT_DEEP, own == null ? Ui.BG : Ui.ACCENT_WEAK);
+            if (editable) w.setOnClickListener(v -> askOwnTime(a));
+            nameCol.addView(w, ui.top(Ui.wrap(), 4));
+        }
+        r.addView(nameCol, Ui.weight(1));
         long m = minutes(a.pkg);
         if (m > 0) {
             TextView u = ui.tag("오늘 " + Usage.fmt(m), m >= 60 ? Ui.STUDY : Ui.MUTED, m >= 60 ? Ui.STUDY_WEAK : Ui.BG);
@@ -432,6 +449,33 @@ public class MainActivity extends Activity {
             r.setAlpha(0.6f);
         }
         return r;
+    }
+
+    /** 앱마다 잠그는 시간 정하기: 기본 시간 / 이 앱만 따로 */
+    private void askOwnTime(AppItem a) {
+        String[] items = {"기본 시간 따르기 (" + prefs.windowText() + "에만 열림)", "이 앱만 잠글 시간 따로 정하기"};
+        new AlertDialog.Builder(this)
+                .setTitle(a.label + " 잠글 시간")
+                .setItems(items, (d, which) -> {
+                    if (which == 0) { prefs.clearOwnLock(a.pkg); build(); return; }
+                    int[] cur = prefs.ownLock(a.pkg);
+                    int s0 = cur == null ? 23 * 60 : cur[0], e0 = cur == null ? 7 * 60 : cur[1];
+                    TimePickerDialog start = new TimePickerDialog(this, (tp, h, mi) -> {
+                        int s = h * 60 + mi;
+                        TimePickerDialog end = new TimePickerDialog(this, (tp2, h2, mi2) -> {
+                            prefs.setOwnLock(a.pkg, s, h2 * 60 + mi2);
+                            Toast.makeText(this, a.label + "은(는) " + Prefs.fmt(s) + "~" + Prefs.fmt(h2 * 60 + mi2)
+                                    + "에만 잠겨요.", Toast.LENGTH_LONG).show();
+                            build();
+                        }, e0 / 60, e0 % 60, false);
+                        end.setTitle("잠금이 끝나는 시간");
+                        end.show();
+                    }, s0 / 60, s0 % 60, false);
+                    start.setTitle("잠그기 시작할 시간");
+                    start.show();
+                })
+                .setNegativeButton("닫기", null)
+                .show();
     }
 
     private void askSentence() {

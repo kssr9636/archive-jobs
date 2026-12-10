@@ -59,13 +59,46 @@ final class Prefs {
         return window2On() && inWindow(now, start2(), end2());
     }
 
+    /* ---------- 앱마다 따로 정한 '잠그는 시간' (예: 유튜브는 23:00~07:00에만 잠금) ---------- */
+    /** 따로 정했으면 {시작, 끝}(분), 아니면 null = 기본 시간을 따름 */
+    int[] ownLock(String pkg) {
+        String v = sp.getString("own_" + pkg, null);
+        if (v == null) return null;
+        try {
+            String[] a = v.split(",");
+            return new int[]{Integer.parseInt(a[0]), Integer.parseInt(a[1])};
+        } catch (Exception e) { return null; }
+    }
+    void setOwnLock(String pkg, int s, int e) { sp.edit().putString("own_" + pkg, s + "," + e).apply(); }
+    void clearOwnLock(String pkg) { sp.edit().remove("own_" + pkg).apply(); }
+
+    static int nowMinutes() {
+        Calendar c = Calendar.getInstance();
+        return c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE);
+    }
+
     boolean shouldBlock(String pkg) {
-        return enabled() && !allowedNow() && blocked().contains(pkg);
+        if (!enabled() || !blocked().contains(pkg)) return false;
+        int[] own = ownLock(pkg);
+        if (own == null) return !allowedNow();
+        if (weekendFree() && isWeekendToday()) return false;
+        if (own[0] == own[1]) return true;     // 시작과 끝이 같으면 하루 종일 잠금
+        return inWindow(nowMinutes(), own[0], own[1]);
+    }
+
+    /** 잠긴 화면에 보여 줄 '언제 열 수 있는지' 안내 */
+    String lockText(String pkg) {
+        int[] own = pkg == null ? null : ownLock(pkg);
+        if (own == null) return "⏰ " + windowText();
+        String t = own[0] == own[1] ? "하루 종일 잠금" : fmt(own[0]) + "~" + fmt(own[1]) + "에만 잠금";
+        return "🌙 " + t + (weekendFree() ? " (주말은 자유)" : "");
     }
 
     /** 잠금이 지금 작동 중인지 (설정을 함부로 못 바꾸게 할 때 사용) */
     boolean lockingNow() {
-        return enabled() && !allowedNow() && (!blocked().isEmpty() || siteBlock());
+        if (sitesLockedNow()) return true;
+        for (String pkg : blocked()) if (shouldBlock(pkg)) return true;
+        return false;
     }
 
     static String fmt(int m) {
