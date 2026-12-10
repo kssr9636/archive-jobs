@@ -79,6 +79,11 @@ public class GuardService extends Service {
             startForeground(1, n);
         }
         ensureAnchor();
+        if (cover == null) cover = new Cover(this);
+        if (intent != null && ACTION_TEST.equals(intent.getAction())) {
+            note("5초 뒤 시험 잠금 예정");
+            handler.postDelayed(() -> showBlock(getPackageName() + ".test"), 5000);
+        }
         if (lastQuery == 0) lastQuery = System.currentTimeMillis() - 10 * 60_000L;
         handler.removeCallbacks(tick);
         handler.post(tick);
@@ -134,13 +139,18 @@ public class GuardService extends Service {
             }
         }
         lastQuery = now;
+        if (currentPkg != null) lastSeen = currentPkg;
 
         Prefs p = new Prefs(this);
+        // 덮개 화면은 잠근 앱에서 벗어나면 치우기
+        if (cover != null && cover.showing()
+                && (currentPkg == null || !p.shouldBlock(currentPkg))) cover.hide();
         if (!p.enabled()) return;
 
         // 1) 잠근 앱이 화면 맨 앞에 열려 있으면 잠금 화면
         if (currentPkg != null && !currentPkg.equals(getPackageName())
-                && p.shouldBlock(currentPkg) && now - lastBlockAt > 1500) {
+                && p.shouldBlock(currentPkg) && now - lastBlockAt > 1500
+                && (cover == null || !cover.showing())) {
             lastBlockAt = now;
             showBlock(currentPkg);
             return;
@@ -169,6 +179,15 @@ public class GuardService extends Service {
     private View anchor;
     /** 서비스가 지금 살아 있는지 (설정 화면 안내용) */
     static volatile long lastTickAt = 0;
+    /** 작동 점검용: 마지막으로 본 앱, 마지막 일 */
+    static volatile String lastSeen = "";
+    static volatile String lastNote = "아직 없음";
+    static volatile long lastNoteAt = 0;
+    static final String ACTION_TEST = "kr.studyguard.TEST";
+
+    static void note(String s) { lastNote = s; lastNoteAt = System.currentTimeMillis(); }
+
+    private Cover cover;
 
     /**
      * 안드로이드 15부터는 '다른 앱 위에 표시' 권한이 있어도, 실제로 화면 위에 떠 있는 창이 있어야
@@ -197,10 +216,18 @@ public class GuardService extends Service {
 
     private void showBlock(String pkg) {
         ensureAnchor();
+        note("잠금 화면 띄우는 중…");
+        handler.postDelayed(() -> {
+            if (BlockActivity.visible) return;
+            // 안드로이드가 막아서 잠금 화면이 안 떴으면 덮개 화면으로 직접 덮기
+            note("잠금 화면이 막혀서 덮개 화면 사용");
+            if (cover == null) cover = new Cover(this);
+            cover.show(pkg);
+        }, 1200);
         Intent block = new Intent(this, BlockActivity.class);
         block.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         block.putExtra(BlockActivity.EXTRA_PKG, pkg);
-        try { startActivity(block); } catch (Exception ignored) { }
+        try { startActivity(block); } catch (Exception ex) { note("잠금 화면 오류: " + ex.getClass().getSimpleName()); }
     }
 
     /** '소리 주도권'을 가져와서 다른 앱의 영상·음악 재생을 멈춥니다. */
@@ -222,6 +249,7 @@ public class GuardService extends Service {
         handler.removeCallbacks(tick);
         try { if (anchor != null) ((WindowManager) getSystemService(WINDOW_SERVICE)).removeView(anchor); } catch (Exception ignored) { }
         anchor = null;
+        if (cover != null) cover.hide();
         super.onDestroy();
     }
 

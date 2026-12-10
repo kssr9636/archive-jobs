@@ -12,6 +12,8 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- 사이트 잠금: 주소 묻기(DNS)를 원래 쓰던 주소록 서버로 전달하는 데에만 씁니다 -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 배터리 절약 때문에 지킴이가 꺼지지 않도록 '제한 없음'을 요청 -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <!-- 설치된 앱 목록을 보여주기 위해 필요합니다. -->
     <queries>

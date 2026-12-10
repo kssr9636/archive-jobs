@@ -304,6 +304,12 @@ public class BlockActivity extends Activity {
         finish();
     }
 
+    /** 잠금 화면이 실제로 떴는지 지킴이가 확인할 때 씀 */
+    static volatile boolean visible = false;
+
+    @Override protected void onResume() { super.onResume(); visible = true; GuardService.note("잠금 화면이 떴어요"); }
+    @Override protected void onPause() { visible = false; super.onPause(); }
+
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() { goHome(); }
 }

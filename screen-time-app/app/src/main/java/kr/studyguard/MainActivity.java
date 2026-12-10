@@ -11,6 +11,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.PowerManager;
 import android.provider.Settings;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -160,6 +161,49 @@ public class MainActivity extends Activity {
                     v -> startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
                             Uri.parse("package:" + getPackageName())))));
             root.addView(k, ui.top(Ui.fill(), 14));
+        }
+
+        /* ---------- 작동 점검 ---------- */
+        if (ready) {
+            LinearLayout dk = ui.card("작동 점검", "잠금이 안 될 때 여기를 사진으로 찍어 보내 주세요");
+            long ago = (System.currentTimeMillis() - GuardService.lastTickAt) / 1000;
+            boolean alive = GuardService.lastTickAt > 0 && ago < 5;
+            PowerManager pwr = (PowerManager) getSystemService(POWER_SERVICE);
+            boolean battOk = pwr.isIgnoringBatteryOptimizations(getPackageName());
+            dk.addView(diagLine("지킴이", alive ? "작동 중 ✓" : "꺼져 있음 ✗", alive));
+            dk.addView(diagLine("배터리 제한", battOk ? "제한 없음 ✓" : "제한됨 ✗ (꺼질 수 있어요)", battOk));
+            String seen = GuardService.lastSeen.isEmpty() ? "-" : appLabel(GuardService.lastSeen);
+            dk.addView(diagLine("마지막으로 본 앱", seen, true));
+            String noteAgo = GuardService.lastNoteAt == 0 ? "" :
+                    " (" + Math.max(0, (System.currentTimeMillis() - GuardService.lastNoteAt) / 1000) + "초 전)";
+            dk.addView(diagLine("최근 기록", GuardService.lastNote + noteAgo, true));
+            dk.addView(diagLine("안드로이드 버전", Build.VERSION.RELEASE + " (" + Build.VERSION.SDK_INT + ")", true));
+            LinearLayout btns = ui.row();
+            if (!battOk) {
+                TextView bb = ui.pill("배터리 제한 풀기", true);
+                bb.setOnClickListener(v -> {
+                    try {
+                        startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                                Uri.parse("package:" + getPackageName())));
+                    } catch (Exception e) {
+                        startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                Uri.parse("package:" + getPackageName())));
+                    }
+                });
+                LinearLayout.LayoutParams lpb = Ui.wrap();
+                lpb.rightMargin = ui.dp(8);
+                btns.addView(bb, lpb);
+            }
+            TextView test = ui.pill("잠금 시험하기", false);
+            test.setOnClickListener(v -> {
+                GuardService.startIfReady(this);
+                Intent t = new Intent(this, GuardService.class).setAction(GuardService.ACTION_TEST);
+                try { startForegroundService(t); } catch (Exception ignored) { }
+                Toast.makeText(this, "홈 화면으로 나가서 5초만 기다려 보세요. 잠금 화면이 떠야 정상이에요.", Toast.LENGTH_LONG).show();
+            });
+            btns.addView(test);
+            dk.addView(btns, ui.top(Ui.fill(), 12));
+            root.addView(dk, ui.top(Ui.fill(), 14));
         }
 
         /* ---------- 잠금 시간에 설정 보호 ---------- */
@@ -455,6 +499,23 @@ public class MainActivity extends Activity {
             r.setAlpha(0.6f);
         }
         return r;
+    }
+
+    private LinearLayout diagLine(String k, String v, boolean good) {
+        LinearLayout r = ui.row();
+        r.setPadding(0, ui.dp(6), 0, ui.dp(6));
+        r.addView(ui.text(k, 14, Ui.MUTED, false), Ui.weight(1));
+        TextView t = ui.text(v, 14, good ? Ui.FG : Ui.BAD, true);
+        t.setGravity(Gravity.END);
+        r.addView(t, Ui.weight(1.4f));
+        return r;
+    }
+
+    private String appLabel(String pkg) {
+        try {
+            PackageManager pm = getPackageManager();
+            return pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString();
+        } catch (Exception e) { return pkg; }
     }
 
     /** 앱마다 잠그는 시간 정하기: 기본 시간 / 이 앱만 따로 */
