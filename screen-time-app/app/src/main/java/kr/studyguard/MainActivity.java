@@ -132,6 +132,12 @@ public class MainActivity extends Activity {
         else if (!prefs.enabled()) { bfg = Ui.MUTED; bbg = Ui.ACCENT_WEAK; btxt = "잠금이 꺼져 있어요"; bsub = "'잠금 사용'을 켜면 시작돼요"; }
         else if (prefs.allowedNow()) { bfg = Ui.GOOD; bbg = Ui.GOOD_WEAK; btxt = "지금은 쉬는 시간이에요"; bsub = "사용 가능: " + prefs.windowText(); }
         else { bfg = Ui.ACCENT_DEEP; bbg = Ui.ACCENT_WEAK; btxt = "지금은 집중 시간이에요 🔒"; bsub = "사용 가능: " + prefs.windowText(); }
+        if (working && System.currentTimeMillis() - GuardService.lastTickAt > 5000) {
+            // 화면을 막 연 순간엔 서비스가 켜지는 중일 수 있으니 잠시 뒤 다시 확인
+            scroll.postDelayed(() -> { if (System.currentTimeMillis() - GuardService.lastTickAt > 5000) {
+                Toast.makeText(this, "지킴이가 꺼져 있었어요. 다시 켰어요. 배터리 설정을 '제한 없음'으로 해 주세요.", Toast.LENGTH_LONG).show();
+                GuardService.startIfReady(this); } }, 3000);
+        }
         if (working) {
             int ownLocked = 0;
             for (String pk : prefs.blocked()) if (prefs.ownLock(pk) != null && prefs.shouldBlock(pk)) ownLocked++;

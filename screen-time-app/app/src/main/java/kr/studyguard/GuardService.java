@@ -19,6 +19,10 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
 import android.provider.Settings;
+import android.graphics.PixelFormat;
+import android.view.Gravity;
+import android.view.View;
+import android.view.WindowManager;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -55,6 +59,7 @@ public class GuardService extends Service {
 
     private final Runnable tick = new Runnable() {
         @Override public void run() {
+            lastTickAt = System.currentTimeMillis();
             try { check(); } catch (Exception ignored) { }
             handler.postDelayed(this, TICK_MS);
         }
@@ -73,6 +78,7 @@ public class GuardService extends Service {
         } else {
             startForeground(1, n);
         }
+        ensureAnchor();
         if (lastQuery == 0) lastQuery = System.currentTimeMillis() - 10 * 60_000L;
         handler.removeCallbacks(tick);
         handler.post(tick);
@@ -160,7 +166,37 @@ public class GuardService extends Service {
      * 잠금 화면을 띄웁니다. 홈 버튼을 누른 것처럼 하지 않고 바로 덮습니다.
      * (홈으로 보내면 유튜브 등이 저절로 작은 화면으로 바뀌기 때문입니다)
      */
+    private View anchor;
+    /** 서비스가 지금 살아 있는지 (설정 화면 안내용) */
+    static volatile long lastTickAt = 0;
+
+    /**
+     * 안드로이드 15부터는 '다른 앱 위에 표시' 권한이 있어도, 실제로 화면 위에 떠 있는 창이 있어야
+     * 뒤에서 잠금 화면을 띄울 수 있습니다. 그래서 눈에 안 보이는 1픽셀짜리 창을 하나 띄워 둡니다.
+     * (터치도 받지 않아서 휴대폰 사용에는 아무 영향이 없습니다)
+     */
+    private void ensureAnchor() {
+        if (anchor != null && anchor.isAttachedToWindow()) return;
+        if (!Settings.canDrawOverlays(this)) return;
+        try {
+            WindowManager wm = (WindowManager) getSystemService(WINDOW_SERVICE);
+            WindowManager.LayoutParams lp = new WindowManager.LayoutParams(1, 1,
+                    WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                            | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+                            | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
+                    PixelFormat.TRANSLUCENT);
+            lp.gravity = Gravity.TOP | Gravity.START;
+            View v = new View(this);
+            wm.addView(v, lp);
+            anchor = v;
+        } catch (Exception ignored) {
+            anchor = null;
+        }
+    }
+
     private void showBlock(String pkg) {
+        ensureAnchor();
         Intent block = new Intent(this, BlockActivity.class);
         block.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         block.putExtra(BlockActivity.EXTRA_PKG, pkg);
@@ -184,6 +220,8 @@ public class GuardService extends Service {
 
     @Override public void onDestroy() {
         handler.removeCallbacks(tick);
+        try { if (anchor != null) ((WindowManager) getSystemService(WINDOW_SERVICE)).removeView(anchor); } catch (Exception ignored) { }
+        anchor = null;
         super.onDestroy();
     }
 
