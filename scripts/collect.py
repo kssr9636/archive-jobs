@@ -409,8 +409,10 @@ def fetch_city(key: str) -> list[dict]:
         ok += 1
         hits = []
         for r in rows:
+            if board.get("exclude") and re.search(board["exclude"], r["title"]):
+                continue  # 이 게시판에서 관련 없는 직무(청원경찰 등)는 뺍니다
             if board.get("watch"):  # 관심 기관 게시판: 채용 관련 글이면 모두
-                cats = ["관심기관"] if any(w in r["title"] for w in board["watch"]) else []
+                cats = board.get("cats", ["관심기관"]) if any(w in r["title"] for w in board["watch"]) else []
             else:
                 cats = watched(r["title"]) + is_archive_job(r["title"]) + intern(r["title"])
             if cats:

@@ -57,6 +57,12 @@ BOARDS = [
         "view": "https://www.sdm.go.kr/news/notice/notice.do?mode=view&sdmBoardSeq={id}",
     },
     {
+        "name": "국가기록원", "region": "",  # 국가기록원·대통령기록관·유네스코 국제기록유산센터 채용 게시판
+        "list": "https://www.archives.go.kr/next/newnews/employment1.do?page={page}",
+        "watch": ["채용", "모집"], "cats": ["기록물", "관심기관"],
+        "exclude": r"청원경찰|미화|경비|운전|조리|시설관리",
+    },
+    {
         "name": "법원도서관", "region": "경기 고양",  # 공지사항 (관심 기관)
         "list": "https://library.scourt.go.kr/openspace/parti/notice/list?pageIndex={page}",
         "id_re": r'data-seq-no="(\d+)"',
