@@ -160,4 +160,25 @@ final class Ui {
         t.setLayoutParams(new LinearLayout.LayoutParams(dp(26), dp(26)));
         return t;
     }
+
+    /** 상단 상태바·하단 홈키(내비게이션 바)·키보드와 겹치지 않도록 여백을 줌 (안드로이드 15의 전체 화면 대비) */
+    static void avoidSystemBars(View v) {
+        final int l = v.getPaddingLeft(), t = v.getPaddingTop(), r = v.getPaddingRight(), b = v.getPaddingBottom();
+        if (v instanceof ViewGroup) ((ViewGroup) v).setClipToPadding(false);
+        v.setOnApplyWindowInsetsListener((view, in) -> {
+            int il, it, ir, ib;
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                android.graphics.Insets s = in.getInsets(android.view.WindowInsets.Type.systemBars()
+                        | android.view.WindowInsets.Type.displayCutout());
+                android.graphics.Insets k = in.getInsets(android.view.WindowInsets.Type.ime());
+                il = s.left; it = s.top; ir = s.right; ib = Math.max(s.bottom, k.bottom);
+            } else {
+                il = in.getSystemWindowInsetLeft(); it = in.getSystemWindowInsetTop();
+                ir = in.getSystemWindowInsetRight(); ib = in.getSystemWindowInsetBottom();
+            }
+            view.setPadding(l + il, t + it, r + ir, b + ib);
+            return in;
+        });
+        v.requestApplyInsets();
+    }
 }

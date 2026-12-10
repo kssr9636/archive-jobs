@@ -155,6 +155,7 @@ public class BlockActivity extends Activity {
         cheer.setGravity(Gravity.CENTER);
         box.addView(cheer, ui.top(Ui.wrap(), 10));
 
+        Ui.avoidSystemBars(scroll);
         setContentView(scroll);
 
         List<String> shown = shownSubjects();

@@ -50,7 +50,9 @@ public class MainActivity extends Activity {
         prefs = new Prefs(this);
         ui = new Ui(this);
         getWindow().setStatusBarColor(Ui.BG);
-        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+        getWindow().setNavigationBarColor(Ui.BG);
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                | (android.os.Build.VERSION.SDK_INT >= 26 ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0));
         if (Build.VERSION.SDK_INT >= 33
                 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
@@ -223,6 +225,7 @@ public class MainActivity extends Activity {
         foot.setGravity(Gravity.CENTER);
         root.addView(foot, ui.top(Ui.fill(), 20));
 
+        Ui.avoidSystemBars(scroll);
         setContentView(scroll);
         final int y = scrollY;
         scroll.post(() -> scroll.scrollTo(0, y));
