@@ -13,7 +13,6 @@ import android.os.Bundle;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.view.Gravity;
-import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -102,30 +101,57 @@ public class MainActivity extends Activity {
 
         // 4) 사용 가능 시간
         root.addView(header("사용 가능 시간 (이 시간에만 열 수 있어요)"));
-        LinearLayout row = new LinearLayout(this);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        Button start = new Button(this);
-        start.setText(Prefs.fmt(prefs.startMin()));
-        start.setEnabled(editable);
-        start.setOnClickListener(v -> pickTime(prefs.startMin(), m -> prefs.setStart(m)));
-        TextView tilde = label("  ~  ");
-        Button end = new Button(this);
-        end.setText(Prefs.fmt(prefs.endMin()));
-        end.setEnabled(editable);
-        end.setOnClickListener(v -> pickTime(prefs.endMin(), m -> prefs.setEnd(m)));
-        row.addView(start);
-        row.addView(tilde);
-        row.addView(end);
-        root.addView(row);
-        root.addView(small("예) 20:00 ~ 22:00 으로 정하면 저녁 8시부터 10시까지만 열 수 있어요. "
+        root.addView(timeRow("시간 1", prefs.start1(), prefs.end1(), editable,
+                m -> prefs.setStart1(m), m -> prefs.setEnd1(m)));
+        Switch w2 = new Switch(this);
+        w2.setText("시간 2도 쓰기 (예: 점심시간)");
+        w2.setChecked(prefs.window2On());
+        w2.setEnabled(editable);
+        w2.setOnCheckedChangeListener((v, c) -> { prefs.setWindow2On(c); build(); });
+        root.addView(w2);
+        if (prefs.window2On()) {
+            root.addView(timeRow("시간 2", prefs.start2(), prefs.end2(), editable,
+                    m -> prefs.setStart2(m), m -> prefs.setEnd2(m)));
+        }
+        Switch we = new Switch(this);
+        we.setText("토·일요일에는 잠그지 않기");
+        we.setChecked(prefs.weekendFree());
+        we.setEnabled(editable);
+        we.setOnCheckedChangeListener((v, c) -> { prefs.setWeekendFree(c); build(); });
+        root.addView(we);
+        root.addView(small("예) 시간 1을 20:00 ~ 22:00 으로 정하면 저녁 8시부터 10시까지만 열 수 있어요. "
                 + "22:00 ~ 01:00 처럼 자정을 넘겨도 됩니다."));
 
-        // 5) 잠글 앱 목록
+        // 5) 오늘 사용 시간 권한
+        root.addView(header("오늘 사용 시간 보기"));
+        if (Usage.granted(this)) {
+            root.addView(small("✅ 앱 이름 옆에 오늘 쓴 시간이 표시됩니다. 잠금 화면에도 나옵니다."));
+        } else {
+            root.addView(small("앱별로 오늘 몇 분 썼는지 보려면 '사용 기록 접근'을 허용해 주세요. "
+                    + "목록에서 '공부시간 지킴이'를 찾아 켜면 됩니다."));
+            Button ug = new Button(this);
+            ug.setText("사용 기록 접근 설정 열기");
+            ug.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)));
+            root.addView(ug);
+        }
+
+        // 6) 잠글 앱 목록
         root.addView(header("잠글 앱 고르기"));
         Set<String> blocked = prefs.blocked();
-        for (AppItem a : loadApps()) {
+        java.util.Map<String, Long> used = Usage.todayMinutes(this);
+        List<AppItem> apps = loadApps();
+        // 잠근 앱을 먼저, 그다음 오늘 많이 쓴 순서
+        Collections.sort(apps, (x, y) -> {
+            int bx = blocked.contains(x.pkg) ? 0 : 1, by = blocked.contains(y.pkg) ? 0 : 1;
+            if (bx != by) return bx - by;
+            long ux = used.containsKey(x.pkg) ? used.get(x.pkg) : 0, uy = used.containsKey(y.pkg) ? used.get(y.pkg) : 0;
+            if (ux != uy) return Long.compare(uy, ux);
+            return x.label.compareToIgnoreCase(y.label);
+        });
+        for (AppItem a : apps) {
             CheckBox cb = new CheckBox(this);
-            cb.setText("  " + a.label);
+            long m = used.containsKey(a.pkg) ? used.get(a.pkg) : 0;
+            cb.setText("  " + a.label + (m > 0 ? "   · 오늘 " + Usage.fmt(m) : ""));
             cb.setChecked(blocked.contains(a.pkg));
             cb.setEnabled(editable);
             if (a.icon != null) {
@@ -134,12 +160,46 @@ public class MainActivity extends Activity {
             }
             cb.setPadding(0, dp(6), 0, dp(6));
             cb.setOnCheckedChangeListener((v, c) -> {
-                Set<String> s = prefs.blocked();
-                if (c) s.add(a.pkg); else s.remove(a.pkg);
-                prefs.setBlocked(s);
+                Set<String> st = prefs.blocked();
+                if (c) st.add(a.pkg); else st.remove(a.pkg);
+                prefs.setBlocked(st);
             });
             root.addView(cb);
         }
+
+        // 7) 잠금 화면 공부 카드 (잠금 시간에도 바꿀 수 있습니다)
+        root.addView(header("잠금 화면에 보일 공부 카드"));
+        Set<String> subs = prefs.subjects();
+        for (int i = 0; i < Cards.IDS.length; i++) {
+            String id = Cards.IDS[i];
+            CheckBox sc = new CheckBox(this);
+            int n = Cards.load(this, id).size();
+            sc.setText(Cards.NAMES[i] + "  (" + n + "장)");
+            sc.setChecked(subs.contains(id));
+            sc.setOnCheckedChangeListener((v, c) -> {
+                Set<String> st = prefs.subjects();
+                if (c) st.add(id); else st.remove(id);
+                prefs.setSubjects(st);
+            });
+            root.addView(sc);
+        }
+
+        root.addView(header("내 카드 만들기"));
+        root.addView(small("한 줄에 하나씩 '앞면 = 뒷면' 으로 적어 주세요.\n예) archive = 기록 보존소, 보관하다"));
+        EditText mine = new EditText(this);
+        mine.setText(prefs.myCards());
+        mine.setMinLines(4);
+        mine.setGravity(Gravity.TOP | Gravity.START);
+        mine.setHint("archive = 기록 보존소\nappraisal = 평가");
+        root.addView(mine);
+        Button saveMine = new Button(this);
+        saveMine.setText("내 카드 저장");
+        saveMine.setOnClickListener(v -> {
+            prefs.setMyCards(mine.getText().toString());
+            Toast.makeText(this, "저장했습니다.", Toast.LENGTH_SHORT).show();
+            build();
+        });
+        root.addView(saveMine);
 
         setContentView(scroll);
     }
@@ -164,6 +224,24 @@ public class MainActivity extends Activity {
     }
 
     interface IntSink { void put(int v); }
+
+    private LinearLayout timeRow(String name, int s0, int e0, boolean editable, IntSink setS, IntSink setE) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.addView(label(name + "   "));
+        Button start = new Button(this);
+        start.setText(Prefs.fmt(s0));
+        start.setEnabled(editable);
+        start.setOnClickListener(v -> pickTime(s0, setS));
+        Button end = new Button(this);
+        end.setText(Prefs.fmt(e0));
+        end.setEnabled(editable);
+        end.setOnClickListener(v -> pickTime(e0, setE));
+        row.addView(start);
+        row.addView(label("  ~  "));
+        row.addView(end);
+        return row;
+    }
 
     private void pickTime(int current, IntSink sink) {
         new TimePickerDialog(this, (v, h, m) -> { sink.put(h * 60 + m); build(); },

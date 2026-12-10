@@ -8,7 +8,7 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 
-/** 설정값(잠글 앱, 사용 가능 시간, 켜짐 여부)을 휴대폰 안에만 저장합니다. */
+/** 설정값을 휴대폰 안에만 저장합니다. (인터넷으로 보내지 않습니다) */
 final class Prefs {
     private static final String NAME = "guard";
     private final SharedPreferences sp;
@@ -20,26 +20,45 @@ final class Prefs {
     boolean enabled() { return sp.getBoolean("enabled", false); }
     void setEnabled(boolean v) { sp.edit().putBoolean("enabled", v).apply(); }
 
-    /** 하루 중 분 단위 (예: 20:30 → 1230). 기본값: 오후 8시 ~ 오후 10시 */
-    int startMin() { return sp.getInt("start", 20 * 60); }
-    int endMin() { return sp.getInt("end", 22 * 60); }
-    void setStart(int m) { sp.edit().putInt("start", m).apply(); }
-    void setEnd(int m) { sp.edit().putInt("end", m).apply(); }
+    /* ---------- 사용 가능 시간 (분 단위, 예: 20:30 → 1230) ---------- */
+    int start1() { return sp.getInt("start", 20 * 60); }
+    int end1() { return sp.getInt("end", 22 * 60); }
+    int start2() { return sp.getInt("start2", 12 * 60); }
+    int end2() { return sp.getInt("end2", 13 * 60); }
+    boolean window2On() { return sp.getBoolean("win2", false); }
+    void setStart1(int m) { sp.edit().putInt("start", m).apply(); }
+    void setEnd1(int m) { sp.edit().putInt("end", m).apply(); }
+    void setStart2(int m) { sp.edit().putInt("start2", m).apply(); }
+    void setEnd2(int m) { sp.edit().putInt("end2", m).apply(); }
+    void setWindow2On(boolean v) { sp.edit().putBoolean("win2", v).apply(); }
+
+    /** 토·일요일에는 잠그지 않기 */
+    boolean weekendFree() { return sp.getBoolean("weekendFree", false); }
+    void setWeekendFree(boolean v) { sp.edit().putBoolean("weekendFree", v).apply(); }
 
     Set<String> blocked() { return new HashSet<>(sp.getStringSet("blocked", new HashSet<>())); }
     void setBlocked(Set<String> s) { sp.edit().putStringSet("blocked", new HashSet<>(s)).apply(); }
 
-    /** 지금이 사용 가능한 시간인지 확인합니다. 밤을 넘기는 시간(예: 22:00~01:00)도 됩니다. */
-    boolean allowedNow() {
-        Calendar c = Calendar.getInstance();
-        int now = c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE);
-        int s = startMin(), e = endMin();
-        if (s == e) return true;               // 시작과 끝이 같으면 잠그지 않습니다
+    static boolean inWindow(int now, int s, int e) {
+        if (s == e) return true;               // 시작과 끝이 같으면 하루 종일 허용
         if (s < e) return now >= s && now < e;
-        return now >= s || now < e;            // 자정을 넘기는 경우
+        return now >= s || now < e;            // 자정을 넘기는 경우 (예: 22:00~01:00)
     }
 
-    /** 지금 이 앱을 막아야 하는지 */
+    boolean isWeekendToday() {
+        int d = Calendar.getInstance().get(Calendar.DAY_OF_WEEK);
+        return d == Calendar.SATURDAY || d == Calendar.SUNDAY;
+    }
+
+    /** 지금이 사용 가능한 시간인지 */
+    boolean allowedNow() {
+        if (weekendFree() && isWeekendToday()) return true;
+        Calendar c = Calendar.getInstance();
+        int now = c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE);
+        if (inWindow(now, start1(), end1())) return true;
+        return window2On() && inWindow(now, start2(), end2());
+    }
+
     boolean shouldBlock(String pkg) {
         return enabled() && !allowedNow() && blocked().contains(pkg);
     }
@@ -54,6 +73,28 @@ final class Prefs {
     }
 
     String windowText() {
-        return fmt(startMin()) + " ~ " + fmt(endMin());
+        String s = fmt(start1()) + "~" + fmt(end1());
+        if (window2On()) s += ", " + fmt(start2()) + "~" + fmt(end2());
+        if (weekendFree()) s += " (주말은 자유)";
+        return s;
     }
+
+    /* ---------- 공부 카드 ---------- */
+    /** 잠금 화면에 보일 과목 (toeic, comp, korlit, mine) */
+    Set<String> subjects() {
+        Set<String> def = new HashSet<>();
+        def.add("toeic"); def.add("comp"); def.add("korlit"); def.add("mine");
+        return new HashSet<>(sp.getStringSet("subjects", def));
+    }
+    void setSubjects(Set<String> s) { sp.edit().putStringSet("subjects", new HashSet<>(s)).apply(); }
+
+    String lastSubject() { return sp.getString("lastSubject", "toeic"); }
+    void setLastSubject(String s) { sp.edit().putString("lastSubject", s).apply(); }
+
+    int cardPos(String subject) { return sp.getInt("pos_" + subject, 0); }
+    void setCardPos(String subject, int p) { sp.edit().putInt("pos_" + subject, p).apply(); }
+
+    /** 직접 만든 카드: 한 줄에 하나, "앞면 = 뒷면" */
+    String myCards() { return sp.getString("myCards", ""); }
+    void setMyCards(String s) { sp.edit().putString("myCards", s).apply(); }
 }

@@ -1,0 +1,88 @@
+# 형식: 앞면|뒷면  (뒷면의 \n 은 줄바꿈)
+postpone|연기하다\nThe meeting was postponed until Friday.
+reimburse|(비용을) 상환하다, 돌려주다\nTravel expenses will be reimbursed.
+submit|제출하다\nPlease submit the report by Monday.
+attach|첨부하다, 붙이다\nI have attached the file to this e-mail.
+deadline|마감 기한\nThe deadline for applications is May 3.
+applicant|지원자\nAll applicants must have a degree.
+qualified|자격을 갖춘, 적격의\nShe is highly qualified for the position.
+résumé|이력서\nPlease send your résumé and cover letter.
+reference|추천서, 추천인, 참고\nTwo letters of reference are required.
+hire|고용하다\nThe company plans to hire ten new employees.
+promote|승진시키다, 홍보하다\nHe was promoted to manager.
+transfer|전근 가다, 옮기다\nShe transferred to the Seoul branch.
+retire|은퇴하다\nMr. Kim will retire next month.
+colleague|동료\nI discussed the plan with my colleagues.
+supervisor|상사, 감독자\nAsk your supervisor for approval.
+approval|승인\nThe budget needs the director's approval.
+budget|예산\nWe are over budget this quarter.
+estimate|견적(서), 추정하다\nCould you send us a cost estimate?
+invoice|청구서, 송장\nThe invoice is due in 30 days.
+receipt|영수증, 수령\nKeep the receipt for a refund.
+refund|환불(하다)\nYou can get a full refund within 7 days.
+warranty|품질 보증(서)\nThe printer comes with a two-year warranty.
+inventory|재고(목록)\nWe check the inventory every Friday.
+shipment|배송(품), 선적\nThe shipment arrived this morning.
+delivery|배달\nFree delivery is available for orders over $50.
+merchandise|상품\nAll merchandise is 20% off.
+discount|할인\nMembers receive a 10% discount.
+purchase|구매(하다)\nThank you for your purchase.
+customer|고객\nCustomer satisfaction is our priority.
+complaint|불만, 항의\nWe received a complaint about the noise.
+inquiry|문의\nFor inquiries, call our help desk.
+respond|응답하다\nPlease respond to this e-mail by noon.
+confirm|확인하다\nI'm calling to confirm your reservation.
+reservation|예약\nI'd like to make a reservation for two.
+cancel|취소하다\nThe flight was canceled due to the storm.
+itinerary|여행 일정표\nYour itinerary is attached.
+accommodate|수용하다, 숙박시키다\nThe hall can accommodate 300 people.
+venue|(행사) 장소\nThe venue for the conference has changed.
+agenda|안건, 의제\nThe first item on the agenda is the budget.
+attend|참석하다\nAll staff must attend the meeting.
+conference|회의, 학회\nShe will speak at the conference.
+presentation|발표\nHe gave a presentation on sales.
+negotiate|협상하다\nWe negotiated a new contract.
+contract|계약(서)\nPlease sign the contract.
+renew|갱신하다\nI need to renew my subscription.
+subscription|구독\nThe subscription costs $10 a month.
+expire|만료되다\nMy passport expires next year.
+comply (with)|(규정을) 따르다\nAll employees must comply with safety rules.
+regulation|규정\nNew regulations take effect in July.
+policy|방침, 정책\nOur return policy is simple.
+procedure|절차\nFollow the procedure carefully.
+maintenance|유지 보수, 정비\nThe elevator is under maintenance.
+renovation|보수, 개조\nThe lobby is closed for renovation.
+facility|시설\nThe facility has a gym and a pool.
+equipment|장비\nThe new equipment was installed.
+install|설치하다\nTechnicians will install the software.
+malfunction|오작동(하다)\nThe machine malfunctioned again.
+replace|교체하다\nPlease replace the ink cartridge.
+temporary|일시적인, 임시의\nThis is a temporary position.
+permanent|영구적인, 정규의\nShe got a permanent job.
+available|이용 가능한, 시간이 되는\nIs Mr. Lee available this afternoon?
+eligible|자격이 있는\nYou are eligible for a discount.
+mandatory|의무적인\nAttendance is mandatory.
+optional|선택적인\nThe workshop is optional.
+significant|상당한, 중요한\nThere was a significant increase in sales.
+substantial|상당한\nWe made substantial progress.
+increase|증가(하다)\nPrices increased by 5%.
+decline|감소(하다), 거절하다\nSales declined last month.
+revenue|수익, 매출\nAnnual revenue rose to $2 million.
+profit|이익\nThe company made a large profit.
+expand|확장하다\nThe store plans to expand overseas.
+launch|출시하다\nThey will launch a new product in May.
+competitor|경쟁자, 경쟁사\nOur prices are lower than our competitors'.
+analyze|분석하다\nWe analyzed the survey results.
+survey|설문 조사\nPlease complete this short survey.
+feedback|의견, 반응\nThank you for your feedback.
+improve|개선하다\nWe need to improve our service.
+efficient|효율적인\nThe new system is more efficient.
+productivity|생산성\nTraining increased productivity.
+responsible (for)|~을 책임지는\nShe is responsible for hiring.
+in charge of|~을 담당하는\nWho is in charge of this project?
+on behalf of|~을 대신하여\nI'm writing on behalf of my manager.
+in advance|미리\nPlease register in advance.
+due to|~ 때문에\nThe event was delayed due to rain.
+as of|~부로, ~ 현재\nAs of June 1, the office will move.
+prior to|~ 전에\nArrive 10 minutes prior to the interview.
+regarding|~에 관하여\nI have a question regarding my order.
