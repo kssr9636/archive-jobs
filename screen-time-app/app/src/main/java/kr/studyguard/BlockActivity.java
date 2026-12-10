@@ -4,13 +4,10 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
-import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Gravity;
-import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -26,127 +23,137 @@ public class BlockActivity extends Activity {
     static final String EXTRA_PKG = "pkg";
     static final String HARU_URL = "https://claude.ai/artifact/JshZj61vi3qhyFxoCKRCBC";
 
-    private static final int BG = Color.rgb(0x1F, 0x3A, 0x5F);
-    private static final int CARD = Color.rgb(0xFF, 0xFD, 0xF6);
-    private static final int ACCENT = Color.rgb(0xF3, 0xB9, 0x4A);
+    private static final int TOP = Color.parseColor("#8B7BDB");
+    private static final int BOTTOM = Color.parseColor("#4F4496");
+    private static final int SOFT = Color.parseColor("#E4DEFF");
 
     private Prefs prefs;
+    private Ui ui;
     private String subject;
     private List<Cards.Card> cards = new ArrayList<>();
     private int pos;
     private boolean revealed;
 
     private LinearLayout tabs;
-    private TextView cardFront, cardBack, cardCount;
-    private Button revealBtn;
+    private TextView cardTag, cardCount, cardFront, cardBack, revealBtn;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         prefs = new Prefs(this);
+        ui = new Ui(this);
+        getWindow().setStatusBarColor(TOP);
+        getWindow().setNavigationBarColor(BOTTOM);
         String pkg = getIntent().getStringExtra(EXTRA_PKG);
-        String appName = label(pkg);
 
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
-        scroll.setBackgroundColor(BG);
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
+        scroll.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{TOP, BOTTOM}));
+        LinearLayout outer = ui.column();
+        outer.setGravity(Gravity.CENTER_HORIZONTAL);
+        LinearLayout box = ui.column();
         box.setGravity(Gravity.CENTER_HORIZONTAL);
-        int pad = dp(22);
-        box.setPadding(pad, dp(36), pad, pad);
-        scroll.addView(box);
+        box.setPadding(ui.dp(20), ui.dp(34), ui.dp(20), ui.dp(28));
+        outer.addView(box, new LinearLayout.LayoutParams(
+                Math.min(getResources().getDisplayMetrics().widthPixels, ui.dp(560)),
+                LinearLayout.LayoutParams.WRAP_CONTENT));
+        scroll.addView(outer);
 
-        box.addView(text("🔒 지금은 쉬는 시간이 아니에요", 22, Color.WHITE, true));
-        TextView info = text("'" + appName + "' 은(는) " + prefs.windowText() + " 에만 열 수 있어요.", 15, Color.WHITE, false);
-        info.setPadding(0, dp(8), 0, 0);
-        box.addView(info);
+        /* ---------- 위쪽 안내 ---------- */
+        TextView lock = ui.text("🔒", 30, Color.WHITE, false);
+        lock.setGravity(Gravity.CENTER);
+        lock.setBackground(Ui.round(0x33FFFFFF, ui.dp(999)));
+        box.addView(lock, new LinearLayout.LayoutParams(ui.dp(64), ui.dp(64)));
 
-        // 오늘 사용 시간
-        Map<String, Long> used = Usage.todayMinutes(this);
+        TextView title = ui.text("지금은 집중 시간이에요", 23, Color.WHITE, true);
+        title.setGravity(Gravity.CENTER);
+        box.addView(title, ui.top(Ui.wrap(), 14));
+
+        TextView info = ui.text("'" + label(pkg) + "'은(는) 아래 시간에 열 수 있어요", 14, SOFT, false);
+        info.setGravity(Gravity.CENTER);
+        box.addView(info, ui.top(Ui.wrap(), 4));
+
+        LinearLayout tagsRow = ui.row();
+        tagsRow.setGravity(Gravity.CENTER);
+        tagsRow.addView(ui.tag("⏰ " + prefs.windowText(), Color.WHITE, 0x33FFFFFF));
         if (Usage.granted(this) && pkg != null) {
-            long m = used.containsKey(pkg) ? used.get(pkg) : 0;
-            TextView u = text("오늘 이 앱을 " + Usage.fmt(m) + " 썼어요", 14, ACCENT, true);
-            u.setPadding(0, dp(6), 0, 0);
-            box.addView(u);
+            Map<String, Long> used = Usage.todayMinutes(this);
+            Long m = used.get(pkg);
+            LinearLayout.LayoutParams lp = Ui.wrap();
+            lp.leftMargin = ui.dp(6);
+            tagsRow.addView(ui.tag("오늘 " + Usage.fmt(m == null ? 0 : m) + " 사용", Color.WHITE, 0x33FFFFFF), lp);
         }
+        box.addView(tagsRow, ui.top(Ui.wrap(), 12));
 
-        // 과목 버튼
+        /* ---------- 과목 버튼 ---------- */
         HorizontalScrollView hs = new HorizontalScrollView(this);
         hs.setHorizontalScrollBarEnabled(false);
-        tabs = new LinearLayout(this);
+        tabs = ui.row();
         hs.addView(tabs);
-        LinearLayout.LayoutParams hsLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        hsLp.topMargin = dp(22);
-        box.addView(hs, hsLp);
+        box.addView(hs, ui.top(Ui.wrap(), 26));
 
-        // 카드
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(20), dp(18), dp(20), dp(18));
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(CARD);
-        g.setCornerRadius(dp(16));
-        card.setBackground(g);
-        card.setMinimumHeight(dp(200));
-        cardCount = text("", 12, Color.GRAY, false);
-        cardCount.setGravity(Gravity.END);
-        cardFront = text("", 22, Color.rgb(0x22, 0x22, 0x22), true);
-        cardFront.setPadding(0, dp(8), 0, dp(12));
-        cardBack = text("", 16, Color.rgb(0x33, 0x33, 0x33), false);
-        cardBack.setLineSpacing(0, 1.25f);
-        card.addView(cardCount);
-        card.addView(cardFront);
-        card.addView(cardBack);
+        /* ---------- 공부 카드 ---------- */
+        LinearLayout card = ui.column();
+        card.setBackground(Ui.round(Color.WHITE, ui.dp(24)));
+        card.setElevation(ui.dp(8));
+        card.setPadding(ui.dp(22), ui.dp(18), ui.dp(22), ui.dp(22));
+        card.setMinimumHeight(ui.dp(230));
+        LinearLayout head = ui.row();
+        cardTag = ui.tag("", Ui.ACCENT, Ui.ACCENT_WEAK);
+        head.addView(cardTag);
+        head.addView(new android.view.View(this), Ui.weight(1));
+        cardCount = ui.text("", 12, Ui.MUTED, false);
+        head.addView(cardCount);
+        card.addView(head);
+        cardFront = ui.text("", 22, Ui.FG, true);
+        card.addView(cardFront, ui.top(Ui.fill(), 16));
+        LinearLayout line = ui.column();
+        line.setBackgroundColor(Ui.LINE);
+        card.addView(line, new LinearLayout.LayoutParams(ui.dp(36), ui.dp(3)) {{ topMargin = ui.dp(14); }});
+        cardBack = ui.text("", 16, Ui.FG, false);
+        cardBack.setLineSpacing(0, 1.35f);
+        card.addView(cardBack, ui.top(Ui.fill(), 14));
         card.setOnClickListener(v -> toggleReveal());
-        LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        cardLp.topMargin = dp(12);
-        box.addView(card, cardLp);
+        box.addView(card, ui.top(Ui.fill(), 12));
 
-        // 이전 / 뜻 보기 / 다음
-        LinearLayout nav = new LinearLayout(this);
+        /* ---------- 이전 / 뜻 보기 / 다음 ---------- */
+        LinearLayout nav = ui.row();
         nav.setGravity(Gravity.CENTER);
-        Button prev = new Button(this);
-        prev.setText("◀ 이전");
+        TextView prev = roundBtn("‹");
         prev.setOnClickListener(v -> move(-1));
-        revealBtn = new Button(this);
+        revealBtn = ui.text("뜻 보기", 16, Ui.ACCENT_DEEP, true);
+        revealBtn.setGravity(Gravity.CENTER);
+        revealBtn.setPadding(0, ui.dp(14), 0, ui.dp(14));
+        ui.pressable(revealBtn, Color.WHITE, 999);
         revealBtn.setOnClickListener(v -> toggleReveal());
-        Button next = new Button(this);
-        next.setText("다음 ▶");
+        TextView next = roundBtn("›");
         next.setOnClickListener(v -> move(1));
-        nav.addView(prev, weight());
-        nav.addView(revealBtn, weight());
-        nav.addView(next, weight());
-        LinearLayout.LayoutParams navLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        navLp.topMargin = dp(8);
-        box.addView(nav, navLp);
+        nav.addView(prev, new LinearLayout.LayoutParams(ui.dp(52), ui.dp(52)));
+        LinearLayout.LayoutParams mid = Ui.weight(1);
+        mid.leftMargin = ui.dp(10);
+        mid.rightMargin = ui.dp(10);
+        nav.addView(revealBtn, mid);
+        nav.addView(next, new LinearLayout.LayoutParams(ui.dp(52), ui.dp(52)));
+        box.addView(nav, ui.top(Ui.fill(), 14));
 
-        // 하루 서고 / 홈
-        Button haru = new Button(this);
-        haru.setText("📋 하루 서고 열기 (할 일 보기)");
+        /* ---------- 하루 서고 / 홈 ---------- */
+        TextView haru = ui.text("📋  하루 서고에서 할 일 보기", 15, Color.WHITE, true);
+        haru.setGravity(Gravity.CENTER);
+        haru.setPadding(0, ui.dp(14), 0, ui.dp(14));
+        ui.pressable(haru, 0x33FFFFFF, 999);
         haru.setOnClickListener(v -> {
-            try {
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(HARU_URL)));
-            } catch (Exception ignored) { }
+            try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(HARU_URL))); } catch (Exception ignored) { }
         });
-        LinearLayout.LayoutParams wide = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        wide.topMargin = dp(22);
-        box.addView(haru, wide);
+        box.addView(haru, ui.top(Ui.fill(), 26));
 
-        Button home = new Button(this);
-        home.setText("홈 화면으로");
+        TextView home = ui.text("홈 화면으로", 14, SOFT, false);
+        home.setGravity(Gravity.CENTER);
+        home.setPadding(ui.dp(20), ui.dp(12), ui.dp(20), ui.dp(12));
         home.setOnClickListener(v -> goHome());
-        LinearLayout.LayoutParams wide2 = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        wide2.topMargin = dp(6);
-        box.addView(home, wide2);
+        box.addView(home, ui.top(Ui.wrap(), 6));
 
-        TextView cheer = text("조금만 더 힘내세요. 충분히 잘하고 계세요.", 13, Color.rgb(0xC9, 0xD3, 0xE3), false);
-        cheer.setPadding(0, dp(18), 0, 0);
-        box.addView(cheer);
+        TextView cheer = ui.text("조금만 더 힘내세요. 충분히 잘하고 계세요.", 13, SOFT, false);
+        cheer.setGravity(Gravity.CENTER);
+        box.addView(cheer, ui.top(Ui.wrap(), 10));
 
         setContentView(scroll);
 
@@ -154,6 +161,14 @@ public class BlockActivity extends Activity {
         subject = shown.contains(prefs.lastSubject()) ? prefs.lastSubject() : (shown.isEmpty() ? null : shown.get(0));
         buildTabs();
         loadSubject();
+    }
+
+    private TextView roundBtn(String s) {
+        TextView t = ui.text(s, 26, Color.WHITE, true);
+        t.setGravity(Gravity.CENTER);
+        t.setPadding(0, 0, 0, ui.dp(3));
+        ui.pressable(t, 0x33FFFFFF, 999);
+        return t;
     }
 
     private List<String> shownSubjects() {
@@ -166,17 +181,14 @@ public class BlockActivity extends Activity {
     private void buildTabs() {
         tabs.removeAllViews();
         for (String id : shownSubjects()) {
-            TextView t = text(Cards.name(id), 15, id.equals(subject) ? BG : Color.WHITE, true);
-            t.setPadding(dp(16), dp(8), dp(16), dp(8));
-            GradientDrawable g = new GradientDrawable();
-            g.setCornerRadius(dp(20));
-            if (id.equals(subject)) g.setColor(ACCENT);
-            else g.setStroke(dp(1), Color.WHITE);
-            t.setBackground(g);
+            boolean sel = id.equals(subject);
+            TextView t = ui.text(Cards.name(id), 14, sel ? Ui.ACCENT_DEEP : Color.WHITE, true);
+            t.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(8));
+            ui.pressable(t, sel ? Color.WHITE : 0x26FFFFFF, 999);
             t.setOnClickListener(v -> { subject = id; prefs.setLastSubject(id); buildTabs(); loadSubject(); });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.rightMargin = dp(8);
+            LinearLayout.LayoutParams lp = Ui.wrap();
+            lp.leftMargin = ui.dp(3);
+            lp.rightMargin = ui.dp(3);
             tabs.addView(t, lp);
         }
     }
@@ -204,19 +216,28 @@ public class BlockActivity extends Activity {
 
     private void show() {
         if (cards.isEmpty()) {
+            cardTag.setText(subject == null ? "공부 카드" : Cards.name(subject));
             cardCount.setText("");
             cardFront.setText(subject == null ? "보여 줄 과목이 없어요" : "아직 카드가 없어요");
             cardBack.setText("mine".equals(subject)
-                    ? "'공부시간 지킴이' 앱 설정 화면의 '내 카드'에 단어를 적어 주세요."
-                    : "앱 설정에서 보여 줄 과목을 골라 주세요.");
+                    ? "'공부시간 지킴이' 설정의 '내 카드 만들기'에 적어 주세요."
+                    : "설정에서 보여 줄 과목을 골라 주세요.");
+            cardBack.setTextColor(Ui.MUTED);
             revealBtn.setText("뜻 보기");
             return;
         }
         Cards.Card c = cards.get(pos);
-        cardCount.setText(Cards.name(subject) + "  " + (pos + 1) + " / " + cards.size());
-        cardFront.setText(c.front);
-        cardBack.setText(revealed ? c.back : "카드를 누르거나 '뜻 보기'를 누르면 답이 나와요.\n먼저 떠올려 보세요 🙂");
-        cardBack.setTextColor(revealed ? Color.rgb(0x33, 0x33, 0x33) : Color.GRAY);
+        String front = c.front, tag = Cards.name(subject);
+        // "[스프레드시트] VLOOKUP" 처럼 앞에 붙은 분류는 꼬리표로 옮기기
+        if (front.startsWith("[") && front.indexOf(']') > 0) {
+            tag = tag + " · " + front.substring(1, front.indexOf(']'));
+            front = front.substring(front.indexOf(']') + 1).trim();
+        }
+        cardTag.setText(tag);
+        cardCount.setText((pos + 1) + " / " + cards.size());
+        cardFront.setText(front);
+        cardBack.setText(revealed ? c.back : "먼저 떠올려 보고, 카드를 눌러 확인해요 🙂");
+        cardBack.setTextColor(revealed ? Ui.FG : Ui.MUTED);
         revealBtn.setText(revealed ? "가리기" : "뜻 보기");
     }
 
@@ -225,22 +246,8 @@ public class BlockActivity extends Activity {
             PackageManager pm = getPackageManager();
             return pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString();
         } catch (Exception e) {
-            return pkg == null ? "이 앱" : pkg;
+            return "이 앱";
         }
-    }
-
-    private TextView text(String s, int sp, int color, boolean bold) {
-        TextView t = new TextView(this);
-        t.setText(s);
-        t.setTextSize(sp);
-        t.setTextColor(color);
-        t.setGravity(Gravity.CENTER);
-        if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
-        return t;
-    }
-
-    private LinearLayout.LayoutParams weight() {
-        return new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
     }
 
     private void goHome() {
@@ -253,6 +260,4 @@ public class BlockActivity extends Activity {
 
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() { goHome(); }
-
-    private int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
 }

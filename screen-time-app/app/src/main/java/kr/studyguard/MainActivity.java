@@ -6,203 +6,332 @@ import android.app.TimePickerDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
-import android.graphics.Color;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.Gravity;
-import android.widget.Button;
-import android.widget.CheckBox;
+import android.view.View;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
-/** 설정 화면: 사용 가능 시간, 잠글 앱, 켜기/끄기 */
+/** 설정 화면: 상태, 사용 가능 시간, 잠글 앱, 공부 카드 */
 public class MainActivity extends Activity {
     /** 잠금 시간에 설정을 바꾸려면 이 문장을 그대로 입력해야 합니다. */
     static final String CONFIRM_SENTENCE = "지금 바꾸는 것이 정말 필요한지 생각했습니다";
 
     private Prefs prefs;
+    private Ui ui;
     private boolean editUnlocked = false;
-    private LinearLayout root;
+    private LinearLayout appList;
+    private List<AppItem> apps;
+    private Map<String, Long> used;
+    private String query = "";
+    private int scrollY = 0;
+    private ScrollView scroll;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         prefs = new Prefs(this);
-        // 안드로이드 13 이상: '작동 중' 알림을 보여도 되는지 한 번 물어봄
+        ui = new Ui(this);
+        getWindow().setStatusBarColor(Ui.BG);
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         if (Build.VERSION.SDK_INT >= 33
-                && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
         }
     }
 
     @Override protected void onResume() {
         super.onResume();
+        apps = loadApps();
+        used = Usage.todayMinutes(this);
         build();
     }
 
-    private boolean canEdit() {
-        return editUnlocked || !prefs.lockingNow();
-    }
+    private boolean canEdit() { return editUnlocked || !prefs.lockingNow(); }
 
     private void build() {
-        ScrollView scroll = new ScrollView(this);
-        root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        int pad = dp(20);
-        root.setPadding(pad, pad, pad, pad);
-        scroll.addView(root);
+        if (scroll != null) scrollY = scroll.getScrollY();
+        scroll = new ScrollView(this);
+        scroll.setBackgroundColor(Ui.BG);
+        scroll.setFillViewport(true);
+        LinearLayout root = ui.column();
+        root.setPadding(ui.dp(18), ui.dp(26), ui.dp(18), ui.dp(40));
+        // 태블릿에서는 가운데 정렬 + 너무 넓어지지 않게
+        LinearLayout outer = ui.column();
+        outer.setGravity(Gravity.CENTER_HORIZONTAL);
+        outer.addView(root, new LinearLayout.LayoutParams(
+                Math.min(getResources().getDisplayMetrics().widthPixels, ui.dp(640)),
+                LinearLayout.LayoutParams.WRAP_CONTENT));
+        scroll.addView(outer);
 
-        TextView title = new TextView(this);
-        title.setText("공부시간 지킴이");
-        title.setTextSize(26);
-        title.setTextColor(Color.rgb(0x1F, 0x3A, 0x5F));
-        root.addView(title);
-
-        // 1) 꼭 필요한 권한 2가지 (접근성 권한은 쓰지 않습니다)
-        boolean usageOk = Usage.granted(this), overlayOk = Settings.canDrawOverlays(this);
-        boolean on = usageOk && overlayOk;
-        TextView perm = label(on
-                ? "✅ 잠금 기능이 작동 중입니다."
-                : "⚠️ 아직 잠금 기능이 꺼져 있습니다. 아래 버튼을 차례로 눌러 '공부시간 지킴이'를 허용해 주세요.");
-        perm.setTextColor(on ? Color.rgb(0x2E, 0x7D, 0x32) : Color.rgb(0xC6, 0x28, 0x28));
-        root.addView(perm);
-        if (!usageOk) {
-            Button g1 = new Button(this);
-            g1.setText("① 사용 기록 접근 허용하기");
-            g1.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)));
-            root.addView(g1);
-        }
-        if (!overlayOk) {
-            Button g2 = new Button(this);
-            g2.setText("② 다른 앱 위에 표시 허용하기");
-            g2.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                    Uri.parse("package:" + getPackageName()))));
-            root.addView(g2);
-        }
-        if (on) GuardService.startIfReady(this);
-
-        // 2) 잠금 시간 중이면 설정 변경을 어렵게
         boolean editable = canEdit();
+        boolean usageOk = Usage.granted(this), overlayOk = Settings.canDrawOverlays(this);
+        boolean ready = usageOk && overlayOk;
+        if (ready) GuardService.startIfReady(this);
+
+        /* ---------- 머리말 ---------- */
+        root.addView(ui.text("공부시간 지킴이", 26, Ui.FG, true));
+        TextView hello = ui.text("오늘도 한 걸음씩, 충분히 잘하고 있어요 🌱", 14, Ui.MUTED, false);
+        hello.setPadding(0, ui.dp(2), 0, 0);
+        root.addView(hello);
+
+        /* ---------- 상태 배너 ---------- */
+        LinearLayout banner = ui.row();
+        banner.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(14));
+        boolean working = ready && prefs.enabled();
+        int bfg, bbg; String btxt, bsub;
+        if (!ready) { bfg = Ui.BAD; bbg = Ui.BAD_WEAK; btxt = "아직 준비가 덜 됐어요"; bsub = "아래 '처음 설정'의 권한 2개를 켜 주세요"; }
+        else if (!prefs.enabled()) { bfg = Ui.MUTED; bbg = Ui.ACCENT_WEAK; btxt = "잠금이 꺼져 있어요"; bsub = "'잠금 사용'을 켜면 시작돼요"; }
+        else if (prefs.allowedNow()) { bfg = Ui.GOOD; bbg = Ui.GOOD_WEAK; btxt = "지금은 쉬는 시간이에요"; bsub = "사용 가능: " + prefs.windowText(); }
+        else { bfg = Ui.ACCENT_DEEP; bbg = Ui.ACCENT_WEAK; btxt = "지금은 집중 시간이에요 🔒"; bsub = "사용 가능: " + prefs.windowText(); }
+        banner.setBackground(Ui.round(bbg, ui.dp(18)));
+        LinearLayout bt = ui.column();
+        bt.addView(ui.text(btxt, 16, bfg, true));
+        bt.addView(ui.text(bsub, 13, Ui.MUTED, false));
+        banner.addView(bt, Ui.weight(1));
+        root.addView(banner, ui.top(Ui.fill(), 18));
+
+        /* ---------- 처음 설정 (권한) ---------- */
+        if (!ready) {
+            LinearLayout k = ui.card("처음 설정", "두 가지만 허용하면 끝나요. 접근성 권한은 쓰지 않아요.");
+            k.addView(stepRow("1", "사용 기록 접근", "어떤 앱이 열렸는지, 오늘 몇 분 썼는지 확인", usageOk,
+                    v -> startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))));
+            k.addView(ui.divider());
+            k.addView(stepRow("2", "다른 앱 위에 표시", "잠금 화면을 띄우는 데 필요", overlayOk,
+                    v -> startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                            Uri.parse("package:" + getPackageName())))));
+            root.addView(k, ui.top(Ui.fill(), 14));
+        }
+
+        /* ---------- 잠금 시간에 설정 보호 ---------- */
         if (!editable) {
-            TextView warn = label("지금은 잠금 시간이라 설정을 바꿀 수 없습니다.\n사용 가능 시간: " + prefs.windowText());
-            warn.setTextColor(Color.rgb(0xC6, 0x28, 0x28));
-            root.addView(warn);
-            Button unlock = new Button(this);
-            unlock.setText("그래도 설정 바꾸기");
-            unlock.setOnClickListener(v -> askSentence());
-            root.addView(unlock);
+            LinearLayout k = ui.card("설정이 잠겨 있어요", "집중 시간에는 설정을 바로 바꿀 수 없어요. 꼭 필요할 때만 풀어 주세요.");
+            TextView b = ui.pill("그래도 설정 바꾸기", false);
+            k.addView(b, ui.top(Ui.wrap(), 10));
+            b.setOnClickListener(v -> askSentence());
+            root.addView(k, ui.top(Ui.fill(), 14));
         }
 
-        // 3) 켜기/끄기
-        root.addView(header("잠금 사용"));
-        Switch sw = new Switch(this);
-        sw.setText("선택한 앱을 정해진 시간에만 쓰기");
-        sw.setChecked(prefs.enabled());
-        sw.setEnabled(editable);
-        sw.setOnCheckedChangeListener((v, c) -> { prefs.setEnabled(c); build(); });
-        root.addView(sw);
-
-        // 4) 사용 가능 시간
-        root.addView(header("사용 가능 시간 (이 시간에만 열 수 있어요)"));
-        root.addView(timeRow("시간 1", prefs.start1(), prefs.end1(), editable,
-                m -> prefs.setStart1(m), m -> prefs.setEnd1(m)));
-        Switch w2 = new Switch(this);
-        w2.setText("시간 2도 쓰기 (예: 점심시간)");
-        w2.setChecked(prefs.window2On());
-        w2.setEnabled(editable);
-        w2.setOnCheckedChangeListener((v, c) -> { prefs.setWindow2On(c); build(); });
-        root.addView(w2);
+        /* ---------- 잠금 & 시간 ---------- */
+        LinearLayout time = ui.card("사용 가능 시간", "이 시간에만 고른 앱을 열 수 있어요");
+        time.addView(ui.switchRow("잠금 사용", null, prefs.enabled(), editable,
+                (v, c) -> { prefs.setEnabled(c); build(); }));
+        time.addView(ui.divider());
+        time.addView(timeRow("시간 1", prefs.start1(), prefs.end1(), editable, prefs::setStart1, prefs::setEnd1));
+        time.addView(ui.divider());
+        time.addView(ui.switchRow("시간 2 쓰기", "예: 점심시간 12:00 ~ 13:00", prefs.window2On(), editable,
+                (v, c) -> { prefs.setWindow2On(c); build(); }));
         if (prefs.window2On()) {
-            root.addView(timeRow("시간 2", prefs.start2(), prefs.end2(), editable,
-                    m -> prefs.setStart2(m), m -> prefs.setEnd2(m)));
+            time.addView(timeRow("시간 2", prefs.start2(), prefs.end2(), editable, prefs::setStart2, prefs::setEnd2));
         }
-        Switch we = new Switch(this);
-        we.setText("토·일요일에는 잠그지 않기");
-        we.setChecked(prefs.weekendFree());
-        we.setEnabled(editable);
-        we.setOnCheckedChangeListener((v, c) -> { prefs.setWeekendFree(c); build(); });
-        root.addView(we);
-        root.addView(small("예) 시간 1을 20:00 ~ 22:00 으로 정하면 저녁 8시부터 10시까지만 열 수 있어요. "
-                + "22:00 ~ 01:00 처럼 자정을 넘겨도 됩니다."));
+        time.addView(ui.divider());
+        time.addView(ui.switchRow("주말에는 잠그지 않기", "토요일·일요일은 하루 종일 자유", prefs.weekendFree(), editable,
+                (v, c) -> { prefs.setWeekendFree(c); build(); }));
+        root.addView(time, ui.top(Ui.fill(), 14));
 
-        // 6) 잠글 앱 목록
-        root.addView(header("잠글 앱 고르기"));
+        /* ---------- 잠글 앱 ---------- */
         Set<String> blocked = prefs.blocked();
-        java.util.Map<String, Long> used = Usage.todayMinutes(this);
-        List<AppItem> apps = loadApps();
-        // 잠근 앱을 먼저, 그다음 오늘 많이 쓴 순서
-        Collections.sort(apps, (x, y) -> {
-            int bx = blocked.contains(x.pkg) ? 0 : 1, by = blocked.contains(y.pkg) ? 0 : 1;
-            if (bx != by) return bx - by;
-            long ux = used.containsKey(x.pkg) ? used.get(x.pkg) : 0, uy = used.containsKey(y.pkg) ? used.get(y.pkg) : 0;
-            if (ux != uy) return Long.compare(uy, ux);
-            return x.label.compareToIgnoreCase(y.label);
+        LinearLayout ak = ui.card("잠글 앱", blocked.isEmpty() ? "아직 고른 앱이 없어요"
+                : blocked.size() + "개 선택됨" + (usageOk ? " · 오른쪽은 오늘 쓴 시간" : ""));
+        EditText search = new EditText(this);
+        search.setHint("🔍  앱 이름 찾기");
+        search.setText(query);
+        search.setTextSize(15);
+        search.setSingleLine(true);
+        search.setBackground(Ui.round(Ui.BG, ui.dp(14)));
+        search.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
+        search.addTextChangedListener(new TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+            public void onTextChanged(CharSequence s, int a, int b, int c) { }
+            public void afterTextChanged(Editable s) { query = s.toString().trim(); fillApps(); }
         });
-        for (AppItem a : apps) {
-            CheckBox cb = new CheckBox(this);
-            long m = used.containsKey(a.pkg) ? used.get(a.pkg) : 0;
-            cb.setText("  " + a.label + (m > 0 ? "   · 오늘 " + Usage.fmt(m) : ""));
-            cb.setChecked(blocked.contains(a.pkg));
-            cb.setEnabled(editable);
-            if (a.icon != null) {
-                a.icon.setBounds(0, 0, dp(32), dp(32));
-                cb.setCompoundDrawables(null, null, a.icon, null);
-            }
-            cb.setPadding(0, dp(6), 0, dp(6));
-            cb.setOnCheckedChangeListener((v, c) -> {
-                Set<String> st = prefs.blocked();
-                if (c) st.add(a.pkg); else st.remove(a.pkg);
-                prefs.setBlocked(st);
-            });
-            root.addView(cb);
-        }
+        ak.addView(search, ui.top(Ui.fill(), 8));
+        appList = ui.column();
+        ak.addView(appList, ui.top(Ui.fill(), 6));
+        fillApps();
+        root.addView(ak, ui.top(Ui.fill(), 14));
 
-        // 7) 잠금 화면 공부 카드 (잠금 시간에도 바꿀 수 있습니다)
-        root.addView(header("잠금 화면에 보일 공부 카드"));
+        /* ---------- 공부 카드 ---------- */
+        LinearLayout ck = ui.card("잠금 화면 공부 카드", "누르면 켜고 끌 수 있어요 (집중 시간에도 바꿀 수 있어요)");
+        LinearLayout chips = ui.row();
+        chips.setPadding(0, ui.dp(8), 0, ui.dp(4));
         Set<String> subs = prefs.subjects();
         for (int i = 0; i < Cards.IDS.length; i++) {
             String id = Cards.IDS[i];
-            CheckBox sc = new CheckBox(this);
+            boolean on = subs.contains(id);
             int n = Cards.load(this, id).size();
-            sc.setText(Cards.NAMES[i] + "  (" + n + "장)");
-            sc.setChecked(subs.contains(id));
-            sc.setOnCheckedChangeListener((v, c) -> {
+            TextView chip = ui.text(Cards.NAMES[i] + " " + n, 14, on ? android.graphics.Color.WHITE : Ui.MUTED, true);
+            chip.setPadding(ui.dp(14), ui.dp(9), ui.dp(14), ui.dp(9));
+            ui.pressable(chip, on ? Ui.ACCENT : Ui.BG, 999);
+            chip.setOnClickListener(v -> {
                 Set<String> st = prefs.subjects();
-                if (c) st.add(id); else st.remove(id);
+                if (st.contains(id)) st.remove(id); else st.add(id);
                 prefs.setSubjects(st);
+                build();
             });
-            root.addView(sc);
+            LinearLayout.LayoutParams lp = Ui.wrap();
+            lp.rightMargin = ui.dp(6);
+            chips.addView(chip, lp);
         }
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        hs.addView(chips);
+        ck.addView(hs);
+        root.addView(ck, ui.top(Ui.fill(), 14));
 
-        root.addView(header("내 카드 만들기"));
-        root.addView(small("한 줄에 하나씩 '앞면 = 뒷면' 으로 적어 주세요.\n예) archive = 기록 보존소, 보관하다"));
+        /* ---------- 내 카드 ---------- */
+        LinearLayout mk = ui.card("내 카드 만들기", "한 줄에 하나씩 '앞면 = 뒷면'");
         EditText mine = new EditText(this);
         mine.setText(prefs.myCards());
         mine.setMinLines(4);
+        mine.setTextSize(15);
         mine.setGravity(Gravity.TOP | Gravity.START);
-        mine.setHint("archive = 기록 보존소\nappraisal = 평가");
-        root.addView(mine);
-        Button saveMine = new Button(this);
-        saveMine.setText("내 카드 저장");
-        saveMine.setOnClickListener(v -> {
+        mine.setHint("archive = 기록 보존소\nappraisal = 평가\n정읍사 = 백제, 유일한 국문 백제 가요");
+        mine.setBackground(Ui.round(Ui.BG, ui.dp(14)));
+        mine.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
+        mk.addView(mine, ui.top(Ui.fill(), 8));
+        TextView save = ui.pill("저장하기", true);
+        save.setOnClickListener(v -> {
             prefs.setMyCards(mine.getText().toString());
-            Toast.makeText(this, "저장했습니다.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "저장했어요.", Toast.LENGTH_SHORT).show();
             build();
         });
-        root.addView(saveMine);
+        LinearLayout saveRow = ui.row();
+        saveRow.setGravity(Gravity.END);
+        saveRow.addView(save);
+        mk.addView(saveRow, ui.top(Ui.fill(), 10));
+        root.addView(mk, ui.top(Ui.fill(), 14));
+
+        TextView foot = ui.text("이 앱은 인터넷 권한이 없어서 휴대폰 정보를 밖으로 보내지 않아요.", 12, Ui.MUTED, false);
+        foot.setGravity(Gravity.CENTER);
+        root.addView(foot, ui.top(Ui.fill(), 20));
 
         setContentView(scroll);
+        final int y = scrollY;
+        scroll.post(() -> scroll.scrollTo(0, y));
+    }
+
+    /** 권한 단계 한 줄 */
+    private LinearLayout stepRow(String num, String title, String sub, boolean done, View.OnClickListener go) {
+        LinearLayout r = ui.row();
+        r.setPadding(0, ui.dp(12), 0, ui.dp(12));
+        TextView n = ui.text(done ? "✓" : num, 14, done ? android.graphics.Color.WHITE : Ui.ACCENT, true);
+        n.setGravity(Gravity.CENTER);
+        n.setBackground(Ui.round(done ? Ui.GOOD : Ui.ACCENT_WEAK, ui.dp(999)));
+        r.addView(n, new LinearLayout.LayoutParams(ui.dp(30), ui.dp(30)));
+        LinearLayout t = ui.column();
+        t.setPadding(ui.dp(12), 0, ui.dp(8), 0);
+        t.addView(ui.text(title, 15, Ui.FG, true));
+        t.addView(ui.text(sub, 12, Ui.MUTED, false));
+        r.addView(t, Ui.weight(1));
+        if (done) r.addView(ui.tag("완료", Ui.GOOD, Ui.GOOD_WEAK));
+        else {
+            TextView b = ui.pill("허용하기", true);
+            b.setTextSize(13);
+            b.setPadding(ui.dp(14), ui.dp(8), ui.dp(14), ui.dp(8));
+            b.setOnClickListener(go);
+            r.addView(b);
+        }
+        return r;
+    }
+
+    /** "시간 1   [20:00] ~ [22:00]" */
+    private LinearLayout timeRow(String name, int s0, int e0, boolean editable, IntSink setS, IntSink setE) {
+        LinearLayout r = ui.row();
+        r.setPadding(0, ui.dp(10), 0, ui.dp(10));
+        r.addView(ui.text(name, 15, Ui.FG, false), Ui.weight(1));
+        r.addView(timeChip(s0, editable, setS));
+        TextView t = ui.text("~", 16, Ui.MUTED, false);
+        t.setPadding(ui.dp(10), 0, ui.dp(10), 0);
+        r.addView(t);
+        r.addView(timeChip(e0, editable, setE));
+        return r;
+    }
+
+    private TextView timeChip(int m, boolean editable, IntSink sink) {
+        TextView c = ui.text(Prefs.fmt(m), 18, editable ? Ui.ACCENT_DEEP : Ui.MUTED, true);
+        c.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(8));
+        ui.pressable(c, Ui.ACCENT_WEAK, 12);
+        c.setEnabled(editable);
+        c.setOnClickListener(v -> new TimePickerDialog(this, (tp, h, mi) -> { sink.put(h * 60 + mi); build(); },
+                m / 60, m % 60, false).show());
+        return c;
+    }
+
+    /** 앱 목록 채우기 (검색어 반영) */
+    private void fillApps() {
+        appList.removeAllViews();
+        Set<String> blocked = prefs.blocked();
+        boolean editable = canEdit();
+        List<AppItem> list = new ArrayList<>(apps);
+        Collections.sort(list, (x, y) -> {
+            int bx = blocked.contains(x.pkg) ? 0 : 1, by = blocked.contains(y.pkg) ? 0 : 1;
+            if (bx != by) return bx - by;
+            long ux = minutes(x.pkg), uy = minutes(y.pkg);
+            if (ux != uy) return Long.compare(uy, ux);
+            return x.label.compareToIgnoreCase(y.label);
+        });
+        int shown = 0;
+        for (AppItem a : list) {
+            if (!query.isEmpty() && !a.label.toLowerCase().contains(query.toLowerCase())) continue;
+            if (shown > 0) appList.addView(ui.divider());
+            appList.addView(appRow(a, blocked.contains(a.pkg), editable));
+            shown++;
+        }
+        if (shown == 0) appList.addView(ui.text("찾는 앱이 없어요", 14, Ui.MUTED, false));
+    }
+
+    private long minutes(String pkg) {
+        Long m = used.get(pkg);
+        return m == null ? 0 : m;
+    }
+
+    private LinearLayout appRow(AppItem a, boolean on, boolean editable) {
+        LinearLayout r = ui.row();
+        r.setPadding(0, ui.dp(9), 0, ui.dp(9));
+        ImageView icon = new ImageView(this);
+        if (a.icon != null) icon.setImageDrawable(a.icon);
+        r.addView(icon, new LinearLayout.LayoutParams(ui.dp(36), ui.dp(36)));
+        TextView name = ui.text(a.label, 15, Ui.FG, on);
+        name.setPadding(ui.dp(12), 0, ui.dp(8), 0);
+        name.setSingleLine(true);
+        r.addView(name, Ui.weight(1));
+        long m = minutes(a.pkg);
+        if (m > 0) {
+            TextView u = ui.tag("오늘 " + Usage.fmt(m), m >= 60 ? Ui.STUDY : Ui.MUTED, m >= 60 ? Ui.STUDY_WEAK : Ui.BG);
+            LinearLayout.LayoutParams lp = Ui.wrap();
+            lp.rightMargin = ui.dp(10);
+            r.addView(u, lp);
+        }
+        r.addView(ui.checkDot(on));
+        if (editable) {
+            r.setOnClickListener(v -> {
+                Set<String> st = prefs.blocked();
+                if (st.contains(a.pkg)) st.remove(a.pkg); else st.add(a.pkg);
+                prefs.setBlocked(st);
+                build();
+            });
+        } else {
+            r.setAlpha(0.6f);
+        }
+        return r;
     }
 
     private void askSentence() {
@@ -212,8 +341,7 @@ public class MainActivity extends Activity {
                 .setMessage("정말 바꾸시려면 아래 문장을 똑같이 입력해 주세요.\n\n" + CONFIRM_SENTENCE)
                 .setView(in)
                 .setPositiveButton("확인", (d, w) -> {
-                    String typed = in.getText().toString().trim();
-                    if (CONFIRM_SENTENCE.equals(typed)) {
+                    if (CONFIRM_SENTENCE.equals(in.getText().toString().trim())) {
                         editUnlocked = true;
                         build();
                     } else {
@@ -226,29 +354,6 @@ public class MainActivity extends Activity {
 
     interface IntSink { void put(int v); }
 
-    private LinearLayout timeRow(String name, int s0, int e0, boolean editable, IntSink setS, IntSink setE) {
-        LinearLayout row = new LinearLayout(this);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.addView(label(name + "   "));
-        Button start = new Button(this);
-        start.setText(Prefs.fmt(s0));
-        start.setEnabled(editable);
-        start.setOnClickListener(v -> pickTime(s0, setS));
-        Button end = new Button(this);
-        end.setText(Prefs.fmt(e0));
-        end.setEnabled(editable);
-        end.setOnClickListener(v -> pickTime(e0, setE));
-        row.addView(start);
-        row.addView(label("  ~  "));
-        row.addView(end);
-        return row;
-    }
-
-    private void pickTime(int current, IntSink sink) {
-        new TimePickerDialog(this, (v, h, m) -> { sink.put(h * 60 + m); build(); },
-                current / 60, current % 60, false).show();
-    }
-
     static final class AppItem {
         String pkg, label;
         Drawable icon;
@@ -259,7 +364,7 @@ public class MainActivity extends Activity {
         Intent i = new Intent(Intent.ACTION_MAIN);
         i.addCategory(Intent.CATEGORY_LAUNCHER);
         List<AppItem> out = new ArrayList<>();
-        java.util.HashSet<String> seen = new java.util.HashSet<>();
+        Set<String> seen = new HashSet<>();
         for (ResolveInfo r : pm.queryIntentActivities(i, 0)) {
             String pkg = r.activityInfo.packageName;
             if (pkg.equals(getPackageName()) || !seen.add(pkg)) continue;
@@ -269,34 +374,6 @@ public class MainActivity extends Activity {
             try { a.icon = r.loadIcon(pm); } catch (Exception ignored) { }
             out.add(a);
         }
-        Collections.sort(out, (x, y) -> x.label.compareToIgnoreCase(y.label));
         return out;
     }
-
-    private TextView header(String s) {
-        TextView t = new TextView(this);
-        t.setText(s);
-        t.setTextSize(18);
-        t.setTextColor(Color.BLACK);
-        t.setPadding(0, dp(24), 0, dp(8));
-        return t;
-    }
-
-    private TextView label(String s) {
-        TextView t = new TextView(this);
-        t.setText(s);
-        t.setTextSize(16);
-        t.setPadding(0, dp(8), 0, dp(8));
-        return t;
-    }
-
-    private TextView small(String s) {
-        TextView t = new TextView(this);
-        t.setText(s);
-        t.setTextSize(13);
-        t.setTextColor(Color.GRAY);
-        return t;
-    }
-
-    private int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
 }
