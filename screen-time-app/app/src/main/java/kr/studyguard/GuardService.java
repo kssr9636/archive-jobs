@@ -10,12 +10,18 @@ import android.app.usage.UsageStatsManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
 import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
 import android.provider.Settings;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * 1초마다 '지금 화면에 열린 앱'을 확인하고(사용 기록 접근 권한 사용),
@@ -32,6 +38,10 @@ public class GuardService extends Service {
     private String currentPkg = null;
     private long lastQuery = 0;
     private long lastBlockAt = 0;
+    private long lastPipAt = 0;
+    /** 앱별 마지막 상태: 1 = 화면 맨 앞, 2 = 멈췄지만 아직 보임(작은 화면·분할 화면), 3 = 안 보임 */
+    private final Map<String, Integer> state = new HashMap<>();
+    private final Map<String, Long> pausedSince = new HashMap<>();
 
     /** 조건이 맞으면 서비스를 켭니다. (권한이 없으면 아무것도 하지 않음) */
     static void startIfReady(Context c) {
@@ -96,25 +106,71 @@ public class GuardService extends Service {
         UsageEvents.Event e = new UsageEvents.Event();
         while (ev.hasNextEvent()) {
             ev.getNextEvent(e);
-            if (e.getEventType() == UsageEvents.Event.ACTIVITY_RESUMED) currentPkg = e.getPackageName();
+            String p = e.getPackageName();
+            int t = e.getEventType();
+            if (t == UsageEvents.Event.ACTIVITY_RESUMED) {
+                currentPkg = p;
+                state.put(p, 1);
+                pausedSince.remove(p);
+            } else if (t == UsageEvents.Event.ACTIVITY_PAUSED) {
+                state.put(p, 2);
+                pausedSince.put(p, e.getTimeStamp());
+            } else if (t == UsageEvents.Event.ACTIVITY_STOPPED) {
+                state.put(p, 3);
+                pausedSince.remove(p);
+            }
         }
         lastQuery = now;
 
-        if (currentPkg == null || currentPkg.equals(getPackageName())) return;
         Prefs p = new Prefs(this);
-        if (!p.shouldBlock(currentPkg)) return;
-        if (now - lastBlockAt < 1500) return;      // 너무 자주 띄우지 않기
-        lastBlockAt = now;
+        if (!p.enabled() || p.allowedNow()) return;
 
-        Intent home = new Intent(Intent.ACTION_MAIN);
-        home.addCategory(Intent.CATEGORY_HOME);
-        home.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        // 1) 잠근 앱이 화면 맨 앞에 열려 있으면 잠금 화면
+        if (currentPkg != null && !currentPkg.equals(getPackageName())
+                && p.shouldBlock(currentPkg) && now - lastBlockAt > 1500) {
+            lastBlockAt = now;
+            showBlock(currentPkg);
+            return;
+        }
+
+        // 2) 잠근 앱이 작은 화면(PIP)으로 2초 넘게 떠 있으면: 영상·소리를 멈추고 잠금 화면
+        if (now - lastPipAt < 3000) return;
+        for (String pkg : p.blocked()) {
+            Long since = pausedSince.get(pkg);
+            Integer st = state.get(pkg);
+            if (st != null && st == 2 && since != null && now - since > 2000) {
+                lastPipAt = now;
+                stopOtherMedia();
+                // 잠금 화면이 이미 떠 있으면 다시 띄우지 않음 (보던 카드가 처음으로 돌아가지 않게)
+                if (!getPackageName().equals(currentPkg)) showBlock(pkg);
+                return;
+            }
+        }
+    }
+
+    /**
+     * 잠금 화면을 띄웁니다. 홈 버튼을 누른 것처럼 하지 않고 바로 덮습니다.
+     * (홈으로 보내면 유튜브 등이 저절로 작은 화면으로 바뀌기 때문입니다)
+     */
+    private void showBlock(String pkg) {
         Intent block = new Intent(this, BlockActivity.class);
         block.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        block.putExtra(BlockActivity.EXTRA_PKG, currentPkg);
+        block.putExtra(BlockActivity.EXTRA_PKG, pkg);
+        try { startActivity(block); } catch (Exception ignored) { }
+    }
+
+    /** '소리 주도권'을 가져와서 다른 앱의 영상·음악 재생을 멈춥니다. */
+    private void stopOtherMedia() {
         try {
-            startActivity(home);
-            startActivity(block);
+            AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+            AudioFocusRequest req = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+                    .setAudioAttributes(new AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_MEDIA)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
+                    .setOnAudioFocusChangeListener(f -> { })
+                    .build();
+            am.requestAudioFocus(req);
+            handler.postDelayed(() -> { try { am.abandonAudioFocusRequest(req); } catch (Exception ignored) { } }, 1500);
         } catch (Exception ignored) { }
     }
 
