@@ -36,7 +36,7 @@ public class ScreenshotTest {
         b.add("com.google.android.youtube");
         b.add("com.twitter.android");
         p.setBlocked(b);
-        p.setLastSubject("comp");
+        p.setLastSubject("toeic");
         p.setMyCards("archive = 기록 보존소");
         p.setMyLinks("NCS 문제은행 = https://claude.ai/artifact/JNegV7jVudWNBrekyhePDw");
         p.setSiteBlock(true);

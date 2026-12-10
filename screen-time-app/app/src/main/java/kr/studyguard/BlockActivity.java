@@ -12,6 +12,7 @@ import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +36,11 @@ public class BlockActivity extends Activity {
     private boolean revealed;
 
     private LinearLayout tabs, linkBox;
-    private TextView cardTag, cardCount, cardFront, cardBack, revealBtn;
+    private TextView cardTag, cardCount, cardFront, cardBack, revealBtn, speakBtn, exampleBtn;
+    /** 영어 읽어 주기 (휴대폰에 들어 있는 음성 엔진 사용, 인터넷 필요 없음) */
+    private android.speech.tts.TextToSpeech tts;
+    private boolean ttsReady = false;
+    private String sayWord = null, sayExample = null;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -103,6 +108,13 @@ public class BlockActivity extends Activity {
         head.addView(new android.view.View(this), Ui.weight(1));
         cardCount = ui.text("", 12, Ui.MUTED, false);
         head.addView(cardCount);
+        speakBtn = ui.text("🔊", 18, Ui.ACCENT_DEEP, false);
+        speakBtn.setGravity(Gravity.CENTER);
+        ui.pressable(speakBtn, Ui.ACCENT_WEAK, 999);
+        speakBtn.setOnClickListener(v -> speak(sayWord));
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40));
+        sp.leftMargin = ui.dp(10);
+        head.addView(speakBtn, sp);
         card.addView(head);
         cardFront = ui.text("", 22, Ui.FG, true);
         card.addView(cardFront, ui.top(Ui.fill(), 16));
@@ -112,6 +124,10 @@ public class BlockActivity extends Activity {
         cardBack = ui.text("", 16, Ui.FG, false);
         cardBack.setLineSpacing(0, 1.35f);
         card.addView(cardBack, ui.top(Ui.fill(), 14));
+        exampleBtn = ui.tag("🔊 예문 듣기", Ui.ACCENT_DEEP, Ui.ACCENT_WEAK);
+        exampleBtn.setPadding(ui.dp(14), ui.dp(8), ui.dp(14), ui.dp(8));
+        exampleBtn.setOnClickListener(v -> speak(sayExample));
+        card.addView(exampleBtn, ui.top(Ui.wrap(), 12));
         card.setOnClickListener(v -> toggleReveal());
         box.addView(card, ui.top(Ui.fill(), 12));
 
@@ -164,6 +180,7 @@ public class BlockActivity extends Activity {
 
         List<String> shown = shownSubjects();
         subject = shown.contains(prefs.lastSubject()) ? prefs.lastSubject() : (shown.isEmpty() ? null : shown.get(0));
+        initTts();
         buildTabs();
         loadSubject();
     }
@@ -270,6 +287,8 @@ public class BlockActivity extends Activity {
                     : "설정에서 보여 줄 과목을 골라 주세요.");
             cardBack.setTextColor(Ui.MUTED);
             revealBtn.setText("뜻 보기");
+            speakBtn.setVisibility(android.view.View.GONE);
+            exampleBtn.setVisibility(android.view.View.GONE);
             return;
         }
         Cards.Card c = cards.get(pos);
@@ -285,6 +304,60 @@ public class BlockActivity extends Activity {
         cardBack.setText(revealed ? c.back : "먼저 떠올려 보고, 카드를 눌러 확인해요 🙂");
         cardBack.setTextColor(revealed ? Ui.FG : Ui.MUTED);
         revealBtn.setText(revealed ? "가리기" : "뜻 보기");
+
+        // 토익·내 카드에서 앞면이 영어면 🔊 버튼, 뜻을 펼쳤을 때 영어 예문이 있으면 '예문 듣기'
+        boolean canSay = ("toeic".equals(subject) || "mine".equals(subject)) && isEnglish(front);
+        sayWord = canSay ? front : null;
+        sayExample = null;
+        if (canSay) for (String line : c.back.split("\n")) if (isEnglish(line)) { sayExample = line.trim(); break; }
+        speakBtn.setVisibility(canSay ? android.view.View.VISIBLE : android.view.View.GONE);
+        exampleBtn.setVisibility(revealed && sayExample != null ? android.view.View.VISIBLE : android.view.View.GONE);
+    }
+
+    /** 한글이 없고 알파벳이 들어 있으면 영어로 봄 */
+    static boolean isEnglish(String t) {
+        if (t == null) return false;
+        boolean letter = false;
+        for (char ch : t.toCharArray()) {
+            if (ch >= 0xAC00 && ch <= 0xD7A3 || ch >= 0x3131 && ch <= 0x318E) return false;
+            if (ch >= 'A' && ch <= 'Z' || ch >= 'a' && ch <= 'z') letter = true;
+        }
+        return letter;
+    }
+
+    private void speak(String text) {
+        if (text == null) return;
+        if (tts == null) {
+            Toast.makeText(this, "음성을 준비하고 있어요. 잠시 후 다시 눌러 주세요.", Toast.LENGTH_SHORT).show();
+            initTts();
+            return;
+        }
+        if (!ttsReady) {
+            Toast.makeText(this, "음성을 준비하고 있어요. 잠시 후 다시 눌러 주세요.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        tts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "card");
+    }
+
+    private void initTts() {
+        tts = new android.speech.tts.TextToSpeech(this, status -> {
+            if (status != android.speech.tts.TextToSpeech.SUCCESS) {
+                runOnUiThread(() -> Toast.makeText(this, "이 휴대폰의 음성 엔진을 쓸 수 없어요.", Toast.LENGTH_LONG).show());
+                return;
+            }
+            int r = tts.setLanguage(java.util.Locale.US);
+            if (r == android.speech.tts.TextToSpeech.LANG_MISSING_DATA || r == android.speech.tts.TextToSpeech.LANG_NOT_SUPPORTED) {
+                runOnUiThread(() -> {
+                    Toast.makeText(this, "영어 음성 데이터를 먼저 내려받아 주세요.", Toast.LENGTH_LONG).show();
+                    try {
+                        startActivity(new Intent(android.speech.tts.TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA));
+                    } catch (Exception ignored) { }
+                });
+                return;
+            }
+            tts.setSpeechRate(0.9f);
+            ttsReady = true;
+        });
     }
 
     private String label(String pkg) {
@@ -306,6 +379,11 @@ public class BlockActivity extends Activity {
 
     /** 잠금 화면이 실제로 떴는지 지킴이가 확인할 때 씀 */
     static volatile boolean visible = false;
+
+    @Override protected void onDestroy() {
+        if (tts != null) { try { tts.stop(); tts.shutdown(); } catch (Exception ignored) { } }
+        super.onDestroy();
+    }
 
     @Override protected void onResume() { super.onResume(); visible = true; GuardService.note("잠금 화면이 떴어요"); }
     @Override protected void onPause() { visible = false; super.onPause(); }
