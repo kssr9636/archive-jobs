@@ -3,15 +3,15 @@ package kr.studyguard;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.TimePickerDialog;
-import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
-import android.text.TextUtils;
 import android.view.Gravity;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -39,6 +39,11 @@ public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         prefs = new Prefs(this);
+        // 안드로이드 13 이상: '작동 중' 알림을 보여도 되는지 한 번 물어봄
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+        }
     }
 
     @Override protected void onResume() {
@@ -64,19 +69,28 @@ public class MainActivity extends Activity {
         title.setTextColor(Color.rgb(0x1F, 0x3A, 0x5F));
         root.addView(title);
 
-        // 1) 접근성 권한 상태
-        boolean on = serviceOn();
+        // 1) 꼭 필요한 권한 2가지 (접근성 권한은 쓰지 않습니다)
+        boolean usageOk = Usage.granted(this), overlayOk = Settings.canDrawOverlays(this);
+        boolean on = usageOk && overlayOk;
         TextView perm = label(on
                 ? "✅ 잠금 기능이 작동 중입니다."
-                : "⚠️ 아직 잠금 기능이 꺼져 있습니다. 아래 버튼을 눌러 '공부시간 지킴이'를 켜 주세요.");
+                : "⚠️ 아직 잠금 기능이 꺼져 있습니다. 아래 버튼을 차례로 눌러 '공부시간 지킴이'를 허용해 주세요.");
         perm.setTextColor(on ? Color.rgb(0x2E, 0x7D, 0x32) : Color.rgb(0xC6, 0x28, 0x28));
         root.addView(perm);
-        if (!on) {
-            Button go = new Button(this);
-            go.setText("접근성 설정 열기");
-            go.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
-            root.addView(go);
+        if (!usageOk) {
+            Button g1 = new Button(this);
+            g1.setText("① 사용 기록 접근 허용하기");
+            g1.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)));
+            root.addView(g1);
         }
+        if (!overlayOk) {
+            Button g2 = new Button(this);
+            g2.setText("② 다른 앱 위에 표시 허용하기");
+            g2.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                    Uri.parse("package:" + getPackageName()))));
+            root.addView(g2);
+        }
+        if (on) GuardService.startIfReady(this);
 
         // 2) 잠금 시간 중이면 설정 변경을 어렵게
         boolean editable = canEdit();
@@ -121,19 +135,6 @@ public class MainActivity extends Activity {
         root.addView(we);
         root.addView(small("예) 시간 1을 20:00 ~ 22:00 으로 정하면 저녁 8시부터 10시까지만 열 수 있어요. "
                 + "22:00 ~ 01:00 처럼 자정을 넘겨도 됩니다."));
-
-        // 5) 오늘 사용 시간 권한
-        root.addView(header("오늘 사용 시간 보기"));
-        if (Usage.granted(this)) {
-            root.addView(small("✅ 앱 이름 옆에 오늘 쓴 시간이 표시됩니다. 잠금 화면에도 나옵니다."));
-        } else {
-            root.addView(small("앱별로 오늘 몇 분 썼는지 보려면 '사용 기록 접근'을 허용해 주세요. "
-                    + "목록에서 '공부시간 지킴이'를 찾아 켜면 됩니다."));
-            Button ug = new Button(this);
-            ug.setText("사용 기록 접근 설정 열기");
-            ug.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)));
-            root.addView(ug);
-        }
 
         // 6) 잠글 앱 목록
         root.addView(header("잠글 앱 고르기"));
@@ -246,18 +247,6 @@ public class MainActivity extends Activity {
     private void pickTime(int current, IntSink sink) {
         new TimePickerDialog(this, (v, h, m) -> { sink.put(h * 60 + m); build(); },
                 current / 60, current % 60, false).show();
-    }
-
-    private boolean serviceOn() {
-        String list = Settings.Secure.getString(getContentResolver(),
-                Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
-        if (TextUtils.isEmpty(list)) return false;
-        ComponentName me = new ComponentName(this, BlockService.class);
-        for (String s : list.split(":")) {
-            ComponentName c = ComponentName.unflattenFromString(s);
-            if (me.equals(c)) return true;
-        }
-        return false;
     }
 
     static final class AppItem {

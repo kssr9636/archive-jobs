@@ -3,6 +3,13 @@
 
     <!-- 앱별 오늘 사용 시간을 보기 위한 권한 (설정에서 직접 켜야 합니다) -->
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+    <!-- 잠금 화면을 다른 앱 위에 띄우기 위한 권한 (설정에서 직접 켜야 합니다) -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- 계속 작동하기 위한 권한들 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!-- 설치된 앱 목록을 보여주기 위해 필요합니다. 인터넷 권한은 없습니다. -->
     <queries>
@@ -34,16 +41,19 @@
             android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
 
         <service
-            android:name=".BlockService"
+            android:name=".GuardService"
             android:exported="false"
-            android:label="@string/app_name"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/block_service" />
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="사용자가 정한 시간 외에 선택한 앱 사용을 막는 공부 시간 관리 기능" />
         </service>
+
+        <receiver android:name=".BootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>
