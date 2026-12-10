@@ -10,8 +10,10 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- 사이트 잠금: 주소 묻기(DNS)를 원래 쓰던 주소록 서버로 전달하는 데에만 씁니다 -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- 설치된 앱 목록을 보여주기 위해 필요합니다. 인터넷 권한은 없습니다. -->
+    <!-- 설치된 앱 목록을 보여주기 위해 필요합니다. -->
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
@@ -47,6 +49,15 @@
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="사용자가 정한 시간 외에 선택한 앱 사용을 막는 공부 시간 관리 기능" />
+        </service>
+
+        <service
+            android:name=".SiteVpn"
+            android:exported="false"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
         </service>
 
         <receiver android:name=".BootReceiver" android:exported="true">

@@ -65,7 +65,7 @@ final class Prefs {
 
     /** 잠금이 지금 작동 중인지 (설정을 함부로 못 바꾸게 할 때 사용) */
     boolean lockingNow() {
-        return enabled() && !allowedNow() && !blocked().isEmpty();
+        return enabled() && !allowedNow() && (!blocked().isEmpty() || siteBlock());
     }
 
     static String fmt(int m) {
@@ -101,4 +101,38 @@ final class Prefs {
     /** 내 바로가기: 한 줄에 "이름 = 주소" */
     String myLinks() { return sp.getString("myLinks", ""); }
     void setMyLinks(String s) { sp.edit().putString("myLinks", s).apply(); }
+
+    /* ---------- 사이트 잠금 ---------- */
+    static final String DEFAULT_SITES = "x.com\ntwitter.com\ntwimg.com\nt.co";
+    boolean siteBlock() { return sp.getBoolean("siteBlock", false); }
+    void setSiteBlock(boolean v) { sp.edit().putBoolean("siteBlock", v).apply(); }
+    String sites() { return sp.getString("sites", DEFAULT_SITES); }
+    void setSites(String s) { sp.edit().putString("sites", s).apply(); }
+
+    /** "https://www.X.com/home" 처럼 적어도 "x.com"으로 정리 */
+    static String cleanSite(String line) {
+        String h = line.trim().toLowerCase(Locale.ROOT);
+        int i = h.indexOf("://");
+        if (i >= 0) h = h.substring(i + 3);
+        for (char c : new char[]{'/', '?', '#', ':', ' '}) {
+            int j = h.indexOf(c);
+            if (j >= 0) h = h.substring(0, j);
+        }
+        if (h.startsWith("www.")) h = h.substring(4);
+        while (h.startsWith(".")) h = h.substring(1);
+        while (h.endsWith(".")) h = h.substring(0, h.length() - 1);
+        return h.contains(".") ? h : "";
+    }
+
+    /** 지금 사이트를 막아야 하는지 */
+    boolean sitesLockedNow() { return enabled() && siteBlock() && !allowedNow(); }
+
+    Set<String> siteSet() {
+        Set<String> out = new HashSet<>();
+        for (String line : sites().split("\n")) {
+            String h = cleanSite(line);
+            if (!h.isEmpty()) out.add(h);
+        }
+        return out;
+    }
 }

@@ -59,6 +59,35 @@ public class MainActivity extends Activity {
         }
     }
 
+    private static final int REQ_VPN = 7;
+
+    /** 사이트 잠금 켜기: 처음이면 안드로이드의 'VPN 연결 허용' 창을 띄움 */
+    private void turnOnSites() {
+        Intent ask = android.net.VpnService.prepare(this);
+        if (ask != null) {
+            try { startActivityForResult(ask, REQ_VPN); }
+            catch (Exception e) { Toast.makeText(this, "이 휴대폰에서는 사이트 잠금을 켤 수 없어요.", Toast.LENGTH_LONG).show(); build(); }
+            return;
+        }
+        prefs.setSiteBlock(true);
+        SiteVpn.startIfReady(this);
+        scroll.postDelayed(this::build, 600);
+    }
+
+    @Override protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != REQ_VPN) return;
+        if (res == RESULT_OK) {
+            prefs.setSiteBlock(true);
+            SiteVpn.startIfReady(this);
+            Toast.makeText(this, "사이트 잠금을 켰어요.", Toast.LENGTH_SHORT).show();
+        } else {
+            prefs.setSiteBlock(false);
+            Toast.makeText(this, "허용하지 않아서 사이트 잠금이 꺼져 있어요.", Toast.LENGTH_LONG).show();
+        }
+        scroll.postDelayed(this::build, 600);
+    }
+
     @Override protected void onResume() {
         super.onResume();
         apps = loadApps();
@@ -170,6 +199,42 @@ public class MainActivity extends Activity {
         fillApps();
         root.addView(ak, ui.top(Ui.fill(), 14));
 
+        /* ---------- 잠글 사이트 ---------- */
+        LinearLayout siteCard = ui.card("잠글 사이트",
+                "브라우저로 들어가도 집중 시간에는 안 열려요. 공부 바로가기(claude.ai)는 그대로 열려요.");
+        boolean vpnOk = android.net.VpnService.prepare(this) == null;
+        siteCard.addView(ui.switchRow("사이트도 잠그기",
+                prefs.siteBlock() ? (vpnOk && SiteVpn.running ? "작동 중이에요 🔑" : "켜는 중이에요. 허용 창이 뜨면 '확인'을 눌러 주세요")
+                        : "처음 켤 때 'VPN 연결 허용' 창이 떠요",
+                prefs.siteBlock(), editable, (v, c) -> {
+                    if (c) turnOnSites(); else { prefs.setSiteBlock(false); SiteVpn.stop(this); build(); }
+                }));
+        EditText sites = new EditText(this);
+        sites.setText(prefs.sites());
+        sites.setMinLines(3);
+        sites.setTextSize(15);
+        sites.setGravity(Gravity.TOP | Gravity.START);
+        sites.setHint("x.com\nyoutube.com\ninstagram.com");
+        sites.setBackground(Ui.round(Ui.BG, ui.dp(14)));
+        sites.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
+        sites.setEnabled(editable);
+        siteCard.addView(sites, ui.top(Ui.fill(), 8));
+        siteCard.addView(ui.text("한 줄에 하나씩 주소를 적어요. 'x.com'만 적어도 m.x.com, api.x.com까지 함께 막혀요."
+                + (editable ? "" : "\n집중 시간에는 바꿀 수 없어요."), 12, Ui.MUTED, false), ui.top(Ui.fill(), 6));
+        if (editable) {
+            TextView saveS = ui.pill("저장하기", true);
+            saveS.setOnClickListener(v -> {
+                prefs.setSites(sites.getText().toString());
+                Toast.makeText(this, "사이트 " + prefs.siteSet().size() + "곳을 저장했어요.", Toast.LENGTH_SHORT).show();
+                build();
+            });
+            LinearLayout saveSRow = ui.row();
+            saveSRow.setGravity(Gravity.END);
+            saveSRow.addView(saveS);
+            siteCard.addView(saveSRow, ui.top(Ui.fill(), 10));
+        }
+        root.addView(siteCard, ui.top(Ui.fill(), 14));
+
         /* ---------- 공부 카드 ---------- */
         LinearLayout ck = ui.card("잠금 화면 공부 카드", "누르면 켜고 끌 수 있어요 (집중 시간에도 바꿀 수 있어요)");
         LinearLayout chips = ui.row();
@@ -253,7 +318,7 @@ public class MainActivity extends Activity {
         }
         root.addView(lk, ui.top(Ui.fill(), 14));
 
-        TextView foot = ui.text("이 앱은 인터넷 권한이 없어서 휴대폰 정보를 밖으로 보내지 않아요.", 12, Ui.MUTED, false);
+        TextView foot = ui.text("사용 기록과 설정은 휴대폰 안에만 저장돼요. 인터넷은 사이트 잠금의 주소 확인에만 써요.", 12, Ui.MUTED, false);
         foot.setGravity(Gravity.CENTER);
         root.addView(foot, ui.top(Ui.fill(), 20));
 

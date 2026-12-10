@@ -99,8 +99,15 @@ public class GuardService extends Service {
                 .build();
     }
 
+    private long lastVpnCheck = 0;
+
     private void check() {
         if (!pm.isInteractive()) return;            // 화면이 꺼져 있으면 쉬기
+        // 사이트 잠금이 꺼져 있으면(알림창에서 끊은 경우 등) 5초 안에 다시 켜기
+        if (System.currentTimeMillis() - lastVpnCheck > 5000) {
+            lastVpnCheck = System.currentTimeMillis();
+            SiteVpn.startIfReady(this);
+        }
         long now = System.currentTimeMillis();
         UsageEvents ev = usm.queryEvents(lastQuery, now);
         UsageEvents.Event e = new UsageEvents.Event();
