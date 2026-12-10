@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10 14:49",
+  "updated_at": "2026-12-10 17:05",
   "sources": [
     "나라일터",
     "클린아이 잡플러스",
@@ -109,21 +109,6 @@
       "category": [
         "관공서 기간제·공무직"
       ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65934&isLinkage=Y&mId=0401020100",
-      "source": "안동시청 고시공고",
-      "org": "안동시청",
-      "title": "2027년 상반기 개별주택가격 기간제 근로자 채용 공고",
-      "region": "안동",
-      "start": "2026-12-10",
-      "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65934&isLinkage=Y&mId=0401020100",
-      "sticky": true,
-      "first_seen": "2026-12-10"
-    },
-    {
-      "category": [
-        "관공서 기간제·공무직"
-      ],
       "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65921&isLinkage=Y&mId=0401020100",
       "source": "안동시청 고시공고",
       "org": "안동시청",
@@ -132,6 +117,21 @@
       "start": "2026-12-10",
       "end": null,
       "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65921&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-10"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65934&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "2027년 상반기 개별주택가격 기간제 근로자 채용 공고",
+      "region": "안동",
+      "start": "2026-12-10",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65934&isLinkage=Y&mId=0401020100",
       "sticky": true,
       "first_seen": "2026-12-10"
     },
@@ -805,6 +805,21 @@
       "category": [
         "관공서 기간제·공무직"
       ],
+      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32301&dn=",
+      "source": "예천군청 채용공고",
+      "org": "예천군청",
+      "title": "2027년도 체육사업소 시설관리팀 기간제 근로자 채용 재공고",
+      "region": "예천",
+      "start": "2026-12-10",
+      "end": null,
+      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32301&dn=",
+      "sticky": true,
+      "first_seen": "2026-12-10"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
       "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32286&dn=",
       "source": "예천군청 채용공고",
       "org": "예천군청",
@@ -850,14 +865,14 @@
       "category": [
         "관공서 기간제·공무직"
       ],
-      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32283&dn=",
+      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32283&p=2&dn=",
       "source": "예천군청 채용공고",
       "org": "예천군청",
       "title": "2027년 예천군보건소 보건행정과 기간제근로자 채용공고(진료보조)",
       "region": "예천",
       "start": "2026-12-10",
       "end": null,
-      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32283&dn=",
+      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32283&p=2&dn=",
       "sticky": true,
       "first_seen": "2026-12-10"
     },
@@ -1106,21 +1121,6 @@
     },
     {
       "category": [
-        "관공서 기간제·공무직"
-      ],
-      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32260&p=3&dn=",
-      "source": "예천군청 채용공고",
-      "org": "예천군청",
-      "title": "2027년 보건소 재택의료센터 및 ICT융합 방문건강관리사업 기간제 근로...",
-      "region": "예천",
-      "start": "2026-12-07",
-      "end": null,
-      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32260&p=3&dn=",
-      "sticky": true,
-      "first_seen": "2026-12-10"
-    },
-    {
-      "category": [
         "사회복지"
       ],
       "id": "board-www.ycg.kr/open.content/ko/participate/recruit/?i=191160",
@@ -1223,6 +1223,21 @@
       "url": "https://www.ycg.kr/open.content/ko/participate/recruit/?i=190715&p=3",
       "sticky": true,
       "first_seen": "2026-12-08"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32260&p=3&dn=",
+      "source": "예천군청 채용공고",
+      "org": "예천군청",
+      "title": "2027년 보건소 재택의료센터 및 ICT융합 방문건강관리사업 기간제 근로...",
+      "region": "예천",
+      "start": "2026-12-07",
+      "end": null,
+      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32260&p=3&dn=",
+      "sticky": true,
+      "first_seen": "2026-12-10"
     },
     {
       "category": [

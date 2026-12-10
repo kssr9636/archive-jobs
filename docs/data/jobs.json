@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10 14:43",
+  "updated_at": "2026-12-10 16:55",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -1659,20 +1659,20 @@
     },
     {
       "category": [
-        "문화재단"
+        "박물관·역사관·문학관"
       ],
-      "id": "artmore-96042",
-      "source": "아트모아",
-      "org": "(재)서초문화재단",
-      "title": "2026-08차 서초문화재단 직원 채용 공고",
-      "hire_type": "계약직",
+      "id": "nara-401838",
+      "source": "나라일터",
+      "org": "경상북도 울릉군",
+      "title": "2026년 제5회 울릉군(재공고) 지방임기제공무원 채용시험 공고",
+      "hire_type": "지방자치단체",
       "status": "",
-      "region": "서울 서초구",
+      "region": "경북",
       "headcount": "",
-      "start": "2026-12-10",
+      "start": "2026-12-17",
       "end": "2026-12-21",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96042",
-      "sticky": true,
+      "note": "직급: 지방학예연구사(일반임기제)(7급 상당)",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=401838&searchJobsecode=020&menuNo=401&selMenuNo=400",
       "first_seen": "2026-12-10",
       "focus": false
     },
@@ -2027,6 +2027,46 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95669",
       "sticky": true,
       "first_seen": "2026-11-14",
+      "focus": false
+    },
+    {
+      "category": [
+        "기록물",
+        "관심기관"
+      ],
+      "id": "city-www.archives.go.kr/next/newnews/detailEmployment1.do?board_seq=103343&page=1&keytype=&keyword=",
+      "source": "국가기록원",
+      "org": "국가기록원",
+      "title": "유네스코 국제기록유산센터 정규직 직원 채용 공고",
+      "hire_type": "",
+      "status": "",
+      "region": "",
+      "headcount": "",
+      "start": "2026-12-03",
+      "end": null,
+      "url": "https://www.archives.go.kr/next/newnews/detailEmployment1.do?board_seq=103343&page=1&keytype=&keyword=",
+      "sticky": true,
+      "first_seen": "2026-12-10",
+      "focus": false
+    },
+    {
+      "category": [
+        "기록물",
+        "관심기관"
+      ],
+      "id": "city-www.archives.go.kr/next/newnews/detailEmployment1.do?board_seq=103342&page=1&keytype=&keyword=",
+      "source": "국가기록원",
+      "org": "국가기록원",
+      "title": "유네스코 국제기록유산센터 전략기획실장(계약직) 경력경쟁채용 공고",
+      "hire_type": "",
+      "status": "",
+      "region": "",
+      "headcount": "",
+      "start": "2026-12-03",
+      "end": null,
+      "url": "https://www.archives.go.kr/next/newnews/detailEmployment1.do?board_seq=103342&page=1&keytype=&keyword=",
+      "sticky": true,
+      "first_seen": "2026-12-10",
       "focus": false
     },
     {
