@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11 08:29",
+  "updated_at": "2026-12-11 13:50",
   "sources": [
     "나라일터",
     "클린아이 잡플러스",
@@ -92,6 +92,35 @@
     },
     {
       "category": [
+        "사회복지",
+        "관공서 기간제·공무직"
+      ],
+      "id": "cleaneye-82431",
+      "source": "클린아이 잡플러스",
+      "org": "경상북도안동의료원",
+      "title": "계약직 경상북도권역 난임·임산부 심리상담센터 팀원 채용공고",
+      "region": "안동",
+      "start": "2026-12-11",
+      "end": "2026-12-22",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82431",
+      "first_seen": "2026-12-11"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "cleaneye-82410",
+      "source": "클린아이 잡플러스",
+      "org": "경상북도안동의료원",
+      "title": "계약직 야간전담 임상병리사 채용공고",
+      "region": "안동",
+      "start": "2026-12-11",
+      "end": "2026-12-22",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82410",
+      "first_seen": "2026-12-11"
+    },
+    {
+      "category": [
         "사회복지"
       ],
       "id": "board-www.andong.go.kr/portal/bbs/view.do?bIdx=783329&ptIdx=69&mId=0602020000",
@@ -109,21 +138,6 @@
       "category": [
         "관공서 기간제·공무직"
       ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65937&isLinkage=Y&mId=0401020100",
-      "source": "안동시청 고시공고",
-      "org": "안동시청",
-      "title": "2027년도 태화동 공중화장실 환경정비 기간제근로자 채용 공고",
-      "region": "안동",
-      "start": "2026-12-10",
-      "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65937&isLinkage=Y&mId=0401020100",
-      "sticky": true,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "category": [
-        "관공서 기간제·공무직"
-      ],
       "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65934&isLinkage=Y&mId=0401020100",
       "source": "안동시청 고시공고",
       "org": "안동시청",
@@ -134,6 +148,21 @@
       "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65934&isLinkage=Y&mId=0401020100",
       "sticky": true,
       "first_seen": "2026-12-10"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65937&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "2027년도 태화동 공중화장실 환경정비 기간제근로자 채용 공고",
+      "region": "안동",
+      "start": "2026-12-10",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65937&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-11"
     },
     {
       "category": [
@@ -164,36 +193,6 @@
       "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65927&isLinkage=Y&mId=0401020100",
       "sticky": true,
       "first_seen": "2026-12-10"
-    },
-    {
-      "category": [
-        "관공서 기간제·공무직"
-      ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65915&isLinkage=Y&mId=0401020100",
-      "source": "안동시청 고시공고",
-      "org": "안동시청",
-      "title": "안동시 충혼탑 및 현충시설 관리 기간제근로자 채용 공고",
-      "region": "안동",
-      "start": "2026-12-09",
-      "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65915&isLinkage=Y&mId=0401020100",
-      "sticky": true,
-      "first_seen": "2026-12-09"
-    },
-    {
-      "category": [
-        "관공서 기간제·공무직"
-      ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65904&isLinkage=Y&mId=0401020100",
-      "source": "안동시청 고시공고",
-      "org": "안동시청",
-      "title": "2026년 12월 안동시 생활폐기물처리시설 기간제 근로자 채용 공고",
-      "region": "안동",
-      "start": "2026-12-09",
-      "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65904&isLinkage=Y&mId=0401020100",
-      "sticky": true,
-      "first_seen": "2026-12-09"
     },
     {
       "category": [
@@ -299,6 +298,36 @@
       "url": "https://www.andong.go.kr/portal/bbs/view.do?bIdx=783181&ptIdx=69&mId=0602020000",
       "sticky": true,
       "first_seen": "2026-12-04"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65915&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "안동시 충혼탑 및 현충시설 관리 기간제근로자 채용 공고",
+      "region": "안동",
+      "start": "2026-12-09",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65915&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-09"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65904&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "2026년 12월 안동시 생활폐기물처리시설 기간제 근로자 채용 공고",
+      "region": "안동",
+      "start": "2026-12-09",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65904&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-09"
     },
     {
       "category": [

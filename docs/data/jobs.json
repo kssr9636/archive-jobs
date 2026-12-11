@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11 08:25",
+  "updated_at": "2026-12-11 13:41",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -1347,6 +1347,24 @@
     },
     {
       "category": [
+        "청년인턴"
+      ],
+      "id": "cleaneye-82421",
+      "source": "클린아이 잡플러스",
+      "org": "양주도시공사",
+      "title": "2027년 상반기 청년인턴 및 기간제근로자 공개채용 공고",
+      "hire_type": "기간제",
+      "status": "모집예정",
+      "region": "경기도",
+      "headcount": "16",
+      "start": "2026-12-12",
+      "end": "2026-12-18",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82421",
+      "first_seen": "2026-12-11",
+      "focus": false
+    },
+    {
+      "category": [
         "박물관·역사관·문학관"
       ],
       "id": "artmore-95772",
@@ -1526,6 +1544,44 @@
       "end": "2026-12-20",
       "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82391",
       "first_seen": "2026-12-10",
+      "focus": false
+    },
+    {
+      "category": [
+        "문화재단"
+      ],
+      "id": "artmore-96058",
+      "source": "아트모아",
+      "org": "중랑문화재단",
+      "title": "[중랑문화재단] 2027년 중랑장미카페 기간제근로자 신규 채용 공고",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "서울 중랑구",
+      "headcount": "",
+      "start": "2026-12-11",
+      "end": "2026-12-20",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96058",
+      "sticky": true,
+      "first_seen": "2026-12-11",
+      "focus": false
+    },
+    {
+      "category": [
+        "문화재단"
+      ],
+      "id": "artmore-96057",
+      "source": "아트모아",
+      "org": "중랑문화재단",
+      "title": "[중랑문화재단] 2027년 옹기문화마당카페 기간제근로자(단시간) 신규 채용 공고",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "서울 중랑구",
+      "headcount": "",
+      "start": "2026-12-11",
+      "end": "2026-12-20",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96057",
+      "sticky": true,
+      "first_seen": "2026-12-11",
       "focus": false
     },
     {
@@ -1844,6 +1900,25 @@
     },
     {
       "category": [
+        "문화재단"
+      ],
+      "id": "artmore-96056",
+      "source": "아트모아",
+      "org": "(재)무주산골문화재단",
+      "title": "2027년도 제15회 무주산골영화제 사무국 스태프 3차 채용 공고",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "전북특별자치도 전주시",
+      "headcount": "",
+      "start": "2026-12-11",
+      "end": "2026-12-29",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96056",
+      "sticky": true,
+      "first_seen": "2026-12-11",
+      "focus": false
+    },
+    {
+      "category": [
         "청년인턴"
       ],
       "id": "artmore-95920",
@@ -1998,6 +2073,101 @@
     },
     {
       "category": [
+        "청년인턴"
+      ],
+      "id": "city-www.mju.ac.kr/bbs/mjukr/141/237899/artclView.do",
+      "source": "명지대 채용",
+      "org": "명지대 채용",
+      "title": "[아너칼리지자연교학팀] 인턴사무원 채용 공고",
+      "hire_type": "",
+      "status": "",
+      "region": "서울 서대문구·경기 용인",
+      "headcount": "",
+      "start": "2026-12-09",
+      "end": null,
+      "url": "https://www.mju.ac.kr/bbs/mjukr/141/237899/artclView.do",
+      "sticky": true,
+      "first_seen": "2026-12-11",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "city-www.mju.ac.kr/bbs/mjukr/141/237736/artclView.do",
+      "source": "명지대 채용",
+      "org": "명지대 채용",
+      "title": "[대학원교학처 인문캠퍼스교학팀] 인턴사무원 채용 공고",
+      "hire_type": "",
+      "status": "",
+      "region": "서울 서대문구·경기 용인",
+      "headcount": "",
+      "start": "2026-12-03",
+      "end": null,
+      "url": "https://www.mju.ac.kr/bbs/mjukr/141/237736/artclView.do",
+      "sticky": true,
+      "first_seen": "2026-12-11",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "city-www.mju.ac.kr/bbs/mjukr/141/237688/artclView.do",
+      "source": "명지대 채용",
+      "org": "명지대 채용",
+      "title": "[총무시설안전팀] 인턴사무원 채용 공고",
+      "hire_type": "",
+      "status": "",
+      "region": "서울 서대문구·경기 용인",
+      "headcount": "",
+      "start": "2026-12-02",
+      "end": null,
+      "url": "https://www.mju.ac.kr/bbs/mjukr/141/237688/artclView.do",
+      "sticky": true,
+      "first_seen": "2026-12-11",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "city-www.mju.ac.kr/bbs/mjukr/141/237681/artclView.do",
+      "source": "명지대 채용",
+      "org": "명지대 채용",
+      "title": "[미래융합대학교학팀] 인턴사무원 채용 공고",
+      "hire_type": "",
+      "status": "",
+      "region": "서울 서대문구·경기 용인",
+      "headcount": "",
+      "start": "2026-12-02",
+      "end": null,
+      "url": "https://www.mju.ac.kr/bbs/mjukr/141/237681/artclView.do",
+      "sticky": true,
+      "first_seen": "2026-12-11",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "city-www.mju.ac.kr/bbs/mjukr/141/237618/artclView.do",
+      "source": "명지대 채용",
+      "org": "명지대 채용",
+      "title": "[구매관재팀] 인턴사무원 채용 공고",
+      "hire_type": "",
+      "status": "",
+      "region": "서울 서대문구·경기 용인",
+      "headcount": "",
+      "start": "2026-12-01",
+      "end": null,
+      "url": "https://www.mju.ac.kr/bbs/mjukr/141/237618/artclView.do",
+      "sticky": true,
+      "first_seen": "2026-12-11",
+      "focus": false
+    },
+    {
+      "category": [
         "사서·도서관"
       ],
       "id": "artmore-96052",
@@ -2036,6 +2206,44 @@
     },
     {
       "category": [
+        "사서·도서관"
+      ],
+      "id": "city-www.eplib.or.kr/intro/menu/10041/bbs/20002/bbsPostDetail.do?bbsPostIdx=240377",
+      "source": "은평구립도서관",
+      "org": "은평구립도서관",
+      "title": "2026-026호 구립은뜨락도서관 직원 채용 공고(기간제 행정 · 개관시간 연장사서)",
+      "hire_type": "",
+      "status": "",
+      "region": "서울 은평구",
+      "headcount": "",
+      "start": "2026-12-08",
+      "end": null,
+      "url": "https://www.eplib.or.kr/intro/menu/10041/bbs/20002/bbsPostDetail.do?bbsPostIdx=240377",
+      "sticky": true,
+      "first_seen": "2026-12-11",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "city-www.eplib.or.kr/intro/menu/10041/bbs/20002/bbsPostDetail.do?bbsPostIdx=237305",
+      "source": "은평구립도서관",
+      "org": "은평구립도서관",
+      "title": "2026년 구산동도서관마을 계약직 사서 공개채용",
+      "hire_type": "",
+      "status": "",
+      "region": "서울 은평구",
+      "headcount": "",
+      "start": "2026-11-18",
+      "end": null,
+      "url": "https://www.eplib.or.kr/intro/menu/10041/bbs/20002/bbsPostDetail.do?bbsPostIdx=237305",
+      "sticky": true,
+      "first_seen": "2026-12-11",
+      "focus": false
+    },
+    {
+      "category": [
         "문화재단"
       ],
       "id": "artmore-96029",
@@ -2070,6 +2278,25 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95832",
       "sticky": true,
       "first_seen": "2026-11-25",
+      "focus": false
+    },
+    {
+      "category": [
+        "문화재단"
+      ],
+      "id": "artmore-96055",
+      "source": "아트모아",
+      "org": "재단법인 파마리서치문화재단",
+      "title": "파마리서치문화재단 홍보 팀원 채용(국/영문 콘텐츠 에디팅)",
+      "hire_type": "정규직, 계약직",
+      "status": "",
+      "region": "경기 성남시",
+      "headcount": "",
+      "start": "2026-12-11",
+      "end": null,
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96055",
+      "sticky": true,
+      "first_seen": "2026-12-11",
       "focus": false
     },
     {
