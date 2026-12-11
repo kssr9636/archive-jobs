@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기관별 채용 게시판</title>
+<meta name="description" content="고양시 일산동구 백석동에서 출퇴근 가능한 교육·박물관·도서관·기록 기관의 채용 게시판 모음입니다.">
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #1d2330; --muted: #667085;
+    --line: #e4e7ec; --accent: #2f5bd3; --accent-soft: #e8eefc;
+    --auto: #067647; --auto-soft: #e6f6ee; --hand: #b54708; --hand-soft: #fef6e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111418; --card: #1a1f26; --text: #e6e9ee; --muted: #98a2b3;
+      --line: #2b323c; --accent: #7aa2ff; --accent-soft: #1f2a44;
+      --auto: #47cd89; --auto-soft: #153326; --hand: #fdb022; --hand-soft: #352a15;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; word-break: keep-all;
+         font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: .9rem; margin: 0 0 12px; }
+  .back { color: var(--accent); font-size: .9rem; }
+  .legend { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 20px; font-size: .85rem; }
+  h2 { font-size: 1.05rem; margin: 26px 0 10px; }
+  .list { display: grid; gap: 8px; }
+  a.org { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center;
+          background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+          color: inherit; text-decoration: none; }
+  a.org:hover { border-color: var(--accent); }
+  .name { font-weight: 600; }
+  .meta { grid-column: 1; color: var(--muted); font-size: .82rem; }
+  .tag { grid-row: 1 / span 2; grid-column: 2; font-size: .78rem; font-weight: 700; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  .tag.auto { color: var(--auto); background: var(--auto-soft); }
+  .tag.hand { color: var(--hand); background: var(--hand-soft); }
+  footer { margin-top: 28px; color: var(--muted); font-size: .8rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← 채용공고 목록으로</a>
+  <h1>기관별 채용 게시판</h1>
+  <p class="sub">고양시 일산동구 백석동에서 출퇴근할 수 있는 교육·박물관·도서관·기록 기관을 모았습니다. 이름을 누르면 그 기관의 채용 게시판이 열립니다.</p>
+  <div class="legend">
+    <span class="tag auto">자동 수집</span> 매일 2번 읽어서 관련 공고를 채용공고 목록에 넣습니다.
+    <span class="tag hand">직접 확인</span> 홈페이지 구조상 자동으로 읽기 어려워 가끔 직접 들어가 보셔야 합니다.
+  </div>
+  <div id="groups"></div>
+  <footer>2026년 12월 기준. 채용 게시판 주소가 바뀌면 알려 주세요.</footer>
+</div>
+<script>
+const A = "auto", H = "hand";
+const GROUPS = [
+  ["기록 기관", [
+    ["국가기록원 (대통령기록관·유네스코 센터 포함)", "대전·세종 / 서울기록관", "https://www.archives.go.kr/next/newnews/employment1.do", A],
+    ["서울기록원", "서울 은평구 · 서울시 채용 게시판에 올라옵니다", "https://www.seoul.go.kr/news/news_employ.do", A],
+    ["서울역사편찬원", "서울 서초구 · 서울시 채용 게시판에 올라옵니다", "https://www.seoul.go.kr/news/news_employ.do", A],
+    ["한국기록전문가협회 채용공고", "기록물관리직 공고 모음 게시판", "https://www.archivists.or.kr/category/NOTICE/%EC%B1%84%EC%9A%A9%EA%B3%B5%EA%B3%A0", A],
+    ["국회기록원·국회도서관 (국회채용시스템)", "서울 영등포구 여의도", "https://gosi.assembly.go.kr", H],
+    ["국사편찬위원회", "경기 과천", "https://www.history.go.kr/", H],
+  ]],
+  ["도서관", [
+    ["법원도서관", "경기 고양 일산", "https://library.scourt.go.kr/", A],
+    ["고양시 도서관센터", "경기 고양", "https://www.goyanglib.or.kr/center/menu/130332/bbs/20005/bbsPostList.do", A],
+    ["은평구립도서관 (구산동도서관마을 등)", "서울 은평구", "https://www.eplib.or.kr/intro/menu/10041/bbs/20002/bbsPostList.do", A],
+    ["국립어린이청소년도서관", "서울 강남구", "https://www.nlcy.go.kr/NLCY/contents/C40403000000.do", A],
+    ["서울도서관", "서울 중구 · 서울시 채용 게시판에 올라옵니다", "https://www.seoul.go.kr/news/news_employ.do", A],
+    ["국립중앙도서관", "서울 서초구", "https://www.nl.go.kr/", H],
+    ["파주시 중앙도서관", "경기 파주", "https://lib.paju.go.kr/", H],
+    ["김포시립도서관", "경기 김포", "https://www.gimpolib.go.kr/", H],
+    ["마포구립도서관", "서울 마포구", "https://www.mplib.or.kr/", H],
+  ]],
+  ["박물관·미술관", [
+    ["국립중앙박물관 (전국 국립박물관 채용 포함)", "서울 용산구", "https://www.museum.go.kr/MUSEUM/contents/M0701030000.do?catCustomType=post&catId=54", A],
+    ["국립고궁박물관", "서울 종로구", "https://www.gogung.go.kr/gogung/bbs/BMSR00022/list.do?gubunCd=B22_003&menuNo=800090", A],
+    ["서울역사박물관·서울공예박물관", "서울 종로구 · 서울시 채용 게시판에 올라옵니다", "https://www.seoul.go.kr/news/news_employ.do", A],
+    ["대한민국역사박물관", "서울 종로구", "https://www.much.go.kr/MUCH/contents/M07090200000.do", H],
+    ["국립민속박물관", "서울 종로구 (파주관 있음)", "https://www.nfm.go.kr/", H],
+    ["국립한글박물관", "서울 용산구", "https://www.hangeul.go.kr/", H],
+    ["국립현대미술관", "서울 종로구·과천", "https://www.mmca.go.kr/", H],
+  ]],
+  ["대학 (기록관·도서관 계약직)", [
+    ["연세대학교", "서울 서대문구 (신촌)", "https://www.yonsei.ac.kr/sc/212/subview.do", A],
+    ["명지대학교", "서울 서대문구 (인문) · 경기 용인 (자연)", "https://www.mju.ac.kr/bbs/mjukr/141/artclList.do", A],
+    ["동국대학교 (직원채용)", "서울 중구 · 경기 고양 (바이오메디캠퍼스)", "https://www.dongguk.edu/article/EMPLHIRE/list", A],
+    ["동국대학교 (기타채용)", "서울 중구", "https://www.dongguk.edu/article/ETCHIRE/list", A],
+    ["홍익대학교", "서울 마포구", "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=list&srCategoryId=35", A],
+    ["중부대학교 (고양캠퍼스)", "경기 고양 덕양구", "https://www.joongbu.ac.kr/menu.es?mid=a10504070000", A],
+    ["이화여자대학교 (직원채용)", "서울 서대문구", "https://eureka.ewha.ac.kr/eureka/my/ea/sf/EASFBoardController.do?method=getIndex", H],
+    ["서강대학교", "서울 마포구", "https://www.sogang.ac.kr/", H],
+    ["성균관대학교", "서울 종로구 (인문사회캠퍼스)", "https://www.skku.edu/", H],
+    ["서울시립대학교", "서울 동대문구", "https://www.uos.ac.kr/", H],
+    ["한국항공대학교", "경기 고양 덕양구", "https://www.kau.ac.kr/", H],
+  ]],
+  ["교육청 (학교 사서·기록물 담당)", [
+    ["경기도교육청", "경기 전역 · 학교 사서 기간제 등", "https://www.goe.go.kr/", H],
+    ["서울특별시교육청", "서울 전역 · 학교 사서 기간제 등", "https://www.sen.go.kr/", H],
+    ["고양교육지원청", "경기 고양", "https://www.goegy.go.kr/", H],
+  ]],
+];
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.getElementById("groups").innerHTML = GROUPS.map(([g, orgs]) =>
+  `<h2>${esc(g)} <small style="color:var(--muted);font-weight:400">${orgs.length}곳</small></h2><div class="list">` +
+  orgs.map(([n, where, url, t]) => `<a class="org" href="${esc(url)}" target="_blank" rel="noopener">
+    <span class="name">${esc(n)}</span><span class="tag ${t}">${t === A ? "자동 수집" : "직접 확인"}</span>
+    <span class="meta">${esc(where)}</span></a>`).join("") + `</div>`).join("");
+</script>
+</body>
+</html>

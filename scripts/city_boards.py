@@ -77,6 +77,67 @@ BOARDS = [
         "view": "https://www.goyanglib.or.kr/center/menu/130332/bbs/20005/bbsPostDetail.do?postIdx={id}",
         "watch": ["채용", "근로자", "공무직", "임기제", "기간제", "사서 모집", "직원 모집"],
     },
+    # ---------------- 출퇴근 가능한 교육·박물관·도서관·기록 기관 (2026-12 추가) ----------------
+    # watch가 없는 게시판은 제목에 기록물·사서·박물관 관련 단어가 있는 글만 고릅니다.
+    {
+        "name": "서울시 채용", "region": "서울",  # 서울기록원·서울역사편찬원·서울역사박물관·서울도서관 등 서울시 기관 채용
+        "list": "https://www.seoul.go.kr/news/news_employ.do?bbsNo=166&curPage={page}",
+        "id_re": r"fnTbbsView\('(\d+)'",
+        "view": "https://www.seoul.go.kr/news/news_employ.do?bbsNo=166&nttNo={id}",
+    },
+    {
+        "name": "은평구립도서관", "region": "서울 은평구",
+        "list": "https://www.eplib.or.kr/intro/menu/10041/bbs/20002/bbsPostList.do?currentPageNo={page}",
+        "id_re": r"fnDetail\('(\d+)'",
+        "view": "https://www.eplib.or.kr/intro/menu/10041/bbs/20002/bbsPostDetail.do?bbsPostIdx={id}",
+    },
+    {
+        "name": "국립어린이청소년도서관", "region": "서울 강남구", "mode": "anchors", "near": "inner",
+        "list": "https://www.nlcy.go.kr/NLCY/contents/C40403000000.do?page={page}",
+        "id_re": r"fn_goView\('(\d+)'",
+        "view": "https://www.nlcy.go.kr/NLCY/contents/C40403000000.do?schM=view&id={id}",
+        "watch": ["사서", "기록", "자료"], "cats": ["사서·도서관"], "exclude": r"미화|시설|안전관리|조리|경비|운전|청소|주차|전기|기계|합격자|면접",
+    },
+    {
+        "name": "국립중앙박물관", "region": "",  # 전국 국립박물관(경주·공주 등 포함) 채용
+        "list": "https://www.museum.go.kr/MUSEUM/contents/M0701030000.do?catCustomType=post&catId=54&pageIndex={page}",
+        "mode": "anchors",
+        "watch": ["학예", "자료", "기록", "사서", "유물", "소장품", "연구", "전시", "교육"], "cats": ["박물관·역사관·문학관"], "exclude": r"미화|시설|안전관리|조리|경비|운전|청소|주차|전기|기계|합격자|면접",
+    },
+    {
+        "name": "국립고궁박물관", "region": "서울 종로구",
+        "list": "https://www.gogung.go.kr/gogung/bbs/BMSR00022/list.do?gubunCd=B22_003&menuNo=800090&pageIndex={page}",
+        "watch": ["학예", "자료", "기록", "사서", "유물", "소장품", "연구", "전시", "교육"], "cats": ["박물관·역사관·문학관"], "exclude": r"미화|시설|안전관리|조리|경비|운전|청소|주차|전기|기계|합격자|면접",
+    },
+    {
+        "name": "연세대 채용", "region": "서울 서대문구", "mode": "anchors", "url_re": r"artclView",
+        "list": "https://www.yonsei.ac.kr/sc/212/subview.do?page={page}",
+        "title_strip": r"\s*(새글)?\s*(기타|직원|교원)\s*채용\s*$",
+    },
+    {
+        "name": "명지대 채용", "region": "서울 서대문구·경기 용인", "mode": "anchors", "url_re": r"artclView",
+        "list": "https://www.mju.ac.kr/bbs/mjukr/141/artclList.do?page={page}",
+    },
+    {
+        "name": "동국대 직원채용", "region": "서울 중구", "mode": "anchors", "near": "inner",
+        "list": "https://www.dongguk.edu/article/EMPLHIRE/list?pageIndex={page}",
+        "title_re": r'class="tit">(.*?)</p>', "id_re": r"goDetail\((\d+)\)",
+        "view": "https://www.dongguk.edu/article/EMPLHIRE/detail/{id}",
+    },
+    {
+        "name": "동국대 기타채용", "region": "서울 중구·경기 고양", "mode": "anchors", "near": "inner",
+        "list": "https://www.dongguk.edu/article/ETCHIRE/list?pageIndex={page}",
+        "title_re": r'class="tit">(.*?)</p>', "id_re": r"goDetail\((\d+)\)",
+        "view": "https://www.dongguk.edu/article/ETCHIRE/detail/{id}",
+    },
+    {
+        "name": "홍익대 채용", "region": "서울 마포구", "mode": "anchors",
+        "list": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=list&srCategoryId=35&article.offset={offset}",
+    },
+    {
+        "name": "중부대 채용", "region": "경기 고양", "mode": "anchors", "url_re": r"act=view",
+        "list": "https://www.joongbu.ac.kr/board.es?mid=a10504070000&bid=0447&nPage={page}",
+    },
 ]
 
 DATE_RE = re.compile(r"(20\d\d)\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})")
@@ -103,7 +164,48 @@ def _text(fragment: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
 
 
+HIRE_WORD = re.compile(r"채용|모집|구인")
+
+
+def parse_anchors(page_html: str, board: dict, base_url: str) -> list[dict]:
+    """표(<tr>)가 아닌 목록(ul/li, div 카드 등) 게시판용: 채용·모집이 들어간 긴 링크를 모두 읽습니다."""
+    page_html = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", page_html, flags=re.S | re.I)
+    rows, seen = [], set()
+    for m in re.finditer(r"<a\b([^>]*)>(.*?)</a>", page_html, re.S | re.I):
+        attrs, inner = m.group(1), m.group(2)
+        tm = re.search(board["title_re"], inner, re.S) if board.get("title_re") else None
+        title = _text(tm.group(1)) if tm else _text(inner)
+        title = DATE_RE.split(title)[0] if not tm else title  # 링크 안에 날짜·조회수가 같이 있으면 앞부분만
+        title = re.sub(r"^\s*(공지|NEW|새글)\s*", "", re.sub(r"\s*(N|새글|NEW|조회.*)$", "", title)).strip()
+        if board.get("title_strip"):
+            title = re.sub(board["title_strip"], "", title).strip()
+        if len(title) < 10 or not HIRE_WORD.search(title):
+            continue
+        url = None
+        if board.get("id_re"):
+            idm = re.search(board["id_re"], attrs)
+            if idm:
+                url = board["view"].format(id=idm.group(1))
+        if not url:
+            href = re.search(r'href="([^"]+)"', attrs)
+            if href and not href.group(1).startswith(("#", "javascript")):
+                url = urljoin(base_url, html.unescape(href.group(1)))
+        if not url or url in seen or url.rstrip("/") == base_url.rstrip("/"):
+            continue
+        if board.get("url_re") and not re.search(board["url_re"], url):
+            continue  # 메뉴 링크 등 게시글이 아닌 것은 건너뜀
+        seen.add(url)
+        # 링크 안에 날짜까지 다 들어 있는 게시판은 링크 안만 봅니다(다음 글 날짜가 섞이지 않게)
+        near = _text(inner) if board.get("near") == "inner" else _text(inner + page_html[m.end():m.end() + 500])
+        dates = sorted({f"{y}-{int(mo):02d}-{int(d):02d}" for y, mo, d in DATE_RE.findall(near)})
+        rows.append({"title": title, "url": url, "posted": dates[0] if dates else None,
+                     "end": dates[-1] if len(dates) >= 2 and dates[-1] > dates[0] else None})
+    return rows
+
+
 def parse_list(page_html: str, board: dict, base_url: str) -> list[dict]:
+    if board.get("mode") == "anchors":
+        return parse_anchors(page_html, board, base_url)
     rows = []
     for row in re.findall(r"<tr\b.*?</tr>", page_html, re.S | re.I):
         m = re.search(r"<a\b([^>]*)>(.*?)</a>", row, re.S | re.I)
@@ -140,7 +242,7 @@ def parse_list(page_html: str, board: dict, base_url: str) -> list[dict]:
 def fetch_board(board: dict) -> list[dict]:
     found, seen = [], set()
     for page in range(1, PAGES + 1):
-        url = board["list"].format(page=page)
+        url = board["list"].format(page=page, offset=(page - 1) * 10)
         rows = parse_list(_get(url), board, url)
         new = [r for r in rows if r["url"] not in seen]
         if not new:  # 쪽 번호가 안 먹히면 같은 목록이 반복되므로 멈춥니다

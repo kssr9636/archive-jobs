@@ -649,9 +649,9 @@ SOURCES = [
 ]
 
 # 제목에 이미 끝났다고 적힌 공고(예: '종료 ○○ 채용', '[마감]', '(모집완료)')는 뺍니다.
-ENDED_RE = re.compile(r"^\s*[\[(【]?\s*(종료|마감|모집\s*완료|채용\s*완료)\s*[\])】]?\s|[\[(【]\s*(종료|마감|모집\s*완료|채용\s*완료)\s*[\])】]")
+ENDED_RE = re.compile(r"^\s*[\[(【]?\s*(종료|마감|접수\s*마감|모집\s*완료|채용\s*완료)\s*[\])】]?\s|[\[(【]\s*(종료|마감|접수\s*마감|모집\s*완료|채용\s*완료)\s*[\])】]")
 # 채용공고가 아닌 안내글(합격자 발표 등)은 뺍니다.
-NOT_POSTING = ["합격자", "결과발표", "결과 발표", "채용후보자", "면접시험", "서류전형 결과"]
+NOT_POSTING = ["합격자", "결과발표", "결과 발표", "결과공고", "결과 공고", "채용후보자", "면접시험", "서류전형 결과"]
 
 
 # ---------------------------------------------------------------- 실행
@@ -723,6 +723,13 @@ def main() -> None:
         if job["end"] and job["end"] < today:  # 마감 지난 공고 제외
             continue
         job["url"] = fix_url(job["url"], job["url"].strip())  # 모든 수집처 링크 정리
+        if not job["end"]:  # 제목에 '(~12.20.)', '~12/9' 처럼 마감일이 적혀 있으면 씁니다
+            m = re.search(r"~\s*(\d{1,2})\s*[./]\s*(\d{1,2})", job["title"])
+            if m and 1 <= int(m.group(1)) <= 12 and 1 <= int(m.group(2)) <= 31:
+                year = now.year + (1 if int(m.group(1)) < now.month - 6 else 0)
+                job["end"] = f"{year}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
+                if job["end"] < today:
+                    continue
         if any(w in job["title"] for w in NOT_POSTING):  # 합격자 발표 등 제외
             continue
         if ENDED_RE.search(job["title"]):  # 제목에 '종료'·'모집완료' 등이 적힌 끝난 공고 제외
@@ -744,9 +751,11 @@ def main() -> None:
             if not job["category"]:
                 continue  # 관심기관이라도 환경미화·시설관리 등 관련 없는 직무는 제외
         same = "".join(job["title"].split())  # 여러 사이트에 같은 제목으로 올라온 공고는 하나만
-        if same in titles:
+        link = job["url"].split("://", 1)[-1].rstrip("/")  # 같은 주소(직접 추가 + 게시판)도 하나만
+        if same in titles or link in titles:
             continue
         titles.add(same)
+        titles.add(link)
         job["first_seen"] = old.get(job["id"], {}).get("first_seen", today)
         job.setdefault("category", is_archive_job(job["title"], job.get("note")) or ["기록물"])
         job["focus"] = any(w in "".join((job["org"] + job["title"]).split()) for w in FOCUS_ORGS)
