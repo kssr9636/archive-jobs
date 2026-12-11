@@ -1,14 +1,8 @@
 {
-  "updated_at": "2026-12-11 13:41",
+  "updated_at": "2026-12-11 14:36",
   "sources": [
-    "클린아이 잡플러스",
-    "잡알리오",
-    "나라일터",
     "시·구청 홈페이지",
-    "아트모아",
-    "외교부 국제기구 인턴",
-    "한국관광공사",
-    "한국기록전문가협회"
+    "아트모아"
   ],
   "jobs": [
     {
@@ -1580,6 +1574,25 @@
       "start": "2026-12-11",
       "end": "2026-12-20",
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96057",
+      "sticky": true,
+      "first_seen": "2026-12-11",
+      "focus": false
+    },
+    {
+      "category": [
+        "문화재단"
+      ],
+      "id": "artmore-96059",
+      "source": "아트모아",
+      "org": "(재)광진문화재단",
+      "title": "(재)광진문화재단 2027년도 제1회 직원 공개채용 공고",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "서울 광진구",
+      "headcount": "",
+      "start": "2026-12-11",
+      "end": "2026-12-21",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96059",
       "sticky": true,
       "first_seen": "2026-12-11",
       "focus": false
