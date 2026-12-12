@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12 08:11",
+  "updated_at": "2026-12-12 11:28",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -1782,6 +1782,26 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96050",
       "sticky": true,
       "first_seen": "2026-12-11",
+      "focus": false
+    },
+    {
+      "id": "manual-koagi-2026-4-records",
+      "source": "직접 추가",
+      "org": "한국수목원정원관리원",
+      "title": "2026년 제4차 신규직원 채용 - 기록물관리 (일반직 5급가, 1명)",
+      "category": [
+        "기록물"
+      ],
+      "hire_type": "정규직 (5급가, 수습 3개월)",
+      "region": "전국 (본원 세종 등 7개 사업장, 전보 가능)",
+      "start": "2026-12-18",
+      "end": "2026-12-28",
+      "note": "기록물관리전문요원 필수 · 영어성적 평가 없음 · 서류(자격증30+자소서·직무수행계획서70) → 필기 1/16(행정·경영·경제학 + NCS) → AI면접·토론면접 · 접수 12/18~12/28 오전 11시",
+      "url": "https://koagi.ai-recruit.kr/recruits/6b1a4b4e1751a9526f24fefd",
+      "status": "",
+      "headcount": "",
+      "sticky": true,
+      "first_seen": "2026-12-12",
       "focus": false
     },
     {
