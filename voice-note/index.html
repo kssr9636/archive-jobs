@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>말로 쓰는 기록장</title>
+<meta name="claude:search" content="음성을 실시간으로 한국어 텍스트로 바꿔 주는 받아쓰기 앱입니다. 녹음 버튼을 누르고 말하면 문장이 시간과 함께 적히고, 내용을 고치거나 복사하고 텍스트 파일로 저장할 수 있습니다. 회의록, 강의 노트, 음성 메모를 여러 개 보관합니다. 흰 바탕에 빨간 녹음 버튼이 있는 깔끔한 화면입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--ink:light-dark(#16171a,#ececee);--mute:light-dark(#62656c,#a3a6ad);--line:light-dark(#e3e4e8,#2a2c31);--panel:light-dark(#f4f5f7,#1a1c20);--red:#e0322b;--blue:light-dark(#1d4fd8,#7ea2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;padding:0 14px}
+button:hover{border-color:var(--mute)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{border-bottom:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+header h1{font-size:20px;margin:0;line-height:1.1}
+header p{margin:0;color:var(--mute);font-size:14px}
+main.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;padding-top:24px;padding-bottom:48px}
+@media(max-width:820px){main.wrap{grid-template-columns:minmax(0,1fr)}aside{order:2}}
+aside h2{font-size:15px;margin:0 0 8px;color:var(--mute);font-weight:500}
+#list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+#list button{width:100%;text-align:start;display:grid;padding:10px 12px;border-color:transparent;background:var(--panel)}
+#list button[aria-current=true]{border-color:var(--ink)}
+#list b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list small{color:var(--mute);font-size:13px}
+#title{width:100%;font-size:clamp(26px,4vw,40px);font-weight:700;line-height:1.1;border:0;border-bottom:2px solid transparent;background:none;padding:4px 0;margin-bottom:6px}
+#title:focus{outline:none;border-color:var(--line)}
+.meta{color:var(--mute);font-size:14px;margin:0 0 20px}
+.rec{display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:var(--panel);border-radius:18px;padding:18px}
+#mic{width:84px;height:84px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 18px #e0322b55}
+#mic svg{width:34px;height:34px}
+#mic.on{animation:pulse 1.4s infinite}
+#mic.on .i-mic{display:none}#mic:not(.on) .i-stop{display:none}
+@keyframes pulse{50%{box-shadow:0 0 0 14px #e0322b22}}
+@media(prefers-reduced-motion:reduce){#mic.on{animation:none}}
+#clock{font-size:34px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1}
+#state{color:var(--mute);font-size:14px;margin-top:4px}
+.bars{display:flex;gap:4px;align-items:end;height:34px;margin-inline-start:auto}
+.bars i{width:5px;border-radius:3px;background:var(--red);height:6px;opacity:.35}
+.on~.bars i,.rec.live .bars i{opacity:1;animation:bar 1s infinite ease-in-out}
+.bars i:nth-child(2){animation-delay:.15s}.bars i:nth-child(3){animation-delay:.3s}.bars i:nth-child(4){animation-delay:.45s}.bars i:nth-child(5){animation-delay:.6s}
+@keyframes bar{50%{height:30px}}
+@media(prefers-reduced-motion:reduce){.bars i{animation:none!important}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.tools .del{margin-inline-start:auto;color:var(--red)}
+#notice{font-size:14px;color:var(--mute);min-height:22px;margin:0 0 6px}
+#text{border-top:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.seg time{color:var(--blue);font-size:14px;font-variant-numeric:tabular-nums;padding-top:2px}
+.seg p{margin:0;outline:none;font-size:17px;border-radius:6px}
+.seg p:focus{background:var(--panel);box-shadow:0 0 0 6px var(--panel)}
+#partial p{color:var(--mute)}
+.empty{color:var(--mute);padding:28px 0}
+.typed{display:flex;gap:8px;margin-top:14px}
+.typed input{flex:1;font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px;min-height:44px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);max-width:340px}
+dialog::backdrop{background:#0006}
+dialog div{display:flex;gap:8px;justify-content:end;margin-top:16px}
+.foot{color:var(--mute);font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e0322b"/><rect x="9.5" y="5.5" width="5" height="9" rx="2.5" fill="#fff"/><path d="M7.5 11.5a4.5 4.5 0 0 0 9 0M12 16v2.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><div><h1>말로 쓰는 기록장</h1><p>말하면 글로 적어 드립니다 · 회의록 · 강의 · 메모</p></div></div></header>
+<main class="wrap">
+<aside>
+<h2>내 기록</h2>
+<ul id="list"></ul>
+<button id="new" type="button">+ 새 기록</button>
+</aside>
+<section>
+<input id="title" aria-label="기록 제목" maxlength="80">
+<p class="meta" id="meta"></p>
+<div class="rec" id="rec">
+<button id="mic" type="button" aria-label="녹음 시작"><svg class="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><svg class="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></button>
+<div><div id="clock">00:00</div><div id="state">버튼을 누르고 말씀하세요</div></div>
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="tools">
+<button id="copy" type="button">전체 복사</button>
+<button id="save" type="button">텍스트 파일로 저장</button>
+<button id="del" type="button" class="del">이 기록 삭제</button>
+</div>
+<p id="notice" role="status"></p>
+<div id="text"></div>
+<form class="typed" id="typed"><input id="typein" placeholder="직접 입력해서 문장 추가하기" aria-label="직접 입력"><button type="submit">추가</button></form>
+<p class="foot">문장을 눌러 바로 고칠 수 있습니다. 기록은 이 브라우저에 자동 저장됩니다. 받아쓰기는 Chrome·Edge 브라우저나 Claude 데스크톱 앱에서 동작합니다.</p>
+</section>
+</main>
+<dialog id="dlg"><p id="dlgmsg"></p><div><button id="no" type="button">취소</button><button id="yes" type="button" style="background:var(--red);color:#fff;border:0">삭제</button></div></dialog>
+<script>
+{
+const $=s=>document.querySelector(s);
+const KEY='voice-notes-v1';
+let notes=[],cur=null,dict=null,dl=null,listening=false,t0=0,base=0,tick=null,partial='';
+const pad=n=>String(n).padStart(2,'0');
+const fmt=s=>pad(Math.floor(s/60))+':'+pad(Math.floor(s%60));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day=d=>{d=new Date(d);return d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+function load(){try{notes=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){notes=[]}}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(notes))}catch(e){}}
+function make(){const n={id:Date.now().toString(36),title:'',created:Date.now(),dur:0,segs:[]};n.title=day(n.created)+' 기록';notes.unshift(n);return n}
+function note(){return notes.find(n=>n.id===cur)}
+function say(m){$('#notice').textContent=m;clearTimeout(say.t);say.t=setTimeout(()=>$('#notice').textContent='',3500)}
+function renderList(){$('#list').innerHTML=notes.map(n=>`<li><button type="button" data-id="${esc(n.id)}" aria-current="${n.id===cur}"><b>${esc(n.title||'제목 없음')}</b><small>${day(n.created)} · ${n.segs.length}문장</small></button></li>`).join('')}
+function renderText(){
+ const n=note();$('#title').value=n.title;
+ $('#meta').textContent=day(n.created)+' 작성 · 녹음 '+fmt(n.dur)+' · '+n.segs.reduce((a,s)=>a+s.t.length,0)+'자';
+ let h=n.segs.map((s,i)=>`<div class="seg"><time>${fmt(s.at)}</time><p contenteditable="true" spellcheck="false" data-i="${i}">${esc(s.t)}</p></div>`).join('');
+ if(partial)h+=`<div class="seg" id="partial"><time>${fmt(elapsed())}</time><p>${esc(partial)}</p></div>`;
+ if(!h)h='<p class="empty">아직 적힌 내용이 없습니다. 빨간 버튼을 누르고 말씀해 보세요.</p>';
+ $('#text').innerHTML=h;$('#clock').textContent=fmt(listening?elapsed():n.dur);
+}
+function render(){renderList();renderText()}
+function open(id){if(listening)stop();cur=id;partial='';render()}
+function elapsed(){return base+(listening?(Date.now()-t0)/1000:0)}
+function addSeg(t){t=t.trim();if(!t)return;const n=note();n.segs.push({at:Math.floor(elapsed()),t});store();}
+function setState(on,msg){listening=on;$('#mic').classList.toggle('on',on);$('#rec').classList.toggle('live',on);$('#mic').setAttribute('aria-label',on?'녹음 멈춤':'녹음 시작');$('#state').textContent=msg}
+function startClock(){base=note().dur;t0=Date.now();clearInterval(tick);tick=setInterval(()=>{$('#clock').textContent=fmt(elapsed())},500)}
+async function stop(){
+ if(!listening)return;const n=note();
+ try{await dict.stop()}catch(e){}
+ if(partial){addSeg(partial);partial=''}
+ n.dur=Math.floor(elapsed());clearInterval(tick);setState(false,'멈췄습니다 · 다시 누르면 이어서 적습니다');store();render();
+}
+$('#mic').addEventListener('click',()=>{
+ if(listening){stop();return}
+ if(!dict){say('이 화면에서는 받아쓰기를 쓸 수 없습니다. Chrome이나 Edge 브라우저로 열어 주세요. 아래 칸에 직접 입력하실 수는 있습니다.');return}
+ const p=dict.start();
+ startClock();setState(true,'듣고 있습니다…');
+ Promise.resolve(p).catch(e=>{clearInterval(tick);setState(false,'버튼을 누르고 말씀하세요');
+  const c=e&&(e.code||e.message||e);say(String(c).includes('not_granted')?'마이크 사용이 허락되지 않았습니다. 직접 입력은 계속 쓰실 수 있습니다.':'받아쓰기를 시작하지 못했습니다. 다시 눌러 주세요.')});
+});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(b.dataset.id)});
+$('#new').addEventListener('click',()=>{if(listening)stop();const n=make();store();open(n.id);$('#title').select()});
+$('#title').addEventListener('input',e=>{note().title=e.target.value;store();renderList()});
+$('#text').addEventListener('focusout',e=>{const p=e.target.closest('p[data-i]');if(!p)return;const n=note(),i=+p.dataset.i,t=p.textContent.trim();if(t)n.segs[i].t=t;else n.segs.splice(i,1);store();render()});
+$('#text').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('p[data-i]')){e.preventDefault();e.target.blur()}});
+$('#typed').addEventListener('submit',e=>{e.preventDefault();const v=$('#typein').value;if(!v.trim())return;addSeg(v);$('#typein').value='';render()});
+const plain=()=>{const n=note();return n.title+'\n'+day(n.created)+'\n\n'+n.segs.map(s=>'['+fmt(s.at)+'] '+s.t).join('\n')};
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(plain());say('전체 내용을 복사했습니다.')}catch(e){say('복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요.')}});
+$('#save').addEventListener('click',async()=>{
+ if(!dl){say('이 화면에서는 파일 저장을 쓸 수 없습니다. "전체 복사"를 이용해 주세요.');return}
+ const name=(note().title||'기록').replace(/[\\/:*?"<>|]/g,'_')+'.txt';
+ try{await dl.save({filename:name,data:new Blob(['﻿'+plain()],{type:'text/plain;charset=utf-8'})});say(name+' 파일을 저장했습니다.')}catch(e){say('파일 저장이 취소되었습니다.')}
+});
+$('#del').addEventListener('click',()=>{$('#dlgmsg').textContent='"'+(note().title||'제목 없음')+'" 기록을 삭제할까요? 되돌릴 수 없습니다.';$('#dlg').showModal()});
+$('#no').addEventListener('click',()=>$('#dlg').close());
+$('#yes').addEventListener('click',()=>{$('#dlg').close();if(listening)stop();notes=notes.filter(n=>n.id!==cur);if(!notes.length)make();store();open(notes[0].id)});
+load();
+if(!notes.length){const n=make();n.title='사용 예시 · 주간 업무 회의';n.dur=42;n.segs=[{at:2,t:'이번 주 기록물 정리 현황부터 공유드리겠습니다.'},{at:11,t:'보존기간이 만료된 기록물은 목록을 만들어 다음 주 평가 심의에 올리겠습니다.'},{at:27,t:'전자기록 이관 일정은 금요일까지 확정하겠습니다.'}];store()}
+cur=notes[0].id;render();
+if(window.claude&&claude.use){
+ claude.use('dictation').then(d=>{if(!d){$('#state').textContent='이 화면에서는 받아쓰기를 쓸 수 없습니다 · 직접 입력은 가능합니다';return}
+  dict=d;
+  d.onPartial(({text})=>{partial=text||'';renderText()});
+  d.onFinal(({text})=>{partial='';addSeg(text||'');renderText();renderList()});
+  d.onState(({state,reason})=>{if(state==='idle'&&listening){if(partial){addSeg(partial);partial=''}note().dur=Math.floor(elapsed());clearInterval(tick);setState(false,reason==='hidden'?'화면을 벗어나 멈췄습니다':'멈췄습니다 · 다시 누르면 이어서 적습니다');store();render()}});
+ }).catch(()=>{});
+ claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
