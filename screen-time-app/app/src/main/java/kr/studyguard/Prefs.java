@@ -116,10 +116,24 @@ final class Prefs {
     /** 잠금 화면에 보일 과목 (toeic, comp, korlit, mine) */
     Set<String> subjects() {
         Set<String> def = new HashSet<>();
-        def.add("toeic"); def.add("comp"); def.add("korlit"); def.add("mine");
-        return new HashSet<>(sp.getStringSet("subjects", def));
+        for (String id : Cards.IDS) def.add(id);
+        if (!sp.contains("subjects")) return def;
+        Set<String> on = new HashSet<>(sp.getStringSet("subjects", def));
+        // 업데이트로 새 과목이 생기면 한 번은 켜서 보여 주기 (끄면 계속 꺼진 채로 둠)
+        // 1.8까지 있던 과목 (이 목록 밖의 과목은 '새 과목'으로 봄)
+        Set<String> legacy = new HashSet<>(java.util.Arrays.asList("toeic", "comp", "korlit", "mine"));
+        Set<String> known = new HashSet<>(sp.getStringSet("knownSubjects", legacy));
+        boolean changed = false;
+        for (String id : Cards.IDS) if (known.add(id)) { on.add(id); changed = true; }
+        if (changed) sp.edit().putStringSet("subjects", new HashSet<>(on))
+                .putStringSet("knownSubjects", known).apply();
+        return on;
     }
-    void setSubjects(Set<String> s) { sp.edit().putStringSet("subjects", new HashSet<>(s)).apply(); }
+    void setSubjects(Set<String> s) {
+        Set<String> known = new HashSet<>();
+        for (String id : Cards.IDS) known.add(id);
+        sp.edit().putStringSet("subjects", new HashSet<>(s)).putStringSet("knownSubjects", known).apply();
+    }
 
     String lastSubject() { return sp.getString("lastSubject", "toeic"); }
     void setLastSubject(String s) { sp.edit().putString("lastSubject", s).apply(); }

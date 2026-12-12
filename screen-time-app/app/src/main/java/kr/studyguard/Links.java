@@ -23,6 +23,8 @@ final class Links {
             l.add(new Link("🧪 함수 실험실", A + "83fwmVgg7Ezcf9Qq4AXGNM"));
             l.add(new Link("💻 컴퓨터 일반", A + "GDaCYA9XJaPUhvZeyaS5gB"));
             l.add(new Link("🗂️ 데이터베이스", A + "R4usvCdxmzcoTFBpejnspF"));
+        } else if ("kormarc".equals(id)) {
+            l.add(new Link("🏷️ 정보조직론 기말 총정리", A + "MH2VCUXqnZEtxxgPUjenQz"));
         } else if ("korlit".equals(id)) {
             l.add(new Link("📜 국문학개론 공부노트", A + "RRhMZXVrURhSENzBgJL4oL"));
         }
