@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12 11:28",
+  "updated_at": "2026-12-12 14:21",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -2260,6 +2260,25 @@
       "url": "https://www.jongno.go.kr/portal/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000026&menuId=400510&menuNo=400510&nttId=253973",
       "sticky": true,
       "first_seen": "2026-11-26",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "artmore-96075",
+      "source": "아트모아",
+      "org": "주식회사 우손갤러리",
+      "title": "[우손갤러리 서울점 인턴 모집]",
+      "hire_type": "인턴",
+      "status": "",
+      "region": "서울 성북구",
+      "headcount": "",
+      "start": "2026-12-12",
+      "end": null,
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96075",
+      "sticky": true,
+      "first_seen": "2026-12-12",
       "focus": false
     },
     {
