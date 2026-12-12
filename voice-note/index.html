@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>말로 쓰는 기록장</title>
+<meta name="claude:search" content="음성을 한국어 텍스트로 바꿔 주는 받아쓰기 앱입니다. 마이크로 말하면 실시간으로 적어 주고, 컴퓨터용 앱으로 설치하면 직접 고른 강의·회의 녹음 파일을 글로 바꿔 그 파일 옆에 텍스트 파일로 저장합니다. 문장마다 시간이 붙고, 고치기·복사·저장을 지원합니다. 흰 바탕에 빨간 녹음 버튼이 있는 깔끔한 화면입니다.">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access","notifications"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--ink:light-dark(#16171a,#ececee);--mute:light-dark(#62656c,#a3a6ad);--line:light-dark(#e3e4e8,#2a2c31);--panel:light-dark(#f4f5f7,#1a1c20);--red:#e0322b;--blue:light-dark(#1d4fd8,#7ea2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;padding:0 14px}
+button:hover{border-color:var(--mute)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{border-bottom:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+header h1{font-size:20px;margin:0;line-height:1.1}
+header p{margin:0;color:var(--mute);font-size:14px}
+main.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;padding-top:24px;padding-bottom:48px}
+@media(max-width:820px){main.wrap{grid-template-columns:minmax(0,1fr)}aside{order:2}}
+aside h2{font-size:15px;margin:0 0 8px;color:var(--mute);font-weight:500}
+#list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+#list button{width:100%;text-align:start;display:grid;padding:10px 12px;border-color:transparent;background:var(--panel)}
+#list button[aria-current=true]{border-color:var(--ink)}
+#list b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list small{color:var(--mute);font-size:13px}
+#title{width:100%;font-size:clamp(26px,4vw,40px);font-weight:700;line-height:1.1;border:0;border-bottom:2px solid transparent;background:none;padding:4px 0;margin-bottom:6px}
+#title:focus{outline:none;border-color:var(--line)}
+.meta{color:var(--mute);font-size:14px;margin:0 0 20px}
+.rec{display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:var(--panel);border-radius:18px;padding:18px}
+#mic{width:84px;height:84px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 18px #e0322b55}
+#mic svg{width:34px;height:34px}
+#mic.on{animation:pulse 1.4s infinite}
+#mic.on .i-mic{display:none}#mic:not(.on) .i-stop{display:none}
+@keyframes pulse{50%{box-shadow:0 0 0 14px #e0322b22}}
+@media(prefers-reduced-motion:reduce){#mic.on{animation:none}}
+#clock{font-size:34px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1}
+#state{color:var(--mute);font-size:14px;margin-top:4px}
+.bars{display:flex;gap:4px;align-items:end;height:34px;margin-inline-start:auto}
+.bars i{width:5px;border-radius:3px;background:var(--red);height:6px;opacity:.35}
+.on~.bars i,.rec.live .bars i{opacity:1;animation:bar 1s infinite ease-in-out}
+.bars i:nth-child(2){animation-delay:.15s}.bars i:nth-child(3){animation-delay:.3s}.bars i:nth-child(4){animation-delay:.45s}.bars i:nth-child(5){animation-delay:.6s}
+@keyframes bar{50%{height:30px}}
+@media(prefers-reduced-motion:reduce){.bars i{animation:none!important}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.tools .del{margin-inline-start:auto;color:var(--red)}
+#notice{font-size:14px;color:var(--mute);min-height:22px;margin:0 0 6px}
+#text{border-top:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.seg time{color:var(--blue);font-size:14px;font-variant-numeric:tabular-nums;padding-top:2px}
+.seg p{margin:0;outline:none;font-size:17px;border-radius:6px}
+.seg p:focus{background:var(--panel);box-shadow:0 0 0 6px var(--panel)}
+#partial p{color:var(--mute)}
+.empty{color:var(--mute);padding:28px 0}
+.typed{display:flex;gap:8px;margin-top:14px}
+.typed input{flex:1;font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px;min-height:44px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);max-width:340px}
+dialog::backdrop{background:#0006}
+dialog div{display:flex;gap:8px;justify-content:end;margin-top:16px}
+.foot{color:var(--mute);font-size:13px;margin-top:22px}
+#conv{background:var(--panel);border-radius:18px;padding:18px;margin-bottom:24px;display:grid;gap:12px}
+#conv h2{font-size:17px;margin:0}
+#conv p{margin:0}
+#conv .sub{color:var(--mute);font-size:14px}
+#conv .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#conv input[type=text]{flex:1 1 260px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:15px}
+#conv select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px}
+#conv label.chk{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
+#conv label.chk input{width:20px;height:20px;accent-color:var(--red)}
+#conv .main{background:var(--ink);color:var(--bg);border:0;font-weight:500}
+#conv a{color:var(--blue)}
+#cmain:not([hidden]){display:grid;gap:12px}
+[hidden]{display:none!important}
+.prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
+#cstat{font-size:14px;color:var(--mute)}
+#cstat b{color:var(--ink);font-weight:500}
+#cdone{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#cdone li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;background:var(--bg);border-radius:10px;padding:6px 10px}
+#cdone li span{flex:1 1 200px}
+#cdone button{min-height:36px;font-size:14px}
+#fdlg{max-width:520px;width:calc(100% - 32px)}
+#flist{list-style:none;margin:8px 0;padding:0;max-height:50vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+#flist button{width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.fpick{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
+.fpick input{width:20px;height:20px;accent-color:var(--red);flex:none}
+#csel{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#csel li{display:flex;gap:8px;align-items:center;background:var(--bg);border-radius:10px;padding:6px 10px;font-size:15px}
+#csel li span{flex:1}
+#csel small{color:var(--mute)}
+#csel button{min-height:36px;font-size:14px}
+#fpath{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+button:disabled{opacity:.5;cursor:default}
+</style>
+</head>
+<body>
+<header><div class="wrap"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e0322b"/><rect x="9.5" y="5.5" width="5" height="9" rx="2.5" fill="#fff"/><path d="M7.5 11.5a4.5 4.5 0 0 0 9 0M12 16v2.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><div><h1>말로 쓰는 기록장</h1><p>말하면 글로 적어 드립니다 · 회의록 · 강의 · 메모</p></div></div></header>
+<main class="wrap">
+<aside>
+<h2>내 기록</h2>
+<ul id="list"></ul>
+<button id="new" type="button">+ 새 기록</button>
+</aside>
+<section>
+<div id="conv" aria-live="polite"><h2>녹음 파일 변환</h2><p class="sub">불러오는 중…</p></div>
+<input id="title" aria-label="기록 제목" maxlength="80">
+<p class="meta" id="meta"></p>
+<div class="rec" id="rec">
+<button id="mic" type="button" aria-label="녹음 시작"><svg class="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><svg class="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></button>
+<div><div id="clock">00:00</div><div id="state">버튼을 누르고 말씀하세요</div></div>
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="tools">
+<button id="copy" type="button">전체 복사</button>
+<button id="save" type="button">텍스트 파일로 저장</button>
+<button id="del" type="button" class="del">이 기록 삭제</button>
+</div>
+<p id="notice" role="status"></p>
+<div id="text"></div>
+<form class="typed" id="typed"><input id="typein" placeholder="직접 입력해서 문장 추가하기" aria-label="직접 입력"><button type="submit">추가</button></form>
+<p class="foot">문장을 눌러 바로 고칠 수 있습니다. 기록은 이 브라우저에 자동 저장됩니다. 받아쓰기는 Chrome·Edge 브라우저나 Claude 데스크톱 앱에서 동작합니다.</p>
+</section>
+</main>
+<dialog id="dlg"><p id="dlgmsg"></p><div><button id="no" type="button">취소</button><button id="yes" type="button" style="background:var(--red);color:#fff;border:0">삭제</button></div></dialog>
+<dialog id="fdlg"><b>변환할 녹음 파일 고르기</b><br><small style="color:var(--mute)">폴더를 눌러 들어가고, 녹음 파일에 체크하세요. 여러 개 고를 수 있습니다.</small><p id="fpath"></p><ul id="flist"></ul><div><button id="fup" type="button">위로</button><button id="fcancel" type="button">취소</button><button id="fok" type="button" style="background:var(--ink);color:var(--bg);border:0">파일을 골라 주세요</button></div></dialog>
+<script>
+{
+const $=s=>document.querySelector(s);
+const KEY='voice-notes-v1';
+let notes=[],cur=null,dict=null,dl=null,listening=false,t0=0,base=0,tick=null,partial='';
+const pad=n=>String(n).padStart(2,'0');
+const fmt=s=>pad(Math.floor(s/60))+':'+pad(Math.floor(s%60));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day=d=>{d=new Date(d);return d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+function load(){try{notes=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){notes=[]}}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(notes))}catch(e){}}
+function make(){const n={id:Date.now().toString(36),title:'',created:Date.now(),dur:0,segs:[]};n.title=day(n.created)+' 기록';notes.unshift(n);return n}
+function note(){return notes.find(n=>n.id===cur)}
+function say(m){$('#notice').textContent=m;clearTimeout(say.t);say.t=setTimeout(()=>$('#notice').textContent='',3500)}
+function renderList(){$('#list').innerHTML=notes.map(n=>`<li><button type="button" data-id="${esc(n.id)}" aria-current="${n.id===cur}"><b>${esc(n.title||'제목 없음')}</b><small>${day(n.created)} · ${n.segs.length}문장</small></button></li>`).join('')}
+function renderText(){
+ const n=note();$('#title').value=n.title;
+ $('#meta').textContent=day(n.created)+' 작성 · 녹음 '+fmt(n.dur)+' · '+n.segs.reduce((a,s)=>a+s.t.length,0)+'자';
+ let h=n.segs.map((s,i)=>`<div class="seg"><time>${fmt(s.at)}</time><p contenteditable="true" spellcheck="false" data-i="${i}">${esc(s.t)}</p></div>`).join('');
+ if(partial)h+=`<div class="seg" id="partial"><time>${fmt(elapsed())}</time><p>${esc(partial)}</p></div>`;
+ if(!h)h='<p class="empty">아직 적힌 내용이 없습니다. 빨간 버튼을 누르고 말씀해 보세요.</p>';
+ $('#text').innerHTML=h;$('#clock').textContent=fmt(listening?elapsed():n.dur);
+}
+function render(){renderList();renderText()}
+function open(id){if(listening)stop();cur=id;partial='';render()}
+function elapsed(){return base+(listening?(Date.now()-t0)/1000:0)}
+function addSeg(t){t=t.trim();if(!t)return;const n=note();n.segs.push({at:Math.floor(elapsed()),t});store();}
+function setState(on,msg){listening=on;$('#mic').classList.toggle('on',on);$('#rec').classList.toggle('live',on);$('#mic').setAttribute('aria-label',on?'녹음 멈춤':'녹음 시작');$('#state').textContent=msg}
+function startClock(){base=note().dur;t0=Date.now();clearInterval(tick);tick=setInterval(()=>{$('#clock').textContent=fmt(elapsed())},500)}
+async function stop(){
+ if(!listening)return;const n=note();
+ try{await dict.stop()}catch(e){}
+ if(partial){addSeg(partial);partial=''}
+ n.dur=Math.floor(elapsed());clearInterval(tick);setState(false,'멈췄습니다 · 다시 누르면 이어서 적습니다');store();render();
+}
+$('#mic').addEventListener('click',()=>{
+ if(listening){stop();return}
+ if(!dict){say('이 화면에서는 받아쓰기를 쓸 수 없습니다. Chrome이나 Edge 브라우저로 열어 주세요. 아래 칸에 직접 입력하실 수는 있습니다.');return}
+ const p=dict.start();
+ startClock();setState(true,'듣고 있습니다…');
+ Promise.resolve(p).catch(e=>{clearInterval(tick);setState(false,'버튼을 누르고 말씀하세요');
+  const c=e&&(e.code||e.message||e);say(String(c).includes('not_granted')?'마이크 사용이 허락되지 않았습니다. 직접 입력은 계속 쓰실 수 있습니다.':'받아쓰기를 시작하지 못했습니다. 다시 눌러 주세요.')});
+});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(b.dataset.id)});
+$('#new').addEventListener('click',()=>{if(listening)stop();const n=make();store();open(n.id);$('#title').select()});
+$('#title').addEventListener('input',e=>{note().title=e.target.value;store();renderList()});
+$('#text').addEventListener('focusout',e=>{const p=e.target.closest('p[data-i]');if(!p)return;const n=note(),i=+p.dataset.i,t=p.textContent.trim();if(t)n.segs[i].t=t;else n.segs.splice(i,1);store();render()});
+$('#text').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('p[data-i]')){e.preventDefault();e.target.blur()}});
+$('#typed').addEventListener('submit',e=>{e.preventDefault();const v=$('#typein').value;if(!v.trim())return;addSeg(v);$('#typein').value='';render()});
+const plain=()=>{const n=note();return n.title+'\n'+day(n.created)+'\n\n'+n.segs.map(s=>'['+fmt(s.at)+'] '+s.t).join('\n')};
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(plain());say('전체 내용을 복사했습니다.')}catch(e){say('복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요.')}});
+$('#save').addEventListener('click',async()=>{
+ if(!dl){say('이 화면에서는 파일 저장을 쓸 수 없습니다. "전체 복사"를 이용해 주세요.');return}
+ const name=(note().title||'기록').replace(/[\\/:*?"<>|]/g,'_')+'.txt';
+ try{await dl.save({filename:name,data:new Blob(['﻿'+plain()],{type:'text/plain;charset=utf-8'})});say(name+' 파일을 저장했습니다.')}catch(e){say('파일 저장이 취소되었습니다.')}
+});
+$('#del').addEventListener('click',()=>{$('#dlgmsg').textContent='"'+(note().title||'제목 없음')+'" 기록을 삭제할까요? 되돌릴 수 없습니다.';$('#dlg').showModal()});
+$('#no').addEventListener('click',()=>$('#dlg').close());
+$('#yes').addEventListener('click',()=>{$('#dlg').close();if(listening)stop();notes=notes.filter(n=>n.id!==cur);if(!notes.length)make();store();open(notes[0].id)});
+load();
+if(!notes.length){const n=make();n.title='사용 예시 · 주간 업무 회의';n.dur=42;n.segs=[{at:2,t:'이번 주 기록물 정리 현황부터 공유드리겠습니다.'},{at:11,t:'보존기간이 만료된 기록물은 목록을 만들어 다음 주 평가 심의에 올리겠습니다.'},{at:27,t:'전자기록 이관 일정은 금요일까지 확정하겠습니다.'}];store()}
+cur=notes[0].id;render();
+window.vnAddNote=(title,src,segs,dur)=>{const n=make();n.title=title;n.src=src;n.segs=segs;n.dur=dur;store();renderList();return n.id};
+if(window.claude&&claude.use){
+ claude.use('dictation').then(d=>{if(!d){$('#state').textContent='이 화면에서는 받아쓰기를 쓸 수 없습니다 · 직접 입력은 가능합니다';return}
+  dict=d;
+  d.onPartial(({text})=>{partial=text||'';renderText()});
+  d.onFinal(({text})=>{partial='';addSeg(text||'');renderText();renderList()});
+  d.onState(({state,reason})=>{if(state==='idle'&&listening){if(partial){addSeg(partial);partial=''}note().dur=Math.floor(elapsed());clearInterval(tick);setState(false,reason==='hidden'?'화면을 벗어나 멈췄습니다':'멈췄습니다 · 다시 누르면 이어서 적습니다');store();render()}});
+ }).catch(()=>{});
+ claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
+}
+}
+</script>
+<!--VN-START--><script>
+const VN_PY="# 말로 쓰는 기록장 - 컴퓨터용 변환 도우미\n# 사용: python vn.py download \u003c모델>\n#       python vn.py run \u003c녹음 파일> \u003c저장할 txt> \u003c모델>\n# 진행 상황은 한 줄에 하나씩 JSON으로 알립니다.\nimport json, os, sys, time\n\n\ndef say(**k):\n    sys.stdout.write(json.dumps(k, ensure_ascii=True) + '\\n')\n    sys.stdout.flush()\n\n\ndef hms(s):\n    s = int(s)\n    return f'{s // 3600:02d}:{s % 3600 // 60:02d}:{s % 60:02d}'\n\n\ndef model_of(name):\n    from faster_whisper import WhisperModel\n    threads = max(1, (os.cpu_count() or 4) - 1)\n    return WhisperModel(name, device='cpu', compute_type='int8', cpu_threads=threads)\n\n\ndef download(name):\n    say(stage='model', msg='downloading')\n    model_of(name)\n    say(stage='done')\n\n\ndef run(src, out, name):\n    from faster_whisper.audio import decode_audio\n    t0 = time.time()\n    say(stage='load')\n    model = model_of(name)\n    say(stage='read')\n    audio = decode_audio(src)\n    total = max(1.0, len(audio) / 16000)\n    say(stage='transcribe', total=total)\n    segs, _ = model.transcribe(audio, language='ko', vad_filter=True, beam_size=5,\n                               condition_on_previous_text=False)\n    lines, last = [], -1.0\n    for s in segs:\n        text = s.text.strip()\n        if text:\n            lines.append(f'[{hms(s.start)}] {text}')\n        if s.end - last >= 5 or s.end >= total - 1:\n            last = s.end\n            say(stage='progress', done=min(s.end, total), total=total, elapsed=time.time() - t0)\n    name_only = os.path.basename(src)\n    head = f'{os.path.splitext(name_only)[0]} 변환본\\n원본: {name_only}\\n길이: {hms(total)}\\n\\n'\n    tmp = out + '.tmp'\n    with open(tmp, 'w', encoding='utf-8-sig', newline='\\r\\n') as f:\n        f.write(head + '\\n'.join(lines) + '\\n')\n    os.replace(tmp, out)\n    say(stage='done', total=total, took=time.time() - t0, lines=len(lines))\n\n\nif __name__ == '__main__':\n    try:\n        if sys.argv[1] == 'download':\n            download(sys.argv[2])\n        elif sys.argv[1] == 'run':\n            run(sys.argv[2], sys.argv[3], sys.argv[4])\n        else:\n            raise SystemExit('unknown command')\n    except Exception as e:\n        say(stage='error', msg=f'{type(e).__name__}: {e}'[:400])\n        sys.exit(1)\n";
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const hms=s=>{s=Math.max(0,Math.floor(s));return (s>=3600?Math.floor(s/3600)+':':'')+pad(Math.floor(s/60)%60)+':'+pad(s%60)};
+const mins=s=>s<90?'1분 이내':'약 '+Math.round(s/60)+'분';
+const AUD=/\.(m4a|mp3|wav|aac|ogg|flac|wma|webm|mp4|amr|3gp)$/i, SUF=' 변환본.txt';
+const PY_URL='https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip';
+const PIP_URL='https://bootstrap.pypa.io/get-pip.py';
+const COLAB='https://colab.research.google.com/drive/1O_fX0ui1kdTCtOIg0BVCfIRRK4x_3Hln';
+const SKEY='vn-desktop-v1';
+const MODELS={small:'보통 (권장 · 처음 한 번 약 500MB 받기)','large-v3-turbo':'정확하게 (처음 한 번 약 1.6GB 받기 · 느림)'};
+const box=$('#conv');
+let D=null,base='',py='',ready=false,busy=false,failed={},recent=[];
+let cfg={folder:'',model:'small'};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem(SKEY))||{})}catch(e){}
+const saveCfg=()=>{try{localStorage.setItem(SKEY,JSON.stringify(cfg))}catch(e){}};
+const errMsg=e=>String((e&&e.message)||e);
+
+/* ---------- 화면 ---------- */
+function showOutside(state){
+ let h='<h2>녹음 파일 변환</h2>';
+ if(state==='available')h+='<p class="sub">이 컴퓨터에 앱으로 설치하면, 구글 드라이브에서 고른 녹음 파일을 글로 바꿔 그 파일 바로 옆에 저장합니다.</p><div class="row"><button type="button" class="main" id="inst">이 컴퓨터에 앱으로 설치</button></div>';
+ else if(state==='installed')h+='<p class="sub">이 컴퓨터에 앱이 설치되어 있습니다. 녹음 파일 변환은 설치된 앱 창에서 할 수 있습니다.</p><div class="row"><button type="button" class="main" id="openapp">설치된 앱 열기</button></div>';
+ else h+='<p class="sub">녹음 파일 변환은 Claude 데스크톱 앱에서 이 페이지를 연 뒤 "앱으로 설치"를 하면 쓸 수 있습니다.</p>';
+ h+='<p class="sub">설치 없이 쓰려면: <a href="'+COLAB+'" target="_blank" rel="noopener">구글 Colab 녹음 변환기 열기 ↗</a> (구글 드라이브 같은 폴더에 자동 저장)</p>';
+ box.innerHTML=h;
+ const b=$('#inst');if(b)b.onclick=()=>D.install.request().then(r=>{if(r==='installed')box.querySelector('.sub').textContent='설치를 시작했습니다. 설치가 끝나면 시작 메뉴나 바탕화면에서 "말로 쓰는 기록장"을 열어 주세요.'}).catch(()=>{});
+ const o=$('#openapp');if(o)o.onclick=()=>D.install.open&&D.install.open().catch(()=>{});
+}
+function showApp(){
+ box.innerHTML=`<h2>녹음 파일 변환 (이 컴퓨터)</h2>
+ <p class="sub" id="cintro"></p>
+ <div class="row" id="setuprow" hidden><button type="button" class="main" id="setup">변환 준비하기</button><button type="button" id="perm" hidden>권한 설정 열기</button></div>
+ <div id="cmain" hidden>
+  <div class="row"><button type="button" class="main" id="cpick">녹음 파일 고르기</button><select id="cmodel" aria-label="변환 방식">${Object.entries(MODELS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>
+  <ul id="csel"></ul>
+  <div class="row"><button type="button" class="main" id="cgo" disabled>고른 파일 변환하기</button><button type="button" id="cstop" hidden>중지</button></div>
+ </div>
+ <div class="prog" aria-hidden="true"><i id="cbar"></i></div>
+ <p id="cstat" role="status"></p>
+ <ul id="cdone"></ul>`;
+ $('#setup').onclick=startSetup;
+ $('#perm').onclick=()=>D.permissions.manage().then(boot).catch(()=>{});
+ $('#cmodel').value=cfg.model;
+ $('#cmodel').onchange=e=>{cfg.model=e.target.value;saveCfg()};
+ $('#cpick').onclick=()=>openBrowser();
+ $('#cgo').onclick=runSelected;
+ $('#cstop').onclick=stopNow;
+ $('#csel').onclick=e=>{const b=e.target.closest('button[data-rm]');if(!b||busy)return;sel=sel.filter(x=>x.p!==b.dataset.rm);renderSel()};
+ $('#cdone').onclick=e=>{const b=e.target.closest('button[data-p]');if(!b)return;
+  (b.dataset.a==='open'?D.shell.openPath(b.dataset.p):D.shell.showItemInFolder(b.dataset.p)).catch(err=>stat('열지 못했습니다: '+esc(errMsg(err))))};
+ renderSel();
+}
+let sel=[];
+function renderSel(){
+ const el=$('#csel');if(!el)return;
+ el.innerHTML=sel.map(x=>`<li><span>🎙️ ${esc(x.name)}${x.done?' <small>(이미 변환본이 있어 다시 변환하면 새로 덮어씁니다)</small>':''}</span><button type="button" data-rm="${esc(x.p)}" aria-label="빼기">빼기</button></li>`).join('');
+ $('#cgo').disabled=busy||!sel.length;
+}
+function stat(h,pct){const el=$('#cstat');if(el)el.innerHTML=h;if(pct!=null&&$('#cbar'))$('#cbar').style.width=Math.round(pct*100)+'%'}
+function intro(t){const el=$('#cintro');if(el)el.textContent=t}
+function renderRecent(){const el=$('#cdone');if(!el)return;el.innerHTML=recent.slice(0,8).map(r=>`<li><span>${r.ok?'✓':'✕'} ${esc(r.name)}${r.ok?'':' · '+esc(r.err)}</span>${r.ok?`<button type="button" data-a="open" data-p="${esc(r.out)}">변환본 열기</button><button type="button" data-a="dir" data-p="${esc(r.out)}">폴더 보기</button>`:''}</li>`).join('')}
+
+/* ---------- 프로그램 실행 ---------- */
+let current=null;
+function runProc(cmd,args,onLine){
+ return new Promise((res,rej)=>{
+  const p=D.childProcess.spawn(cmd,args,{cwd:base});current=p;
+  let out='',err='',buf='';
+  p.stdout.on('data',c=>{out=(out+c).slice(-8000);buf+=c;let i;while((i=buf.indexOf('\n'))>=0){const l=buf.slice(0,i).trim();buf=buf.slice(i+1);if(l&&onLine)try{onLine(l)}catch(e){}}});
+  p.stderr.on('data',c=>{err=(err+c).slice(-4000)});
+  p.on('error',e=>{current=null;rej(e)});
+  p.on('close',code=>{current=null;code===0?res(out):rej(new Error(lastLine(out)||lastLine(err)||('종료 코드 '+code)))});
+ });
+}
+function lastLine(t){const ls=String(t).trim().split(/\r?\n/).filter(Boolean);for(let i=ls.length-1;i>=0;i--){try{const j=JSON.parse(ls[i]);if(j.stage==='error')return j.msg}catch(e){}}return ls.slice(-3).join(' ').slice(-400)}
+let stopped=false;
+function stopNow(){stopped=true;if(current)current.kill().catch(()=>{});stat('중지했습니다.',0)}
+
+/* ---------- 처음 한 번 준비 ---------- */
+async function pickBase(){
+ const home=await D.os.homedir();
+ const homeBase=home.replace(/[\\/]+$/,'')+'\\AppData\\Local\\VoiceNote';
+ // 사용자 이름에 한글이 있으면 일부 변환 부품이 경로를 못 읽어서 C:\VoiceNote를 씁니다.
+ if(/[^\x00-\x7f]/.test(homeBase)){try{await D.fs.mkdir('C:\\VoiceNote',{recursive:true});return 'C:\\VoiceNote'}catch(e){}}
+ await D.fs.mkdir(homeBase,{recursive:true});return homeBase;
+}
+async function startSetup(){
+ $('#setup').disabled=true;stopped=false;
+ try{
+  const st=await D.permissions.request(['full-access','notifications']).catch(e=>({'full-access':'unavailable'}));
+  if(st['full-access']!=='granted'){
+   intro('변환하려면 이 앱이 이 컴퓨터에서 프로그램을 실행하고 파일을 저장할 수 있도록 허락해 주셔야 합니다.');
+   $('#perm').hidden=st['full-access']!=='denied';$('#setup').disabled=false;return;
+  }
+  base=await pickBase();py=base+'\\python\\python.exe';
+  await D.fs.mkdir(base+'\\python',{recursive:true});
+  if(!await D.fs.exists(py)){
+   stat('<b>1/4</b> 변환 엔진(파이썬) 받는 중… 약 10MB',0.05);
+   await runProc('curl.exe',['-L','--fail','-sS','-o',base+'\\py.zip',PY_URL]);
+   await runProc('tar.exe',['-xf',base+'\\py.zip','-C',base+'\\python']);
+  }
+  const pth=(await D.fs.readdir(base+'\\python')).find(e=>/\._pth$/i.test(e.name));
+  if(pth){const f=base+'\\python\\'+pth.name;const t=await D.fs.readFile(f,'utf8');if(/^#\s*import site/m.test(t))await D.fs.writeFile(f,t.replace(/^#\s*import site/m,'import site'),'utf8')}
+  if(!await D.fs.exists(base+'\\python\\Scripts\\pip.exe')){
+   stat('<b>2/4</b> 설치 도구 받는 중…',0.15);
+   await runProc('curl.exe',['-L','--fail','-sS','-o',base+'\\get-pip.py',PIP_URL]);
+   await runProc(py,[base+'\\get-pip.py','--no-warn-script-location','--disable-pip-version-check']);
+  }
+  stat('<b>3/4</b> 변환 프로그램 설치 중… 약 100MB, 몇 분 걸립니다',0.3);
+  await runProc(py,['-m','pip','install','--no-warn-script-location','--disable-pip-version-check','faster-whisper==1.2.1','av<17']);
+  await D.fs.writeFile(base+'\\vn.py',VN_PY,'utf8');
+  stat('<b>4/4</b> 음성 인식 모델 받는 중… ('+esc(MODELS[cfg.model])+') 인터넷 속도에 따라 5~20분 걸립니다',0.6);
+  await runProc(py,[base+'\\vn.py','download',cfg.model]);
+  await D.fs.writeFile(base+'\\ready.txt',new Date().toISOString(),'utf8');
+  stat('<b>준비 완료!</b> 이제 녹음 파일을 골라 주세요.',1);
+  await boot();
+ }catch(e){
+  if(stopped)return;
+  stat('준비 중 문제가 생겼습니다: '+esc(errMsg(e))+'<br>인터넷 연결을 확인하고 "변환 준비하기"를 다시 눌러 주세요. 이미 받은 것은 건너뜁니다.',0);
+  $('#setup').disabled=false;
+ }
+}
+
+/* ---------- 녹음 파일 고르기 ---------- */
+let bpath='',picked=new Map();
+async function drives(){const out=[];for(const L of 'CDEFGHIJKLMNOPQRSTUVWXYZ'){try{if(await D.fs.exists(L+':\\'))out.push(L+':')}catch(e){}}return out}
+async function openBrowser(){
+ picked=new Map();
+ bpath=cfg.folder&&await D.fs.exists(cfg.folder).catch(()=>false)?cfg.folder:'';
+ if(!bpath){const g=await findDrive();if(g){bpath=(await findFolderNamed(g,'정보조직론(녹음)'))||g}}
+ await drawBrowser();$('#fdlg').showModal();
+}
+async function drawBrowser(){
+ $('#fpath').textContent=bpath||'내 컴퓨터';
+ let dirs=[],files=[];
+ if(!bpath)dirs=(await drives()).map(d=>({name:d+'\\',p:d}));
+ else{
+  let es=[];try{es=await D.fs.readdir(bpath)}catch(e){}
+  const names=new Set(es.map(e=>e.name));
+  const cmp=(a,b)=>a.name.localeCompare(b.name,'ko');
+  dirs=es.filter(e=>e.isDirectory&&!e.name.startsWith('.')&&!e.name.startsWith('$')).sort(cmp).map(e=>({name:e.name,p:bpath+'\\'+e.name}));
+  files=es.filter(e=>e.isFile&&AUD.test(e.name)).sort(cmp).map(e=>{const on=e.name.replace(/\.[^.]+$/,'')+SUF;return {name:e.name,p:bpath+'\\'+e.name,out:bpath+'\\'+on,done:names.has(on)}});
+ }
+ let h=dirs.map(i=>`<li><button type="button" data-d="${esc(i.p)}">📁 ${esc(i.name)}</button></li>`).join('');
+ h+=files.map((f,i)=>`<li><label class="fpick"><input type="checkbox" data-i="${i}" ${picked.has(f.p)?'checked':''}> 🎙️ ${esc(f.name)}${f.done?' <small>· 변환됨</small>':''}</label></li>`).join('');
+ if(!h)h='<li style="padding:10px;color:var(--mute)">이 폴더에는 녹음 파일이나 폴더가 없습니다.</li>';
+ $('#flist').innerHTML=h;drawBrowser.files=files;
+ $('#fup').disabled=!bpath;updOk();
+}
+function updOk(){$('#fok').disabled=!picked.size;$('#fok').textContent=picked.size?picked.size+'개 파일 담기':'파일을 골라 주세요'}
+$('#flist').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b){bpath=b.dataset.d;drawBrowser()}});
+$('#flist').addEventListener('change',e=>{const c=e.target.closest('input[data-i]');if(!c)return;const f=drawBrowser.files[+c.dataset.i];if(c.checked)picked.set(f.p,f);else picked.delete(f.p);updOk()});
+$('#fup').addEventListener('click',()=>{const i=bpath.lastIndexOf('\\');bpath=/^[A-Z]:$/i.test(bpath)?'':(i>2?bpath.slice(0,i):bpath.slice(0,2));drawBrowser()});
+$('#fcancel').addEventListener('click',()=>$('#fdlg').close());
+$('#fok').addEventListener('click',()=>{
+ for(const f of picked.values())if(!sel.some(x=>x.p===f.p))sel.push(f);
+ const last=[...picked.values()].pop();if(last){cfg.folder=last.p.slice(0,last.p.lastIndexOf('\\'));saveCfg()}
+ $('#fdlg').close();renderSel();stat(sel.length+'개 파일을 골랐습니다. "고른 파일 변환하기"를 눌러 주세요.',0);
+});
+async function findDrive(){
+ for(const d of await drives()){for(const n of ['내 드라이브','My Drive']){const p=d+'\\'+n;if(await D.fs.exists(p).catch(()=>false))return p}}
+ return '';
+}
+async function findFolderNamed(root,name,limit=400){
+ const q=[root];let seen=0;
+ while(q.length&&seen<limit){const d=q.shift();seen++;let es=[];try{es=await D.fs.readdir(d)}catch(e){continue}
+  for(const e of es){if(!e.isDirectory||e.name.startsWith('.'))continue;const p=d+'\\'+e.name;if(e.name===name)return p;q.push(p)}}
+ return '';
+}
+
+/* ---------- 변환 ---------- */
+async function runSelected(){
+ if(busy||!ready||!sel.length)return;
+ busy=true;stopped=false;renderSel();$('#cstop').hidden=false;$('#cpick').disabled=true;
+ const list=sel.slice();
+ try{
+  for(let i=0;i<list.length&&!stopped;i++){
+   const ok=await convert(list[i],i+1,list.length);
+   if(ok)sel=sel.filter(x=>x.p!==list[i].p);
+  }
+ }finally{busy=false;$('#cstop').hidden=true;$('#cpick').disabled=false;renderSel()}
+}
+async function convert(x,i,n){
+ const tag='<b>['+i+'/'+n+'] '+esc(x.name)+'</b> · ';
+ stat(tag+'준비 중…',0);
+ const t0=Date.now();
+ try{
+  await runProc(py,[base+'\\vn.py','run',x.p,x.out,cfg.model],l=>{
+   const j=JSON.parse(l);
+   if(j.stage==='load')stat(tag+'음성 인식 모델 불러오는 중… (새 모델이면 처음 한 번 내려받습니다)',0);
+   else if(j.stage==='read')stat(tag+'녹음 파일 읽는 중…',0);
+   else if(j.stage==='transcribe')stat(tag+'변환 시작 · 길이 '+hms(j.total),0);
+   else if(j.stage==='progress'){const f=j.done/j.total,left=f>0.02?(Date.now()-t0)/1000/f*(1-f):null;stat(tag+Math.round(f*100)+'% ('+hms(j.done)+' / '+hms(j.total)+')'+(left!=null?' · 남은 시간 '+mins(left):''),f)}
+  });
+  recent.unshift({ok:true,name:x.name,out:x.out});renderRecent();
+  stat(tag+'완료! 고른 녹음 파일 옆에 "'+esc(x.name.replace(/\.[^.]+$/,'')+SUF)+'"로 저장했습니다. (걸린 시간 '+mins((Date.now()-t0)/1000)+')',1);
+  D.notification.show({body:'변환 완료: '+x.name}).catch(()=>{});
+  try{
+   const txt=await D.fs.readFile(x.out,'utf8');
+   const segs=[];let dur=0;
+   for(const l of txt.split(/\r?\n/)){const m=l.match(/^\[(\d+):(\d+):(\d+)\]\s*(.*)$/);if(m){const at=+m[1]*3600+ +m[2]*60+ +m[3];segs.push({at,t:m[4]});dur=Math.max(dur,at)}}
+   if(window.vnAddNote)window.vnAddNote(x.name.replace(/\.[^.]+$/,'')+' 변환본',x.name,segs,dur);
+  }catch(e){}
+  return true;
+ }catch(e){
+  if(stopped)return false;
+  failed[x.p]=true;recent.unshift({ok:false,name:x.name,err:errMsg(e).slice(0,160)});renderRecent();
+  stat(tag+'변환하지 못했습니다: '+esc(errMsg(e).slice(0,200)),0);
+  return false;
+ }
+}
+
+/* ---------- 시작 ---------- */
+function drawIcon(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+ g.fillStyle='#e0322b';g.beginPath();g.arc(128,128,124,0,Math.PI*2);g.fill();
+ g.fillStyle='#fff';g.beginPath();g.roundRect(100,52,56,100,28);g.fill();
+ g.strokeStyle='#fff';g.lineWidth=14;g.lineCap='round';g.beginPath();g.arc(128,124,52,0.15*Math.PI,0.85*Math.PI);g.stroke();
+ g.beginPath();g.moveTo(128,178);g.lineTo(128,206);g.stroke();return c.toDataURL('image/png')}
+async function boot(){
+ showApp();
+ const fa=await D.permissions.state('full-access').catch(()=>'unavailable');
+ if(fa!=='granted'){
+  intro('처음 한 번 "변환 준비하기"를 누르면 변환 프로그램과 음성 인식 모델을 이 컴퓨터에 받습니다. 그다음부터는 녹음 파일을 골라 변환하면, 변환본이 고른 파일 바로 옆에 저장됩니다.');
+  $('#setuprow').hidden=false;if(fa==='denied'){$('#perm').hidden=false;intro('이 앱의 실행 권한이 꺼져 있습니다. "권한 설정 열기"에서 켜 주세요.')}
+  return;
+ }
+ base=await pickBase();py=base+'\\python\\python.exe';
+ ready=await D.fs.exists(base+'\\ready.txt').catch(()=>false)&&await D.fs.exists(py).catch(()=>false);
+ if(!ready){intro('처음 한 번 "변환 준비하기"를 누르면 변환 프로그램과 음성 인식 모델(약 0.6GB)을 이 컴퓨터에 받습니다. 10~30분 걸릴 수 있습니다.');$('#setuprow').hidden=false;return}
+ await D.fs.writeFile(base+'\\vn.py',VN_PY,'utf8').catch(()=>{});
+ intro('"녹음 파일 고르기"로 구글 드라이브(G: 드라이브)에서 변환할 녹음을 고르세요. 변환본은 고른 파일 바로 옆에 "○○ 변환본.txt"로 저장되고, 드라이브에도 자동으로 올라갑니다.');
+ $('#cmain').hidden=false;
+ stat('녹음 파일을 골라 주세요.',0);
+}
+(async()=>{
+ if(!(window.claude&&claude.use)){showOutside('unavailable');return}
+ D=await claude.use('desktop').catch(()=>null);
+ if(D&&D.fs){D.app.dock.setIcon(drawIcon()).catch(()=>{});boot().catch(e=>stat('시작하지 못했습니다: '+esc(errMsg(e))));return}
+ const st=D&&D.install?await D.install.state().catch(()=>'unavailable'):'unavailable';
+ showOutside(st);
+})();
+}
+
+</script><!--VN-END-->
+</body>
+</html>
