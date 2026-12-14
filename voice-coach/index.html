@@ -82,6 +82,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 <button id="send" class="btn fill">보내기</button>
 </div>
 <p id="status"></p>
+<p class="tip">마이크 버튼이 안 될 때는 글 쓰는 칸을 누른 뒤, 휴대폰 키보드에 있는 마이크 모양 버튼으로 말씀하셔도 됩니다.</p>
 <div class="fb" id="fb" hidden><h2>오늘의 피드백</h2><div id="fbtxt"></div></div>
 </section>
 <aside class="setup" id="setup"></aside>
@@ -197,7 +198,7 @@ $('#mic').onclick=()=>{
  if(listening){dict.stop().then(()=>{micState(false);status('');send()}).catch(()=>{micState(false)});return}
  if(tts)tts.stop();
  base=$('#txt').value.trim();
- dict.start().catch(e=>{micState(false);status(e?.code==='not_granted'||e==='not_granted'?'마이크가 허용되지 않아 글로 써 주세요.':'마이크를 켜지 못했습니다. 다시 눌러 주세요.')});
+ dict.start().catch(e=>{micState(false);status(e?.code==='not_granted'||e==='not_granted'?'마이크가 허용되지 않아 글로 써 주세요.':'마이크를 켜지 못했습니다. 글 쓰는 칸을 누르고 휴대폰 키보드의 마이크 버튼으로 말씀해 주세요.')});
  micState(true);
 };
 $('#send').onclick=send;
