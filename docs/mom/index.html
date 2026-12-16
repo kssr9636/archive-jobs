@@ -184,7 +184,8 @@ function render() {
   $("list").innerHTML = shown.map(j => {
     const cls = j.left !== null && j.left <= 3 ? "urgent" : j.left !== null && j.left <= 7 ? "soon" : "";
     const label = j.left === null ? "확인" : j.left === 0 ? "오늘" : "D-" + j.left;
-    const endTxt = j.end ? j.end.slice(5).replace("-", "/") + " 마감" : "마감일 확인";
+    const endTxt = j.end ? j.end.slice(5).replace("-", "/") + " 마감"
+      : (j.start ? j.start.slice(5).replace("-", "/") + " 게시" : "마감일 확인");
     return `<a class="job ${cls}" href="${esc(j.url)}" target="_blank" rel="noopener">
       <div class="dday">${label}<small>${endTxt}</small></div>
       <div class="body">
