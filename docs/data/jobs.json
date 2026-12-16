@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 09:11",
+  "updated_at": "2026-12-16 18:47",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -779,20 +779,21 @@
     },
     {
       "category": [
-        "사서·도서관"
+        "박물관·역사관·문학관"
       ],
-      "id": "cleaneye-82383",
-      "source": "클린아이 잡플러스",
-      "org": "성동문화재단",
-      "title": "(재)성동문화재단 직원 채용 공고(성동구립도서관 기간제근로자(초단시간))",
-      "hire_type": "기간제",
-      "status": "모집중",
-      "region": "서울특별시",
-      "headcount": "1",
-      "start": "2026-12-10",
+      "id": "artmore-96105",
+      "source": "아트모아",
+      "org": "서울공예박물관",
+      "title": "서울공예박물관 어린이박물관 자원봉사자 모집",
+      "hire_type": "시간선택제, 프리랜서",
+      "status": "",
+      "region": "서울 종로구",
+      "headcount": "",
+      "start": "2026-12-16",
       "end": "2026-12-20",
-      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82383",
-      "first_seen": "2026-12-10",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96105",
+      "sticky": true,
+      "first_seen": "2026-12-16",
       "focus": false
     },
     {
@@ -829,6 +830,24 @@
       "end": "2026-12-20",
       "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82278",
       "first_seen": "2026-12-09",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "cleaneye-82383",
+      "source": "클린아이 잡플러스",
+      "org": "성동문화재단",
+      "title": "(재)성동문화재단 직원 채용 공고(성동구립도서관 기간제근로자(초단시간))",
+      "hire_type": "기간제",
+      "status": "모집중",
+      "region": "서울특별시",
+      "headcount": "1",
+      "start": "2026-12-10",
+      "end": "2026-12-20",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82383",
+      "first_seen": "2026-12-10",
       "focus": false
     },
     {
@@ -1244,6 +1263,27 @@
     },
     {
       "category": [
+        "박물관·역사관·문학관",
+        "청년인턴",
+        "문화재단"
+      ],
+      "id": "artmore-96117",
+      "source": "아트모아",
+      "org": "가현문화재단",
+      "title": "[뮤지엄한미] 2027 예비학예인력 모집공고",
+      "hire_type": "인턴",
+      "status": "",
+      "region": "서울 송파구",
+      "headcount": "",
+      "start": "2026-12-16",
+      "end": "2026-12-23",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96117",
+      "sticky": true,
+      "first_seen": "2026-12-16",
+      "focus": false
+    },
+    {
+      "category": [
         "청년인턴"
       ],
       "id": "alio-307941",
@@ -1276,6 +1316,25 @@
       "end": "2026-12-23",
       "url": "https://www.museum.go.kr/MUSEUM/contents/M0701030000.do?schM=view&catCustomType=post&catId=54&arcId=24162&cp=1&sv=",
       "sticky": true,
+      "first_seen": "2026-12-16",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "nara-402319",
+      "source": "나라일터",
+      "org": "대구광역시 달서구",
+      "title": "대구광역시달서구 지방임기제공무원(특이민원대응 전문관, 사서, 디지털체험교육시설 운영, 보훈회관 운영, 불법주정차 단속, 금연금주 지도단속 분야) 임용시험 최종합격(예정)자 공고",
+      "hire_type": "지방자치단체",
+      "status": "",
+      "region": "대구",
+      "headcount": "",
+      "start": "2026-12-16",
+      "end": "2026-12-23",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402319&searchJobsecode=020&menuNo=401&selMenuNo=400",
       "first_seen": "2026-12-16",
       "focus": false
     },
@@ -1653,6 +1712,25 @@
     },
     {
       "category": [
+        "사서·도서관"
+      ],
+      "id": "city-www.dongguk.edu/article/EMPLHIRE/detail/26767307",
+      "source": "동국대 직원채용",
+      "org": "동국대 직원채용",
+      "title": "동국대학교 중앙도서관 학술정보서비스팀 직원(한시계약직) 채용 공고(~12/28(월) 오후 12시)",
+      "hire_type": "",
+      "status": "",
+      "region": "서울 중구",
+      "headcount": "",
+      "start": "2026-12-15",
+      "end": "2026-12-28",
+      "url": "https://www.dongguk.edu/article/EMPLHIRE/detail/26767307",
+      "sticky": true,
+      "first_seen": "2026-12-16",
+      "focus": false
+    },
+    {
+      "category": [
         "문화재단"
       ],
       "id": "artmore-96094",
@@ -1725,6 +1803,24 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96056",
       "sticky": true,
       "first_seen": "2026-12-11",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "alio-308132",
+      "source": "잡알리오",
+      "org": "해양환경공단",
+      "title": "2027년 상반기 해양환경공단 체험형 청년인턴(장애인 제한경쟁) 채용 공고",
+      "hire_type": "청년인턴(체험형)",
+      "status": "모집중",
+      "region": "서울,부산",
+      "headcount": 8,
+      "start": "2026-12-16",
+      "end": "2026-12-30",
+      "url": "https://www.koem.or.kr/site/insa/ex/board/View.do?cbIdx=478&bcIdx=36638",
+      "first_seen": "2026-12-16",
       "focus": false
     },
     {
