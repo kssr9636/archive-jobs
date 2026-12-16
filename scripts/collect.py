@@ -51,6 +51,8 @@ HOME_AREA_RE = re.compile(r"경기|고양|전국")
 # 이 기관들은 기록물·사서·박물관 분야 공고만 보여줍니다(청년인턴 등 다른 분야는 제외).
 CORE_ONLY_ORGS = ["한국교통안전공단", "통영국제음악재단"]
 CORE_CATEGORIES = {"기록물", "사서·도서관", "박물관·역사관·문학관"}
+# 이 기관의 공고는 아예 수집하지 않습니다(사용자 요청).
+HIDE_ORGS = ["은평구시설관리공단"]
 # 이 기관의 공고는 단어와 상관없이 모두 보여줍니다(관심 기관).
 WATCH_ORGS = ["법원도서관", "국회도서관", "국립중앙도서관", "고양시도서관센터", "고양도서관센터",
               "고양문화재단", "대통령기록관", "국가기록원", "국립한국문학관", "한국문학관"]
@@ -743,6 +745,8 @@ def main() -> None:
             job["category"] = [c for c in job["category"] if c != FOUNDATION]
             if not job["category"]:
                 continue  # 문화재단 공고 중 디자인·무대·안내 등 자료 업무와 무관한 직무 제외
+        if any(o in (job["org"] + job["title"]).replace(" ", "") for o in HIDE_ORGS):
+            continue  # 수집하지 않기로 한 기관
         if any(o in job["org"].replace(" ", "") for o in CORE_ONLY_ORGS) \
                 and not set(job["category"]) & CORE_CATEGORIES:
             continue  # 이 기관은 기록물·사서·박물관 분야 공고만 보여줍니다
