@@ -53,6 +53,11 @@ CORE_ONLY_ORGS = ["한국교통안전공단", "통영국제음악재단"]
 CORE_CATEGORIES = {"기록물", "사서·도서관", "박물관·역사관·문학관"}
 # 이 기관의 공고는 아예 수집하지 않습니다(사용자 요청).
 HIDE_ORGS = ["은평구시설관리공단", "파마리서치문화재단"]
+# 본문을 읽을 수 없는 게시판 공고 중 마감일을 직접 확인한 것(주소의 일부 → 마감일).
+KNOWN_ENDS = {
+    "detailEmployment1.do?board_seq=103343": "2026-12-16",  # 유네스코 국제기록유산센터 정규직
+    "detailEmployment1.do?board_seq=103342": "2026-12-16",  # 유네스코 국제기록유산센터 전략기획실장
+}
 # 사용자에게 없는 자격증이 필수인 공고는 뺍니다(학예사 자격증 없음).
 MISSING_REQUIRED = re.compile(r"학예사\s*(?:자격증?)?\s*(?:\(?\s*)?필수")
 # 이 기관의 공고는 단어와 상관없이 모두 보여줍니다(관심 기관).
@@ -759,6 +764,10 @@ def main() -> None:
     for job in found:
         if job.get("source") == "직접 추가" and job.get("end") and job["end"] < today:
             dead.add(job["url"].split("://", 1)[-1].rstrip("/"))
+
+    for job in found:
+        if not job.get("end"):
+            job["end"] = next((e for k, e in KNOWN_ENDS.items() if k in job.get("url", "")), None)
 
     jobs, titles = {}, set()
     for job in found:
