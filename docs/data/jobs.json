@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 20:02",
+  "updated_at": "2026-12-17 20:17",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -1976,46 +1976,6 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95805",
       "sticky": true,
       "first_seen": "2026-11-24",
-      "focus": false
-    },
-    {
-      "category": [
-        "기록물",
-        "관심기관"
-      ],
-      "id": "city-www.archives.go.kr/next/newnews/detailEmployment1.do?board_seq=103343&page=1&keytype=&keyword=",
-      "source": "국가기록원",
-      "org": "국가기록원",
-      "title": "유네스코 국제기록유산센터 정규직 직원 채용 공고",
-      "hire_type": "",
-      "status": "",
-      "region": "",
-      "headcount": "",
-      "start": "2026-12-03",
-      "end": null,
-      "url": "https://www.archives.go.kr/next/newnews/detailEmployment1.do?board_seq=103343&page=1&keytype=&keyword=",
-      "sticky": true,
-      "first_seen": "2026-12-10",
-      "focus": false
-    },
-    {
-      "category": [
-        "기록물",
-        "관심기관"
-      ],
-      "id": "city-www.archives.go.kr/next/newnews/detailEmployment1.do?board_seq=103342&page=1&keytype=&keyword=",
-      "source": "국가기록원",
-      "org": "국가기록원",
-      "title": "유네스코 국제기록유산센터 전략기획실장(계약직) 경력경쟁채용 공고",
-      "hire_type": "",
-      "status": "",
-      "region": "",
-      "headcount": "",
-      "start": "2026-12-03",
-      "end": null,
-      "url": "https://www.archives.go.kr/next/newnews/detailEmployment1.do?board_seq=103342&page=1&keytype=&keyword=",
-      "sticky": true,
-      "first_seen": "2026-12-10",
       "focus": false
     },
     {
