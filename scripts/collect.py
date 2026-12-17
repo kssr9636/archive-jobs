@@ -671,10 +671,6 @@ def lookup_deadlines(found: list[dict], old: dict) -> None:
             continue
         if not (job.get("sticky") or job.get("source") == "아트모아") or job.get("source") == "직접 추가":
             continue
-        prev = old.get(job["id"], {})
-        if prev.get("end"):  # 지난번에 이미 찾아 둔 마감일
-            job["end"] = prev["end"]
-            continue
         if checked >= 60:
             break
         checked += 1
