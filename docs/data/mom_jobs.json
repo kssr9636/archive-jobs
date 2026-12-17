@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 00:26",
+  "updated_at": "2026-12-17 11:28",
   "sources": [
     "나라일터",
     "클린아이 잡플러스",
@@ -107,6 +107,20 @@
     },
     {
       "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "nara-402329",
+      "source": "나라일터",
+      "org": "경상북도 농업기술원",
+      "title": "2027년도 경상북도농업기술원 기획교육과 기간제근로자 채용 공고(방송제작·DB업무 보조)",
+      "region": "경북도청",
+      "start": "2026-12-21",
+      "end": "2026-12-23",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402329&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-17"
+    },
+    {
+      "category": [
         "사회복지"
       ],
       "id": "board-www.andong.go.kr/portal/bbs/view.do?bIdx=783329&ptIdx=69&mId=0602020000",
@@ -119,21 +133,6 @@
       "url": "https://www.andong.go.kr/portal/bbs/view.do?bIdx=783329&ptIdx=69&mId=0602020000",
       "sticky": true,
       "first_seen": "2026-12-09"
-    },
-    {
-      "category": [
-        "관공서 기간제·공무직"
-      ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66006&isLinkage=Y&mId=0401020100",
-      "source": "안동시청 고시공고",
-      "org": "안동시청",
-      "title": "2027년 안동드림베이스볼파크 기간제 근로자 채용 공고",
-      "region": "안동",
-      "start": "2026-12-16",
-      "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66006&isLinkage=Y&mId=0401020100",
-      "sticky": true,
-      "first_seen": "2026-12-16"
     },
     {
       "category": [
@@ -154,6 +153,21 @@
       "category": [
         "관공서 기간제·공무직"
       ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66006&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "2027년 안동드림베이스볼파크 기간제 근로자 채용 공고",
+      "region": "안동",
+      "start": "2026-12-16",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66006&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-16"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
       "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66025&isLinkage=Y&mId=0401020100",
       "source": "안동시청 고시공고",
       "org": "안동시청",
@@ -162,22 +176,6 @@
       "start": "2026-12-15",
       "end": null,
       "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66025&isLinkage=Y&mId=0401020100",
-      "sticky": true,
-      "first_seen": "2026-12-15"
-    },
-    {
-      "category": [
-        "사회복지",
-        "관공서 기간제·공무직"
-      ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65979&isLinkage=Y&mId=0401020100",
-      "source": "안동시청 고시공고",
-      "org": "안동시청",
-      "title": "2027년 안기동 행정복지센터 클린시티 조성사업 기간제근로자 채용 공고",
-      "region": "안동",
-      "start": "2026-12-15",
-      "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65979&isLinkage=Y&mId=0401020100",
       "sticky": true,
       "first_seen": "2026-12-15"
     },
@@ -300,6 +298,22 @@
       "url": "https://www.andong.go.kr/portal/bbs/view.do?bIdx=783259&ptIdx=69&mId=0602020000",
       "sticky": true,
       "first_seen": "2026-12-08"
+    },
+    {
+      "category": [
+        "사회복지",
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65979&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "2027년 안기동 행정복지센터 클린시티 조성사업 기간제근로자 채용 공고",
+      "region": "안동",
+      "start": "2026-12-15",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65979&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-15"
     },
     {
       "category": [
