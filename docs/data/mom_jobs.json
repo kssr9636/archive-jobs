@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 11:28",
+  "updated_at": "2026-12-17 20:00",
   "sources": [
     "나라일터",
     "클린아이 잡플러스",
@@ -166,33 +166,33 @@
     },
     {
       "category": [
-        "관공서 기간제·공무직"
+        "사회복지"
       ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66025&isLinkage=Y&mId=0401020100",
-      "source": "안동시청 고시공고",
+      "id": "board-www.andong.go.kr/portal/bbs/view.do?bIdx=783556&ptIdx=69&mId=0602020000",
+      "source": "안동시청 구인구직",
       "org": "안동시청",
-      "title": "2027년도 관왕묘 관리 및 주변 환경정비 기간제근로자 채용 공고",
+      "title": "의성주간보호센터 <사회복지사, 요양보호사, 조리원> 채용 공고",
       "region": "안동",
-      "start": "2026-12-15",
+      "start": "2026-12-17",
       "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66025&isLinkage=Y&mId=0401020100",
+      "url": "https://www.andong.go.kr/portal/bbs/view.do?bIdx=783556&ptIdx=69&mId=0602020000",
       "sticky": true,
-      "first_seen": "2026-12-15"
+      "first_seen": "2026-12-17"
     },
     {
       "category": [
-        "관공서 기간제·공무직"
+        "사회복지"
       ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65978&isLinkage=Y&mId=0401020100",
-      "source": "안동시청 고시공고",
+      "id": "board-www.andong.go.kr/portal/bbs/view.do?bIdx=783547&ptIdx=69&mId=0602020000",
+      "source": "안동시청 구인구직",
       "org": "안동시청",
-      "title": "2027년 상반기 안기동 솔씨공원 공중화장실 및 주변 환경정비 기간제근로자 채용 공고",
+      "title": "사랑주간보호센터 (사회복지사 구인합니다)",
       "region": "안동",
-      "start": "2026-12-15",
+      "start": "2026-12-17",
       "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65978&isLinkage=Y&mId=0401020100",
+      "url": "https://www.andong.go.kr/portal/bbs/view.do?bIdx=783547&ptIdx=69&mId=0602020000",
       "sticky": true,
-      "first_seen": "2026-12-15"
+      "first_seen": "2026-12-17"
     },
     {
       "category": [
@@ -246,7 +246,7 @@
       "id": "board-www.andong.go.kr/portal/bbs/view.do?bIdx=783467&ptIdx=69&mId=0602020000",
       "source": "안동시청 구인구직",
       "org": "안동시청",
-      "title": "의성주간보호센터 <사회복지사, 요양보호사, 조리원> 채용 공고",
+      "title": "의성주간보호센터 &lt;사회복지사, 요양보호사, 조리원&gt; 채용 공고",
       "region": "안동",
       "start": "2026-12-14",
       "end": null,
@@ -283,6 +283,36 @@
       "url": "https://www.andong.go.kr/portal/bbs/view.do?bIdx=783279&ptIdx=69&mId=0602020000",
       "sticky": true,
       "first_seen": "2026-12-08"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66025&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "2027년도 관왕묘 관리 및 주변 환경정비 기간제근로자 채용 공고",
+      "region": "안동",
+      "start": "2026-12-15",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66025&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-15"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65978&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "2027년 상반기 안기동 솔씨공원 공중화장실 및 주변 환경정비 기간제근로자 채용 공고",
+      "region": "안동",
+      "start": "2026-12-15",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65978&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-15"
     },
     {
       "category": [
