@@ -53,6 +53,8 @@ CORE_ONLY_ORGS = ["한국교통안전공단", "통영국제음악재단"]
 CORE_CATEGORIES = {"기록물", "사서·도서관", "박물관·역사관·문학관"}
 # 이 기관의 공고는 아예 수집하지 않습니다(사용자 요청).
 HIDE_ORGS = ["은평구시설관리공단"]
+# 사용자에게 없는 자격증이 필수인 공고는 뺍니다(학예사 자격증 없음).
+MISSING_REQUIRED = re.compile(r"학예사\s*(?:자격증?)?\s*(?:\(?\s*)?필수")
 # 이 기관의 공고는 단어와 상관없이 모두 보여줍니다(관심 기관).
 WATCH_ORGS = ["법원도서관", "국회도서관", "국립중앙도서관", "고양시도서관센터", "고양도서관센터",
               "고양문화재단", "대통령기록관", "국가기록원", "국립한국문학관", "한국문학관"]
@@ -395,7 +397,7 @@ def fetch_nara(key: str) -> list[dict]:
 
 
 # ------------------------------------------------- 4) 통근 가능한 시·구청 홈페이지
-CITY_KEEP_DAYS = 30  # 마감일을 모르는 공고는 게시일로부터 며칠 동안 보여줄지
+CITY_KEEP_DAYS = 14  # 본문에서도 마감일을 못 찾은 공고는 게시일로부터 며칠 동안 보여줄지
 
 
 def fetch_city(key: str) -> list[dict]:
@@ -657,6 +659,41 @@ NOT_POSTING = ["합격자", "결과발표", "결과 발표", "결과공고", "�
 
 
 # ---------------------------------------------------------------- 실행
+
+def lookup_deadlines(found: list[dict], old: dict) -> None:
+    """마감일이 비어 있는 게시판·아트모아 공고의 본문에서 마감일을 찾아 채웁니다."""
+    import city_boards
+    import requests
+
+    checked = 0
+    for job in found:
+        if job.get("end") or not job.get("url", "").startswith("http"):
+            continue
+        if not (job.get("sticky") or job.get("source") == "아트모아") or job.get("source") == "직접 추가":
+            continue
+        prev = old.get(job["id"], {})
+        if prev.get("end"):  # 지난번에 이미 찾아 둔 마감일
+            job["end"] = prev["end"]
+            continue
+        if checked >= 60:
+            break
+        checked += 1
+        try:
+            resp = requests.get(job["url"], headers=city_boards.UA, timeout=15)
+            try:
+                page = resp.content.decode("utf-8")
+            except UnicodeDecodeError:
+                page = resp.content.decode("cp949", "ignore")
+            end = city_boards.find_deadline(page, job.get("start") or "")
+        except Exception as e:  # noqa: BLE001
+            print(f"  마감일 확인 실패: {job['title'][:30]} ({str(e)[:60]})")
+            continue
+        if end:
+            job["end"] = end
+            print(f"  본문에서 마감일 찾음: {job['title'][:30]} → {end}")
+    print(f"[마감일 확인] 본문 {checked}건 확인")
+
+
 def main() -> None:
     now = datetime.now(KST)
     today = now.strftime("%Y-%m-%d")
@@ -718,10 +755,22 @@ def main() -> None:
         if j.get("sticky") and j["id"] not in found_ids and (j.get("end") or (j.get("start") or "") >= keep_from):
             found.append(j)
 
+    # 목록에 마감일이 없는 게시판 공고는 본문을 열어 '접수기간 ~ 12.14.' 같은 마감일을 찾습니다.
+    lookup_deadlines(found, old)
+
+    # 직접 추가한 공고가 마감되면, 같은 공고를 게시판에서 다시 가져와 '마감일 확인'으로 보여주지 않도록 합니다.
+    dead = set()
+    for job in found:
+        if job.get("source") == "직접 추가" and job.get("end") and job["end"] < today:
+            dead.add(job["url"].split("://", 1)[-1].rstrip("/"))
+
     jobs, titles = {}, set()
     for job in found:
-        if not job["end"] and job.get("sticky") and (job.get("start") or "") < keep_from:
-            continue  # 마감일을 모르는 시·구청 공고는 게시 후 30일까지만
+        if job["url"].split("://", 1)[-1].rstrip("/") in dead:
+            continue  # 직접 추가한 공고가 이미 마감됨
+        if not job["end"] and (job.get("sticky") or job.get("source") == "아트모아") \
+                and (job.get("start") or "") < keep_from:
+            continue  # 마감일을 끝내 모르는 공고는 게시 후 14일까지만
         if job["end"] and job["end"] < today:  # 마감 지난 공고 제외
             continue
         job["url"] = fix_url(job["url"], job["url"].strip())  # 모든 수집처 링크 정리
@@ -747,6 +796,8 @@ def main() -> None:
                 continue  # 문화재단 공고 중 디자인·무대·안내 등 자료 업무와 무관한 직무 제외
         if any(o in (job["org"] + job["title"]).replace(" ", "") for o in HIDE_ORGS):
             continue  # 수집하지 않기로 한 기관
+        if MISSING_REQUIRED.search(job["title"]):
+            continue  # 학예사 자격증 필수 공고
         if any(o in job["org"].replace(" ", "") for o in CORE_ONLY_ORGS) \
                 and not set(job["category"]) & CORE_CATEGORIES:
             continue  # 이 기관은 기록물·사서·박물관 분야 공고만 보여줍니다

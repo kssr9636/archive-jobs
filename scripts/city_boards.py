@@ -252,3 +252,47 @@ def fetch_board(board: dict) -> list[dict]:
             found.append(r)
         time.sleep(1)  # 구청 서버에 부담을 주지 않도록 천천히
     return found
+
+
+# ------------------------------------------------- 상세 페이지에서 마감일 찾기
+# 목록에 마감일이 없는 공고는 본문을 열어 '접수기간 … ~ 12. 14.' 같은 문장에서 마감일을 찾습니다.
+DEADLINE_KEY = re.compile(r"접\s*수\s*기\s*간|접수\s*일시|접수\s*마감|원서\s*접수|서류\s*접수|모집\s*기간|신청\s*기간|"
+                          r"전형\s*일정|제출\s*기한|제출\s*기간|지원\s*기간|공고\s*기간|마\s*감\s*일|마감\s*일시|채용\s*기간")
+_FULL = re.compile(r"(20\d\d)\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})")
+_SHORT = re.compile(r"~\s*(?:(20\d\d)\s*[.\-/년]\s*)?(\d{1,2})\s*[.\-/월]\s*(\d{1,2})")
+
+
+def _valid(y: int, m: int, d: int) -> str | None:
+    if 1 <= m <= 12 and 1 <= d <= 31:
+        return f"{y:04d}-{m:02d}-{d:02d}"
+    return None
+
+
+def find_deadline(page_html: str, posted: str = "") -> str | None:
+    """본문에서 접수 마감일(YYYY-MM-DD)을 찾습니다. 못 찾으면 None."""
+    body = re.sub(r"<(script|style)\b.*?</\1>", " ", page_html, flags=re.S | re.I)
+    text = _text(body)
+    base_year = int(posted[:4]) if posted[:4].isdigit() else time.localtime().tm_year
+    best = None
+    for k in DEADLINE_KEY.finditer(text):
+        seg = text[k.end():k.end() + 120]
+        cands = []
+        for m in _SHORT.finditer(seg):  # '~ 12. 14.' 또는 '~ 2026. 12. 14.'
+            y = int(m.group(1)) if m.group(1) else None
+            mo, d = int(m.group(2)), int(m.group(3))
+            if y is None:
+                first = _FULL.search(seg[:m.start()])
+                y = int(first.group(1)) if first else base_year
+                if first and mo < int(first.group(2)):
+                    y += 1
+            v = _valid(y, mo, d)
+            if v:
+                cands.append(v)
+        if not cands:  # '~'가 없으면 기간 문장 안의 가장 늦은 날짜(마감일 하나만 적힌 경우)
+            cands = [v for m in _FULL.finditer(seg[:60]) if (v := _valid(int(m.group(1)), int(m.group(2)), int(m.group(3))))]
+        for v in cands:
+            if posted and v < posted:
+                continue
+            if best is None or v > best:
+                best = v
+    return best
