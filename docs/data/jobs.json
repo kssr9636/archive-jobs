@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 18:57",
+  "updated_at": "2026-12-20 09:49",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -11,44 +11,6 @@
     "한국기록전문가협회"
   ],
   "jobs": [
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
-      "id": "artmore-96003",
-      "source": "아트모아",
-      "org": "권정호 미술관",
-      "title": "권정호 미술관 '학예실장(경력직 큐레이터)' 모집...",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "대구광역시 동구",
-      "headcount": "",
-      "start": "2026-12-07",
-      "end": "2026-12-19",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96003",
-      "sticky": true,
-      "first_seen": "2026-12-08",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
-      "id": "nara-402126",
-      "source": "나라일터",
-      "org": "인천광역시교육청 인천과학예술영재학교",
-      "title": "2027학년도 인천과학예술영재학교 계약제교원 채용",
-      "hire_type": "교육청",
-      "status": "",
-      "region": "인천",
-      "headcount": "",
-      "start": "2026-12-15",
-      "end": "2026-12-19",
-      "note": "",
-      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402126&searchJobsecode=020&menuNo=401&selMenuNo=400",
-      "first_seen": "2026-12-16",
-      "focus": false
-    },
     {
       "category": [
         "기록물"
