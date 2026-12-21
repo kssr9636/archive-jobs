@@ -1,8 +1,9 @@
 {
-  "updated_at": "2026-12-21 10:10",
+  "updated_at": "2026-12-21 20:40",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
+    "나라일터",
     "시·구청 홈페이지",
     "아트모아",
     "외교부 국제기구 인턴",
@@ -71,25 +72,6 @@
       "category": [
         "박물관·역사관·문학관"
       ],
-      "id": "artmore-96172",
-      "source": "아트모아",
-      "org": "(주)오픈갤러리",
-      "title": "[오픈갤러리] 학예팀 채용",
-      "hire_type": "정규직",
-      "status": "",
-      "region": "서울 성동구",
-      "headcount": "",
-      "start": "2026-12-18",
-      "end": "2026-12-21",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96172",
-      "sticky": true,
-      "first_seen": "2026-12-18",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
       "id": "nara-401838",
       "source": "나라일터",
       "org": "경상북도 울릉군",
@@ -103,6 +85,25 @@
       "note": "직급: 지방학예연구사(일반임기제)(7급 상당)",
       "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=401838&searchJobsecode=020&menuNo=401&selMenuNo=400",
       "first_seen": "2026-12-10",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "city-www.mju.ac.kr/bbs/mjukr/141/238122/artclView.do",
+      "source": "명지대 채용",
+      "org": "명지대 채용",
+      "title": "[자연미래교육원교학팀] 계약직원(인턴사무원) 채용 공고",
+      "hire_type": "",
+      "status": "",
+      "region": "서울 서대문구·경기 용인",
+      "headcount": "",
+      "start": "2026-12-18",
+      "end": "2026-12-21",
+      "url": "https://www.mju.ac.kr/bbs/mjukr/141/238122/artclView.do",
+      "sticky": true,
+      "first_seen": "2026-12-18",
       "focus": false
     },
     {
@@ -403,6 +404,25 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96150",
       "sticky": true,
       "first_seen": "2026-12-18",
+      "focus": false
+    },
+    {
+      "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "artmore-96195",
+      "source": "아트모아",
+      "org": "(주)오픈갤러리",
+      "title": "[오픈갤러리] 학예팀 채용",
+      "hire_type": "정규직",
+      "status": "",
+      "region": "서울 성동구",
+      "headcount": "",
+      "start": "2026-12-21",
+      "end": "2026-12-23",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96195",
+      "sticky": true,
+      "first_seen": "2026-12-21",
       "focus": false
     },
     {
@@ -725,6 +745,25 @@
     },
     {
       "category": [
+        "사서·도서관"
+      ],
+      "id": "nara-402605",
+      "source": "나라일터",
+      "org": "인천광역시교육청 인천광역시동부교육지원청 능허대중학교",
+      "title": "2027학년도 능허대중학교 한시적기간제 채용 공고",
+      "hire_type": "교육청",
+      "status": "",
+      "region": "인천",
+      "headcount": "",
+      "start": "2026-12-21",
+      "end": "2026-12-24",
+      "note": "본문: 나. 특수, 사서, 전문상담, 보건, 영양교사 등: 해당 교과 교원자격증 소지자",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402605&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-21",
+      "focus": false
+    },
+    {
+      "category": [
         "문화재단"
       ],
       "id": "artmore-95844",
@@ -914,6 +953,25 @@
     },
     {
       "category": [
+        "사서·도서관"
+      ],
+      "id": "nara-402513",
+      "source": "나라일터",
+      "org": "충청남도 홍성군",
+      "title": "2027년 미래교육담당관 공공도서관 환경관리원 기간제근로자 채용 재공고",
+      "hire_type": "지방자치단체",
+      "status": "",
+      "region": "충남",
+      "headcount": "",
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402513&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-21",
+      "focus": false
+    },
+    {
+      "category": [
         "문화재단"
       ],
       "id": "artmore-96142",
@@ -948,6 +1006,25 @@
       "note": "본문: o 문의처: 과천관운영부 학예연구팀 (전시레지스트라 02-2188-6057 / 미술관교육 02-2188-6226)",
       "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402038&searchJobsecode=020&menuNo=401&selMenuNo=400",
       "first_seen": "2026-12-14",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "nara-402474",
+      "source": "나라일터",
+      "org": "서울특별시교육청 용화여자고등학교",
+      "title": "2026학년도 용화여자고등학교 시간강사 채용공고 (사서1명)",
+      "hire_type": "교육청",
+      "status": "",
+      "region": "서울",
+      "headcount": "",
+      "start": "2026-12-21",
+      "end": "2026-12-27",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402474&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-21",
       "focus": false
     },
     {
@@ -1253,6 +1330,25 @@
     },
     {
       "category": [
+        "문화재단"
+      ],
+      "id": "artmore-96188",
+      "source": "아트모아",
+      "org": "(재)예천문화관광재단",
+      "title": "(재)예천문화관광재단 2027년도 제1회 기간제근로자 모집 채용 공고",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "경북 예천군",
+      "headcount": "",
+      "start": "2026-12-21",
+      "end": "2026-12-31",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96188",
+      "sticky": true,
+      "first_seen": "2026-12-21",
+      "focus": false
+    },
+    {
+      "category": [
         "청년인턴"
       ],
       "id": "artmore-95920",
@@ -1309,6 +1405,44 @@
     },
     {
       "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "nara-402532",
+      "source": "나라일터",
+      "org": "문화체육관광부 국립현대미술관",
+      "title": "국립현대미술관 기간제 근로자(학예보조원/ 작품보존) 채용공고",
+      "hire_type": "국가기관",
+      "status": "",
+      "region": "충북",
+      "headcount": "",
+      "start": "2026-12-28",
+      "end": "2026-12-31",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402532&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-21",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "city-www.seoul.go.kr/news/news_employ.do?bbsNo=166&nttNo=472657",
+      "source": "서울시 채용",
+      "org": "서울시 채용",
+      "title": "2027년 상반기 체험형 청년인턴 채용공고",
+      "hire_type": "",
+      "status": "",
+      "region": "서울",
+      "headcount": "",
+      "start": "2026-12-21",
+      "end": "2026-12-31",
+      "url": "https://www.seoul.go.kr/news/news_employ.do?bbsNo=166&nttNo=472657",
+      "sticky": true,
+      "first_seen": "2026-12-21",
+      "focus": false
+    },
+    {
+      "category": [
         "사서·도서관"
       ],
       "id": "city-www.seoul.go.kr/news/news_employ.do?bbsNo=166&nttNo=472577",
@@ -1343,6 +1477,63 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=95938",
       "sticky": true,
       "first_seen": "2026-12-03",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "cleaneye-82713",
+      "source": "클린아이 잡플러스",
+      "org": "재단법인 중랑문화재단",
+      "title": "(재)중랑문화재단 양원숲속도서관‧면목정보도서관 시간제근로자 채용 공고",
+      "hire_type": "기간제",
+      "status": "모집예정",
+      "region": "서울특별시",
+      "headcount": "3",
+      "start": "2026-12-22",
+      "end": "2026-12-31",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82713",
+      "first_seen": "2026-12-21",
+      "focus": false
+    },
+    {
+      "category": [
+        "문화재단"
+      ],
+      "id": "artmore-96190",
+      "source": "아트모아",
+      "org": "재단법인 하남문화재단",
+      "title": "재단법인하남문화재단 2027년 제1회 기간제근로자 채용(생활문화센터)",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "경기 하남시",
+      "headcount": "",
+      "start": "2026-12-21",
+      "end": "2026-12-31",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96190",
+      "sticky": true,
+      "first_seen": "2026-12-21",
+      "focus": false
+    },
+    {
+      "category": [
+        "관심기관",
+        "문화재단"
+      ],
+      "id": "artmore-96191",
+      "source": "아트모아",
+      "org": "고양문화재단",
+      "title": "2027년 고양생활문화센터 (초)단시간 근로자 채용",
+      "hire_type": "시간선택제",
+      "status": "",
+      "region": "경기 고양시",
+      "headcount": "",
+      "start": "2026-12-21",
+      "end": "2027-01-03",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96191",
+      "sticky": true,
+      "first_seen": "2026-12-21",
       "focus": false
     },
     {
@@ -1386,6 +1577,43 @@
       "category": [
         "기록물"
       ],
+      "id": "alio-308233",
+      "source": "잡알리오",
+      "org": "게임물관리위원회",
+      "title": "2027년 제1차 직원 채용 공고 -변호사, 기록물관리, 기간제근로자",
+      "hire_type": "무기계약직,비정규직",
+      "status": "모집중",
+      "region": "서울,부산,대구,충남,전남광주",
+      "headcount": 38,
+      "start": "2026-12-21",
+      "end": "2027-01-04",
+      "url": "https://www.grac.or.kr/Board/Employ.aspx?searchtype=001&type=view&bno=836&searchtext=",
+      "first_seen": "2026-12-21",
+      "focus": false
+    },
+    {
+      "category": [
+        "기록물"
+      ],
+      "id": "nara-402636",
+      "source": "나라일터",
+      "org": "게임물관리위원회",
+      "title": "게임물관리위원회 2027년 제1차 직원 채용 공고 -변호사, 기록물관리, 기간제근로자",
+      "hire_type": "공공기관",
+      "status": "",
+      "region": "부산",
+      "headcount": "",
+      "start": "2026-12-21",
+      "end": "2027-01-04",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402636&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-21",
+      "focus": false
+    },
+    {
+      "category": [
+        "기록물"
+      ],
       "id": "nara-402187",
       "source": "나라일터",
       "org": "대구광역시교육청 대구광역시군위교육지원청",
@@ -1399,6 +1627,25 @@
       "note": "",
       "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402187&searchJobsecode=020&menuNo=401&selMenuNo=400",
       "first_seen": "2026-12-16",
+      "focus": false
+    },
+    {
+      "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "nara-402639",
+      "source": "나라일터",
+      "org": "대전광역시 중구",
+      "title": "2026년 제10회 대전광역시 중구 지방임기제공무원 임용시험 시행계획 재공고",
+      "hire_type": "지방자치단체",
+      "status": "",
+      "region": "대전",
+      "headcount": "",
+      "start": "2027-01-04",
+      "end": "2027-01-06",
+      "note": "본문: 지방학예연구사 / 지방행정주사(일반임기제)  1명",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402639&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-21",
       "focus": false
     },
     {
@@ -1417,6 +1664,25 @@
       "end": "2027-01-07",
       "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82646",
       "first_seen": "2026-12-18",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "nara-402571",
+      "source": "나라일터",
+      "org": "농촌진흥청",
+      "title": "농촌진흥청 일반직공무원(사서주사보) 경력경쟁채용시험 공고",
+      "hire_type": "국가기관",
+      "status": "",
+      "region": "전북",
+      "headcount": "",
+      "start": "2027-01-04",
+      "end": "2027-01-07",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402571&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-21",
       "focus": false
     },
     {
@@ -1475,25 +1741,6 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96186",
       "sticky": true,
       "first_seen": "2026-12-21",
-      "focus": false
-    },
-    {
-      "category": [
-        "청년인턴"
-      ],
-      "id": "city-www.mju.ac.kr/bbs/mjukr/141/238122/artclView.do",
-      "source": "명지대 채용",
-      "org": "명지대 채용",
-      "title": "[자연미래교육원교학팀] 계약직원(인턴사무원) 채용 공고",
-      "hire_type": "",
-      "status": "",
-      "region": "서울 서대문구·경기 용인",
-      "headcount": "",
-      "start": "2026-12-18",
-      "end": null,
-      "url": "https://www.mju.ac.kr/bbs/mjukr/141/238122/artclView.do",
-      "sticky": true,
-      "first_seen": "2026-12-18",
       "focus": false
     },
     {
