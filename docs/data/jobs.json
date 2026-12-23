@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 20:18",
+  "updated_at": "2026-12-23 11:10",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -11,79 +11,6 @@
     "한국기록전문가협회"
   ],
   "jobs": [
-    {
-      "category": [
-        "청년인턴"
-      ],
-      "id": "alio-307925",
-      "source": "잡알리오",
-      "org": "(주)강원랜드",
-      "title": "(주)강원랜드 2027년 하이원 글로벌 아카데미 체험형인턴 모집 공고",
-      "hire_type": "청년인턴(체험형)",
-      "status": "모집중",
-      "region": "서울",
-      "headcount": 50,
-      "start": "2026-12-08",
-      "end": "2026-12-22",
-      "url": "https://kangwon.cairos.co.kr/kangwon",
-      "first_seen": "2026-12-09",
-      "focus": false
-    },
-    {
-      "category": [
-        "관심기관"
-      ],
-      "id": "city-www.goyanglib.or.kr/center/menu/130332/bbs/20005/bbsPostDetail.do?postIdx=529108",
-      "source": "고양시 도서관센터",
-      "org": "고양시 도서관센터",
-      "title": "2027년 고양시 일산서구도서관과 기간제근로자 채용 공고",
-      "hire_type": "",
-      "status": "",
-      "region": "경기 고양",
-      "headcount": "",
-      "start": "2026-12-15",
-      "end": "2026-12-22",
-      "url": "https://www.goyanglib.or.kr/center/menu/130332/bbs/20005/bbsPostDetail.do?postIdx=529108",
-      "sticky": true,
-      "first_seen": "2026-12-21",
-      "focus": false
-    },
-    {
-      "category": [
-        "청년인턴"
-      ],
-      "id": "alio-307910",
-      "source": "잡알리오",
-      "org": "한국행정연구원",
-      "title": "2026년 제4차 청년인턴(장애인 제한경쟁) 채용 공고",
-      "hire_type": "청년인턴(체험형)",
-      "status": "모집중",
-      "region": "서울",
-      "headcount": 4,
-      "start": "2026-12-08",
-      "end": "2026-12-22",
-      "url": "https://kipahr.recruiter.co.kr/appsite/company/index",
-      "first_seen": "2026-12-08",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
-      "id": "cleaneye-82643",
-      "source": "클린아이 잡플러스",
-      "org": "화성시문화관광재단",
-      "title": "(재)화성시문화관광재단 노을빛도서관 2027년 제1회 기간제근로자 채용공고",
-      "hire_type": "기간제",
-      "status": "모집중",
-      "region": "경기도",
-      "headcount": "1",
-      "start": "2026-12-11",
-      "end": "2026-12-22",
-      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82643",
-      "first_seen": "2026-12-18",
-      "focus": false
-    },
     {
       "category": [
         "박물관·역사관·문학관",
@@ -691,6 +618,25 @@
       "category": [
         "박물관·역사관·문학관"
       ],
+      "id": "artmore-96221",
+      "source": "아트모아",
+      "org": "대담미술관",
+      "title": "대담미술관 '학예사' 모집 공고",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "전남광주통합특별시 담양군",
+      "headcount": "",
+      "start": "2026-12-22",
+      "end": "2026-12-27",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96221",
+      "sticky": true,
+      "first_seen": "2026-12-23",
+      "focus": false
+    },
+    {
+      "category": [
+        "박물관·역사관·문학관"
+      ],
       "id": "nara-402038",
       "source": "나라일터",
       "org": "문화체육관광부 국립현대미술관 과천관운영부",
@@ -723,6 +669,44 @@
       "note": "",
       "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402474&searchJobsecode=020&menuNo=401&selMenuNo=400",
       "first_seen": "2026-12-21",
+      "focus": false
+    },
+    {
+      "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "artmore-96225",
+      "source": "아트모아",
+      "org": "가회민화박물관",
+      "title": "가회민화박물관 예비학예인력 채용",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "서울특별시 종로구",
+      "headcount": "",
+      "start": "2026-12-22",
+      "end": "2026-12-28",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96225",
+      "sticky": true,
+      "first_seen": "2026-12-23",
+      "focus": false
+    },
+    {
+      "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "artmore-96226",
+      "source": "아트모아",
+      "org": "가회민화박물관",
+      "title": "가회민화박물관 학예인력 채용",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "서울특별시 종로구",
+      "headcount": "",
+      "start": "2026-12-22",
+      "end": "2026-12-28",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96226",
+      "sticky": true,
+      "first_seen": "2026-12-23",
       "focus": false
     },
     {
@@ -1424,6 +1408,25 @@
     },
     {
       "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "nara-402781",
+      "source": "나라일터",
+      "org": "국가유산청 국립고궁박물관 국립조선왕조실록박물관",
+      "title": "2027년 국립고궁박물관 국립조선왕조실록박물관 청원경찰 채용 공고",
+      "hire_type": "국가기관",
+      "status": "",
+      "region": "강원",
+      "headcount": "",
+      "start": "2026-12-28",
+      "end": "2027-01-05",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402781&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-23",
+      "focus": false
+    },
+    {
+      "category": [
         "기록물"
       ],
       "id": "nara-402187",
@@ -1458,6 +1461,24 @@
       "note": "본문: 지방학예연구사 / 지방행정주사(일반임기제)  1명",
       "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402639&searchJobsecode=020&menuNo=401&selMenuNo=400",
       "first_seen": "2026-12-21",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "alio-308272",
+      "source": "잡알리오",
+      "org": "한국토지주택공사",
+      "title": "2027년 한국토지주택공사(LH) 체험형 청년인턴 신규채용 공고",
+      "hire_type": "청년인턴(체험형)",
+      "status": "모집중",
+      "region": "서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주",
+      "headcount": 780,
+      "start": "2026-12-23",
+      "end": "2027-01-06",
+      "url": "https://www.lh.or.kr",
+      "first_seen": "2026-12-23",
       "focus": false
     },
     {
