@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 11:10",
+  "updated_at": "2026-12-23 20:21",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -49,25 +49,6 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96150",
       "sticky": true,
       "first_seen": "2026-12-18",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
-      "id": "artmore-96195",
-      "source": "아트모아",
-      "org": "(주)오픈갤러리",
-      "title": "[오픈갤러리] 학예팀 채용",
-      "hire_type": "정규직",
-      "status": "",
-      "region": "서울 성동구",
-      "headcount": "",
-      "start": "2026-12-21",
-      "end": "2026-12-23",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96195",
-      "sticky": true,
-      "first_seen": "2026-12-21",
       "focus": false
     },
     {
@@ -618,6 +599,25 @@
       "category": [
         "박물관·역사관·문학관"
       ],
+      "id": "artmore-96237",
+      "source": "아트모아",
+      "org": "(주)오픈갤러리",
+      "title": "[오픈갤러리] 학예팀 채용",
+      "hire_type": "정규직",
+      "status": "",
+      "region": "서울 성동구",
+      "headcount": "",
+      "start": "2026-12-23",
+      "end": "2026-12-27",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96237",
+      "sticky": true,
+      "first_seen": "2026-12-23",
+      "focus": false
+    },
+    {
+      "category": [
+        "박물관·역사관·문학관"
+      ],
       "id": "artmore-96221",
       "source": "아트모아",
       "org": "대담미술관",
@@ -675,25 +675,6 @@
       "category": [
         "박물관·역사관·문학관"
       ],
-      "id": "artmore-96225",
-      "source": "아트모아",
-      "org": "가회민화박물관",
-      "title": "가회민화박물관 예비학예인력 채용",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "서울특별시 종로구",
-      "headcount": "",
-      "start": "2026-12-22",
-      "end": "2026-12-28",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96225",
-      "sticky": true,
-      "first_seen": "2026-12-23",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
       "id": "artmore-96226",
       "source": "아트모아",
       "org": "가회민화박물관",
@@ -705,6 +686,25 @@
       "start": "2026-12-22",
       "end": "2026-12-28",
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96226",
+      "sticky": true,
+      "first_seen": "2026-12-23",
+      "focus": false
+    },
+    {
+      "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "artmore-96225",
+      "source": "아트모아",
+      "org": "가회민화박물관",
+      "title": "가회민화박물관 예비학예인력 채용",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "서울특별시 종로구",
+      "headcount": "",
+      "start": "2026-12-22",
+      "end": "2026-12-28",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96225",
       "sticky": true,
       "first_seen": "2026-12-23",
       "focus": false
@@ -943,7 +943,7 @@
       "id": "artmore-96170",
       "source": "아트모아",
       "org": "재단법인 고흥문화재단",
-      "title": "2027년도 (재)고흥문화재단 팀장 채용 재공고",
+      "title": "[~ 1.8.(금)까지 ]2027년도 (재)고흥문화재단 팀장 채용 재공고(공고변경, 연령제한 없음)",
       "hire_type": "계약직",
       "status": "",
       "region": "전남광주통합특별시 고흥군",
@@ -1465,6 +1465,43 @@
     },
     {
       "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "nara-402833",
+      "source": "나라일터",
+      "org": "울산광역시 중구",
+      "title": "(외솔기념관 운영 및 학예연구) 울산광역시 중구 임기제공무원 임용시험 시행계획 공고",
+      "hire_type": "지방자치단체",
+      "status": "",
+      "region": "울산",
+      "headcount": "",
+      "start": "2027-01-04",
+      "end": "2027-01-06",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402833&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-23",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "alio-308341",
+      "source": "잡알리오",
+      "org": "울산항만공사",
+      "title": "2027년 상반기 기간제계약직 채용 공고",
+      "hire_type": "비정규직",
+      "status": "모집중",
+      "region": "울산",
+      "headcount": 6,
+      "start": "2026-12-23",
+      "end": "2027-01-06",
+      "url": "https://www.upa.or.kr/portal/board/post/view.do?bcIdx=668&mid=0405000000&&idx=16934",
+      "first_seen": "2026-12-23",
+      "focus": false
+    },
+    {
+      "category": [
         "청년인턴"
       ],
       "id": "alio-308272",
@@ -1477,7 +1514,7 @@
       "headcount": 780,
       "start": "2026-12-23",
       "end": "2027-01-06",
-      "url": "https://www.lh.or.kr",
+      "url": "https://www.lh.or.kr/board.es?mid=a10602050000&bid=0036&act=view&list_no=735790&tag=&nPage=1",
       "first_seen": "2026-12-23",
       "focus": false
     },
