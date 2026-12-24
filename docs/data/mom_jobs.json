@@ -1,25 +1,11 @@
 {
-  "updated_at": "2026-12-23 20:34",
+  "updated_at": "2026-12-24 11:46",
   "sources": [
     "나라일터",
     "클린아이 잡플러스",
     "시·군청 게시판"
   ],
   "jobs": [
-    {
-      "category": [
-        "관공서 기간제·공무직"
-      ],
-      "id": "nara-402329",
-      "source": "나라일터",
-      "org": "경상북도 농업기술원",
-      "title": "2027년도 경상북도농업기술원 기획교육과 기간제근로자 채용 공고(방송제작·DB업무 보조)",
-      "region": "경북도청",
-      "start": "2026-12-21",
-      "end": "2026-12-23",
-      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402329&searchJobsecode=020&menuNo=401&selMenuNo=400",
-      "first_seen": "2026-12-17"
-    },
     {
       "category": [
         "사회복지"
@@ -107,19 +93,18 @@
     },
     {
       "category": [
-        "사회복지",
         "관공서 기간제·공무직"
       ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66187&isLinkage=Y&mId=0401020100",
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66200&isLinkage=Y&mId=0401020100",
       "source": "안동시청 고시공고",
       "org": "안동시청",
-      "title": "2027년 산불피해 추가지원 전담인력 기간제근로자 채용 공고",
+      "title": "2027년 병입 상생수(相生水) 생산시설 기간제 근로자 채용 공고",
       "region": "안동",
-      "start": "2026-12-23",
+      "start": "2026-12-24",
       "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66187&isLinkage=Y&mId=0401020100",
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66200&isLinkage=Y&mId=0401020100",
       "sticky": true,
-      "first_seen": "2026-12-23"
+      "first_seen": "2026-12-24"
     },
     {
       "category": [
@@ -138,16 +123,17 @@
     },
     {
       "category": [
-        "사회복지"
+        "사회복지",
+        "관공서 기간제·공무직"
       ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66199&isLinkage=Y&mId=0401020100",
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66187&isLinkage=Y&mId=0401020100",
       "source": "안동시청 고시공고",
       "org": "안동시청",
-      "title": "2027년 임하면 산불피해 추가지원 전담인력 채용 공고",
+      "title": "2027년 산불피해 추가지원 전담인력 기간제근로자 채용 공고",
       "region": "안동",
       "start": "2026-12-23",
       "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66199&isLinkage=Y&mId=0401020100",
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66187&isLinkage=Y&mId=0401020100",
       "sticky": true,
       "first_seen": "2026-12-23"
     },
@@ -241,6 +227,21 @@
       "url": "https://www.andong.go.kr/portal/bbs/view.do?bIdx=783507&ptIdx=69&mId=0602020000",
       "sticky": true,
       "first_seen": "2026-12-16"
+    },
+    {
+      "category": [
+        "사회복지"
+      ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66199&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "2027년 임하면 산불피해 추가지원 전담인력 채용 공고",
+      "region": "안동",
+      "start": "2026-12-23",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66199&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-23"
     },
     {
       "category": [
@@ -941,52 +942,6 @@
     },
     {
       "category": [
-        "사회복지",
-        "신중년·시니어"
-      ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65606&isLinkage=Y&mId=0401020100",
-      "source": "안동시청 고시공고",
-      "org": "안동시청",
-      "title": "2027년 노인일자리 및 사회활동 지원사업 참여자 모집 공고",
-      "region": "안동",
-      "start": "2026-11-23",
-      "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65606&isLinkage=Y&mId=0401020100",
-      "sticky": true,
-      "first_seen": "2026-11-23"
-    },
-    {
-      "category": [
-        "사회복지"
-      ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65608&isLinkage=Y&mId=0401020100",
-      "source": "안동시청 고시공고",
-      "org": "안동시청",
-      "title": "2027년 안동시노인종합복지관 실버교양 프로그램 강사 재모집",
-      "region": "안동",
-      "start": "2026-11-23",
-      "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65608&isLinkage=Y&mId=0401020100",
-      "sticky": true,
-      "first_seen": "2026-11-24"
-    },
-    {
-      "category": [
-        "사회복지"
-      ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65594&isLinkage=Y&mId=0401020100",
-      "source": "안동시청 고시공고",
-      "org": "안동시청",
-      "title": "2027년 안동시노인종합복지관 상반기 실버교양프로그램 수강생 모집 안내",
-      "region": "안동",
-      "start": "2026-11-23",
-      "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=65594&isLinkage=Y&mId=0401020100",
-      "sticky": true,
-      "first_seen": "2026-11-23"
-    },
-    {
-      "category": [
         "관공서 기간제·공무직"
       ],
       "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32402&dn=",
@@ -1034,32 +989,16 @@
       "category": [
         "관공서 기간제·공무직"
       ],
-      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32363&dn=",
+      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32363&p=2&dn=",
       "source": "예천군청 채용공고",
       "org": "예천군청",
       "title": "2027년 예천군 클린예천 보물마차 운영인력(기간제근로자) 채용 공고",
       "region": "예천",
       "start": "2026-12-21",
       "end": null,
-      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32363&dn=",
+      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32363&p=2&dn=",
       "sticky": true,
-      "first_seen": "2026-12-21"
-    },
-    {
-      "category": [
-        "사회복지",
-        "관공서 기간제·공무직"
-      ],
-      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32379&p=2&dn=",
-      "source": "예천군청 채용공고",
-      "org": "예천군청",
-      "title": "호명읍 청사 및 늘품복지센터 환경정비 기간제근로자 채용 변경공고",
-      "region": "예천",
-      "start": "2026-12-21",
-      "end": null,
-      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32379&p=2&dn=",
-      "sticky": true,
-      "first_seen": "2026-12-23"
+      "first_seen": "2026-12-24"
     },
     {
       "category": [
@@ -1156,51 +1095,6 @@
       "category": [
         "관공서 기간제·공무직"
       ],
-      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32349&p=2&dn=",
-      "source": "예천군청 채용공고",
-      "org": "예천군청",
-      "title": "2027년 용문면 환경분야 기간제근로자 채용 공고",
-      "region": "예천",
-      "start": "2026-12-16",
-      "end": null,
-      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32349&p=2&dn=",
-      "sticky": true,
-      "first_seen": "2026-12-21"
-    },
-    {
-      "category": [
-        "관공서 기간제·공무직"
-      ],
-      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32347&p=2&dn=",
-      "source": "예천군청 채용공고",
-      "org": "예천군청",
-      "title": "2027년도 용문면 하늘자락공원 화장실 관리 기간제근로자 채용 공고",
-      "region": "예천",
-      "start": "2026-12-16",
-      "end": null,
-      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32347&p=2&dn=",
-      "sticky": true,
-      "first_seen": "2026-12-21"
-    },
-    {
-      "category": [
-        "관공서 기간제·공무직"
-      ],
-      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32340&p=3&dn=",
-      "source": "예천군청 채용공고",
-      "org": "예천군청",
-      "title": "2027년 이불빨래방 기간제근로자 채용 공고",
-      "region": "예천",
-      "start": "2026-12-16",
-      "end": null,
-      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32340&p=3&dn=",
-      "sticky": true,
-      "first_seen": "2026-12-23"
-    },
-    {
-      "category": [
-        "관공서 기간제·공무직"
-      ],
       "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32332&p=3&dn=",
       "source": "예천군청 채용공고",
       "org": "예천군청",
@@ -1211,36 +1105,6 @@
       "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32332&p=3&dn=",
       "sticky": true,
       "first_seen": "2026-12-23"
-    },
-    {
-      "category": [
-        "관공서 기간제·공무직"
-      ],
-      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32326&p=3&dn=",
-      "source": "예천군청 채용공고",
-      "org": "예천군청",
-      "title": "2027년 지보면 이불빨래방 기간제근로자 채용 공고",
-      "region": "예천",
-      "start": "2026-12-15",
-      "end": null,
-      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32326&p=3&dn=",
-      "sticky": true,
-      "first_seen": "2026-12-22"
-    },
-    {
-      "category": [
-        "관공서 기간제·공무직"
-      ],
-      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32325&p=3&dn=",
-      "source": "예천군청 채용공고",
-      "org": "예천군청",
-      "title": "2027년 지보면 청사 및 주변 환경정비 기간제근로자 채용 공고",
-      "region": "예천",
-      "start": "2026-12-15",
-      "end": null,
-      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32325&p=3&dn=",
-      "sticky": true,
-      "first_seen": "2026-12-22"
     },
     {
       "category": [
@@ -1376,6 +1240,97 @@
       "url": "https://www.ycg.kr/open.content/ko/participate/recruit/?i=191149&p=3",
       "sticky": true,
       "first_seen": "2026-12-21"
+    },
+    {
+      "category": [
+        "사회복지",
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32379&p=2&dn=",
+      "source": "예천군청 채용공고",
+      "org": "예천군청",
+      "title": "호명읍 청사 및 늘품복지센터 환경정비 기간제근로자 채용 변경공고",
+      "region": "예천",
+      "start": "2026-12-21",
+      "end": null,
+      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32379&p=2&dn=",
+      "sticky": true,
+      "first_seen": "2026-12-23"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32349&p=2&dn=",
+      "source": "예천군청 채용공고",
+      "org": "예천군청",
+      "title": "2027년 용문면 환경분야 기간제근로자 채용 공고",
+      "region": "예천",
+      "start": "2026-12-16",
+      "end": null,
+      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32349&p=2&dn=",
+      "sticky": true,
+      "first_seen": "2026-12-21"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32347&p=2&dn=",
+      "source": "예천군청 채용공고",
+      "org": "예천군청",
+      "title": "2027년도 용문면 하늘자락공원 화장실 관리 기간제근로자 채용 공고",
+      "region": "예천",
+      "start": "2026-12-16",
+      "end": null,
+      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32347&p=2&dn=",
+      "sticky": true,
+      "first_seen": "2026-12-21"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32340&p=3&dn=",
+      "source": "예천군청 채용공고",
+      "org": "예천군청",
+      "title": "2027년 이불빨래방 기간제근로자 채용 공고",
+      "region": "예천",
+      "start": "2026-12-16",
+      "end": null,
+      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32340&p=3&dn=",
+      "sticky": true,
+      "first_seen": "2026-12-23"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32326&p=3&dn=",
+      "source": "예천군청 채용공고",
+      "org": "예천군청",
+      "title": "2027년 지보면 이불빨래방 기간제근로자 채용 공고",
+      "region": "예천",
+      "start": "2026-12-15",
+      "end": null,
+      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32326&p=3&dn=",
+      "sticky": true,
+      "first_seen": "2026-12-22"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32325&p=3&dn=",
+      "source": "예천군청 채용공고",
+      "org": "예천군청",
+      "title": "2027년 지보면 청사 및 주변 환경정비 기간제근로자 채용 공고",
+      "region": "예천",
+      "start": "2026-12-15",
+      "end": null,
+      "url": "https://www.ycg.kr/open.content/ko/administrative/news/recruitment/?id=32325&p=3&dn=",
+      "sticky": true,
+      "first_seen": "2026-12-22"
     },
     {
       "category": [
