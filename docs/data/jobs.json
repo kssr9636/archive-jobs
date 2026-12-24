@@ -1,14 +1,8 @@
 {
-  "updated_at": "2026-12-24 11:27",
+  "updated_at": "2026-12-24 20:20",
   "sources": [
-    "클린아이 잡플러스",
-    "잡알리오",
-    "나라일터",
     "시·구청 홈페이지",
-    "아트모아",
-    "외교부 국제기구 인턴",
-    "한국관광공사",
-    "한국기록전문가협회"
+    "아트모아"
   ],
   "jobs": [
     {
@@ -349,6 +343,25 @@
     },
     {
       "category": [
+        "청년인턴"
+      ],
+      "id": "artmore-96075",
+      "source": "아트모아",
+      "org": "주식회사 우손갤러리",
+      "title": "[우손갤러리 서울점 인턴 모집]",
+      "hire_type": "인턴",
+      "status": "",
+      "region": "서울 성북구",
+      "headcount": "",
+      "start": "2026-12-12",
+      "end": "2026-12-26",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96075",
+      "sticky": true,
+      "first_seen": "2026-12-12",
+      "focus": false
+    },
+    {
+      "category": [
         "사서·도서관"
       ],
       "id": "nara-402513",
@@ -484,25 +497,6 @@
       "category": [
         "박물관·역사관·문학관"
       ],
-      "id": "artmore-96225",
-      "source": "아트모아",
-      "org": "가회민화박물관",
-      "title": "가회민화박물관 예비학예인력 채용",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "서울특별시 종로구",
-      "headcount": "",
-      "start": "2026-12-22",
-      "end": "2026-12-28",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96225",
-      "sticky": true,
-      "first_seen": "2026-12-23",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
       "id": "artmore-96226",
       "source": "아트모아",
       "org": "가회민화박물관",
@@ -514,6 +508,25 @@
       "start": "2026-12-22",
       "end": "2026-12-28",
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96226",
+      "sticky": true,
+      "first_seen": "2026-12-23",
+      "focus": false
+    },
+    {
+      "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "artmore-96225",
+      "source": "아트모아",
+      "org": "가회민화박물관",
+      "title": "가회민화박물관 예비학예인력 채용",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "서울특별시 종로구",
+      "headcount": "",
+      "start": "2026-12-22",
+      "end": "2026-12-28",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96225",
       "sticky": true,
       "first_seen": "2026-12-23",
       "focus": false
@@ -1403,6 +1416,25 @@
     },
     {
       "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "artmore-96260",
+      "source": "아트모아",
+      "org": "한성백제박물관(서울백제어린이박물관)",
+      "title": "한성백제박물관｢박물관 학예전문직 연수과정」참여자 모집 공고",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "서울 송파구",
+      "headcount": "",
+      "start": "2026-12-24",
+      "end": "2027-01-08",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96260",
+      "sticky": true,
+      "first_seen": "2026-12-24",
+      "focus": false
+    },
+    {
+      "category": [
         "청년인턴"
       ],
       "id": "alio-308247",
@@ -1499,6 +1531,25 @@
       "category": [
         "박물관·역사관·문학관"
       ],
+      "id": "city-www.seoul.go.kr/news/news_employ.do?bbsNo=166&nttNo=472891",
+      "source": "서울시 채용",
+      "org": "서울시 채용",
+      "title": "2027 서울 매력일자리「박물관 학예전문직 연수과정」참여자 모집 공고",
+      "hire_type": "",
+      "status": "",
+      "region": "서울",
+      "headcount": "",
+      "start": "2026-12-24",
+      "end": "2027-03-04",
+      "url": "https://www.seoul.go.kr/news/news_employ.do?bbsNo=166&nttNo=472891",
+      "sticky": true,
+      "first_seen": "2026-12-24",
+      "focus": false
+    },
+    {
+      "category": [
+        "박물관·역사관·문학관"
+      ],
       "id": "artmore-96248",
       "source": "아트모아",
       "org": "리각미술관",
@@ -1569,25 +1620,6 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96202",
       "sticky": true,
       "first_seen": "2026-12-22",
-      "focus": false
-    },
-    {
-      "category": [
-        "청년인턴"
-      ],
-      "id": "artmore-96075",
-      "source": "아트모아",
-      "org": "주식회사 우손갤러리",
-      "title": "[우손갤러리 서울점 인턴 모집]",
-      "hire_type": "인턴",
-      "status": "",
-      "region": "서울 성북구",
-      "headcount": "",
-      "start": "2026-12-12",
-      "end": null,
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96075",
-      "sticky": true,
-      "first_seen": "2026-12-12",
       "focus": false
     }
   ]
