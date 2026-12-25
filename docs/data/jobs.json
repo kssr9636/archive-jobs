@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 11:27",
+  "updated_at": "2026-12-25 20:26",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -206,25 +206,6 @@
       "category": [
         "박물관·역사관·문학관"
       ],
-      "id": "artmore-96225",
-      "source": "아트모아",
-      "org": "가회민화박물관",
-      "title": "가회민화박물관 예비학예인력 채용",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "서울특별시 종로구",
-      "headcount": "",
-      "start": "2026-12-22",
-      "end": "2026-12-28",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96225",
-      "sticky": true,
-      "first_seen": "2026-12-23",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
       "id": "artmore-96226",
       "source": "아트모아",
       "org": "가회민화박물관",
@@ -236,6 +217,25 @@
       "start": "2026-12-22",
       "end": "2026-12-28",
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96226",
+      "sticky": true,
+      "first_seen": "2026-12-23",
+      "focus": false
+    },
+    {
+      "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "artmore-96225",
+      "source": "아트모아",
+      "org": "가회민화박물관",
+      "title": "가회민화박물관 예비학예인력 채용",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "서울특별시 종로구",
+      "headcount": "",
+      "start": "2026-12-22",
+      "end": "2026-12-28",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96225",
       "sticky": true,
       "first_seen": "2026-12-23",
       "focus": false
