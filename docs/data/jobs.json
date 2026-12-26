@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 12:39",
+  "updated_at": "2026-12-26 13:06",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -1162,26 +1162,6 @@
       "focus": false
     },
     {
-      "id": "manual-seocho-2027-records",
-      "source": "직접 추가",
-      "org": "서울특별시 서초구",
-      "title": "서초구 일반임기제공무원(기록물관리) 채용계획 공고 (8급상당, 1명)",
-      "category": [
-        "기록물"
-      ],
-      "hire_type": "일반임기제 8급상당 (2년, 연장 가능)",
-      "region": "서울 서초구 (오케이민원센터)",
-      "start": "2026-12-24",
-      "end": "2027-01-07",
-      "note": "기록물관리전문요원 자격만 필수(경력 요건 없음) · 영어 없음 · 접수 1/4~1/7 09~18시 서초구청 1층 방문접수(수입증지 5천원, 인성검사) · 서류발표 1/11 · 면접 1/18 · 합격 1/20 · 문의 02-2155-6298",
-      "url": "https://www.seocho.go.kr/",
-      "status": "",
-      "headcount": "",
-      "sticky": true,
-      "first_seen": "2026-12-26",
-      "focus": false
-    },
-    {
       "category": [
         "기록물"
       ],
@@ -1462,25 +1442,6 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96248",
       "sticky": true,
       "first_seen": "2026-12-24",
-      "focus": false
-    },
-    {
-      "category": [
-        "청년인턴"
-      ],
-      "id": "city-www.mju.ac.kr/bbs/mjukr/141/238059/artclView.do",
-      "source": "명지대 채용",
-      "org": "명지대 채용",
-      "title": "[대학원교학팀] 인문캠퍼스 인턴사무원 채용 공고",
-      "hire_type": "",
-      "status": "",
-      "region": "서울 서대문구·경기 용인",
-      "headcount": "",
-      "start": "2026-12-15",
-      "end": null,
-      "url": "https://www.mju.ac.kr/bbs/mjukr/141/238059/artclView.do",
-      "sticky": true,
-      "first_seen": "2026-12-26",
       "focus": false
     },
     {
