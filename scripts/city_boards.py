@@ -19,6 +19,12 @@ PAGES = 3  # 게시판마다 몇 쪽까지 볼지
 # 공고번호 칸("서울특별시 ○○구 공고 제2026-123호")은 제목이 아니므로 건너뜁니다.
 GOSI_NO = r"공고\s*제\s*\d{4}\s*-\s*\d+\s*호$"
 
+# 서울 자치구 새올 전자민원(eminwon) 고시공고 시스템의 채용공고 목록·상세 주소
+EMINWON_LIST = ("jndinm=OfrNotAncmtEJB&context=NTIS&method=selectListOfrNotAncmt&methodnm=selectListOfrNotAncmtHomepage"
+                "&not_ancmt_se_code=05&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&initValue=Y&countYn=Y&list_gubun=A")
+EMINWON_VIEW = ("jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst"
+                "&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=05")
+
 # name, region, 목록 주소, (onclick/javascript 안의 번호 → 상세 주소) 규칙
 BOARDS = [
     {
@@ -114,6 +120,20 @@ BOARDS = [
     {
         "name": "중구청", "region": "서울 중구",
         "list": "https://www.junggu.seoul.kr/content.do?cmsid=15450&page={page}",
+    },
+    {
+        "name": "서초구청", "region": "서울 서초구",  # 새올 전자민원 채용공고(not_ancmt_se_code=05)
+        "list": "https://eminwon.seocho.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?" + EMINWON_LIST + "&cpage={page}",
+        "id_re": r"searchDetail\('(\d+)'\)",
+        "view": "https://eminwon.seocho.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?" + EMINWON_VIEW + "&not_ancmt_mgt_no={id}",
+        "skip_title": GOSI_NO,
+    },
+    {
+        "name": "동작구청", "region": "서울 동작구",  # 새올 전자민원 채용공고(not_ancmt_se_code=05)
+        "list": "https://dongjak.eminwon.seoul.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?" + EMINWON_LIST + "&cpage={page}",
+        "id_re": r"searchDetail\('(\d+)'\)",
+        "view": "https://dongjak.eminwon.seoul.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?" + EMINWON_VIEW + "&not_ancmt_mgt_no={id}",
+        "skip_title": GOSI_NO,
     },
     {
         "name": "국가기록원", "region": "",  # 국가기록원·대통령기록관·유네스코 국제기록유산센터 채용 게시판
