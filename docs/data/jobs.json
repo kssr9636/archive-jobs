@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 11:53",
+  "updated_at": "2026-12-26 12:11",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -238,6 +238,25 @@
       "url": "https://www.dongguk.edu/article/EMPLHIRE/detail/26767307",
       "sticky": true,
       "first_seen": "2026-12-16",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "city-www.ddm.go.kr/www/selectBbsNttView.do?key=208&bbsNo=42&nttNo=198301&searchCtgry=&searchCnd=all&searchKrwd=&integrDeptCode=&pageIndex=1",
+      "source": "동대문구청",
+      "org": "동대문구청",
+      "title": "동대문구정보화도서관 기간제근로자(개관연장직원) 채용 공고",
+      "hire_type": "",
+      "status": "",
+      "region": "서울 동대문구",
+      "headcount": "",
+      "start": "2026-12-21",
+      "end": "2026-12-28",
+      "url": "https://www.ddm.go.kr/www/selectBbsNttView.do?key=208&bbsNo=42&nttNo=198301&searchCtgry=&searchCnd=all&searchKrwd=&integrDeptCode=&pageIndex=1",
+      "sticky": true,
+      "first_seen": "2026-12-26",
       "focus": false
     },
     {
@@ -824,6 +843,25 @@
     },
     {
       "category": [
+        "사서·도서관"
+      ],
+      "id": "city-www.songpa.go.kr/www/selectBbsNttView.do?bbsNo=94&nttNo=19281265&&pageUnit=10&key=5140&nttShowPd=100&pageIndex=1",
+      "source": "송파구청",
+      "org": "송파구청",
+      "title": "송파구육아종합지원센터 장난감도서관 운영요원 채용 공고",
+      "hire_type": "",
+      "status": "",
+      "region": "서울 송파구",
+      "headcount": "",
+      "start": "2026-12-23",
+      "end": "2027-01-03",
+      "url": "https://www.songpa.go.kr/www/selectBbsNttView.do?bbsNo=94&nttNo=19281265&&pageUnit=10&key=5140&nttShowPd=100&pageIndex=1",
+      "sticky": true,
+      "first_seen": "2026-12-26",
+      "focus": false
+    },
+    {
+      "category": [
         "박물관·역사관·문학관",
         "문화재단"
       ],
@@ -1333,6 +1371,25 @@
     },
     {
       "category": [
+        "사서·도서관"
+      ],
+      "id": "city-www.junggu.seoul.kr/content.do?cmsid=15450&mode=view&cid=1499188999",
+      "source": "중구청",
+      "org": "중구청",
+      "title": "(단기간) 2027년 중구 작은도서관 기간제근로자 채용 공고",
+      "hire_type": "",
+      "status": "",
+      "region": "서울 중구",
+      "headcount": "",
+      "start": "2026-12-23",
+      "end": "2027-01-29",
+      "url": "https://www.junggu.seoul.kr/content.do?cmsid=15450&mode=view&cid=1499188999",
+      "sticky": true,
+      "first_seen": "2026-12-26",
+      "focus": false
+    },
+    {
+      "category": [
         "청년인턴"
       ],
       "id": "artmore-96186",
@@ -1390,6 +1447,25 @@
     },
     {
       "category": [
+        "청년인턴"
+      ],
+      "id": "city-www.mju.ac.kr/bbs/mjukr/141/238059/artclView.do",
+      "source": "명지대 채용",
+      "org": "명지대 채용",
+      "title": "[대학원교학팀] 인문캠퍼스 인턴사무원 채용 공고",
+      "hire_type": "",
+      "status": "",
+      "region": "서울 서대문구·경기 용인",
+      "headcount": "",
+      "start": "2026-12-15",
+      "end": null,
+      "url": "https://www.mju.ac.kr/bbs/mjukr/141/238059/artclView.do",
+      "sticky": true,
+      "first_seen": "2026-12-26",
+      "focus": false
+    },
+    {
+      "category": [
         "박물관·역사관·문학관"
       ],
       "id": "artmore-96141",
@@ -1441,6 +1517,44 @@
       "start": "2026-12-26",
       "end": null,
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96268",
+      "sticky": true,
+      "first_seen": "2026-12-26",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "city-www.junggu.seoul.kr/content.do?cmsid=15450&mode=view&cid=1499826863",
+      "source": "중구청",
+      "org": "중구청",
+      "title": "(일반) 2027년 중구 작은도서관 기간제근로자 채용 공고",
+      "hire_type": "",
+      "status": "",
+      "region": "서울 중구",
+      "headcount": "",
+      "start": "2026-12-24",
+      "end": null,
+      "url": "https://www.junggu.seoul.kr/content.do?cmsid=15450&mode=view&cid=1499826863",
+      "sticky": true,
+      "first_seen": "2026-12-26",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "city-www.junggu.seoul.kr/content.do?cmsid=15450&mode=view&cid=1498306290",
+      "source": "중구청",
+      "org": "중구청",
+      "title": "어울림도서관 개관시간연장 지원사업 근로자 채용 공고",
+      "hire_type": "",
+      "status": "",
+      "region": "서울 중구",
+      "headcount": "",
+      "start": "2026-12-18",
+      "end": null,
+      "url": "https://www.junggu.seoul.kr/content.do?cmsid=15450&mode=view&cid=1498306290",
       "sticky": true,
       "first_seen": "2026-12-26",
       "focus": false
