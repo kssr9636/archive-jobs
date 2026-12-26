@@ -100,6 +100,12 @@
       <option value="2">최근 3일 새 공고</option>
       <option value="6">최근 7일 새 공고 (날짜별)</option>
     </select>
+    <select id="due" aria-label="마감 임박">
+      <option value="">마감일 전체</option>
+      <option value="0">오늘 마감</option>
+      <option value="3">마감 3일 이내</option>
+      <option value="7">마감 7일 이내</option>
+    </select>
     <select id="type" aria-label="고용형태"><option value="">고용형태 전체</option></select>
     <select id="region" aria-label="지역"><option value="">지역 전체</option></select>
   </div>
@@ -138,6 +144,7 @@ function render() {
   const cat = $("cat").value;
   const type = $("type").value, region = $("region").value;
   const freshDays = $("fresh").value;
+  const due = $("due").value;
   const since = freshDays === "" ? "" : new Date(todayKST() - Number(freshDays) * 86400000).toISOString().slice(0, 10);
   const today = todayKST().toISOString().slice(0, 10);
   const weekAgo = new Date(todayKST() - 6 * 86400000).toISOString().slice(0, 10);
@@ -150,6 +157,7 @@ function render() {
     .filter(j => !type || (j.hire_type || "").includes(type))
     .filter(j => !region || (j.region || "").includes(region))
     .filter(j => !since || (j.first_seen || "") >= since)
+    .filter(j => due === "" || (j.left !== null && j.left <= Number(due)))
     .sort((a, b) => since && a.first_seen !== b.first_seen
       ? (a.first_seen < b.first_seen ? 1 : -1)
       : (a.left ?? 9999) - (b.left ?? 9999));
@@ -221,7 +229,7 @@ fetch("data/jobs.json?t=" + Date.now())
   })
   .catch(() => { $("updated").textContent = "공고 목록을 불러오지 못했습니다. 잠시 후 다시 열어 주세요."; });
 
-["q", "cat", "fresh", "type", "region"].forEach(id => $(id).addEventListener("input", render));
+["q", "cat", "fresh", "due", "type", "region"].forEach(id => $(id).addEventListener("input", render));
 </script>
 </body>
 </html>
