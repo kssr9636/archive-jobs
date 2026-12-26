@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 13:38",
+  "updated_at": "2026-12-26 20:25",
   "sources": [
     "나라일터",
     "클린아이 잡플러스",
@@ -137,53 +137,6 @@
     },
     {
       "category": [
-        "사회복지"
-      ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66199&isLinkage=Y&mId=0401020100",
-      "source": "안동시청 고시공고",
-      "org": "안동시청",
-      "title": "2027년 임하면 산불피해 추가지원 전담인력 채용 공고",
-      "region": "안동",
-      "start": "2026-12-23",
-      "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66199&isLinkage=Y&mId=0401020100",
-      "sticky": true,
-      "first_seen": "2026-12-23"
-    },
-    {
-      "category": [
-        "사회복지",
-        "관공서 기간제·공무직"
-      ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66185&isLinkage=Y&mId=0401020100",
-      "source": "안동시청 고시공고",
-      "org": "안동시청",
-      "title": "2027년 평화동행정복지센터 청사 및 관내 환경정비 기간제근로자 채용 공고",
-      "region": "안동",
-      "start": "2026-12-23",
-      "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66185&isLinkage=Y&mId=0401020100",
-      "sticky": true,
-      "first_seen": "2026-12-23"
-    },
-    {
-      "category": [
-        "사회복지",
-        "관공서 기간제·공무직"
-      ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66187&isLinkage=Y&mId=0401020100",
-      "source": "안동시청 고시공고",
-      "org": "안동시청",
-      "title": "2027년 산불피해 추가지원 전담인력 기간제근로자 채용 공고",
-      "region": "안동",
-      "start": "2026-12-23",
-      "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66187&isLinkage=Y&mId=0401020100",
-      "sticky": true,
-      "first_seen": "2026-12-23"
-    },
-    {
-      "category": [
         "관공서 기간제·공무직"
       ],
       "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66181&isLinkage=Y&mId=0401020100",
@@ -256,6 +209,53 @@
       "url": "https://www.andong.go.kr/portal/bbs/view.do?bIdx=783524&ptIdx=69&mId=0602020000",
       "sticky": true,
       "first_seen": "2026-12-16"
+    },
+    {
+      "category": [
+        "사회복지"
+      ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66199&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "2027년 임하면 산불피해 추가지원 전담인력 채용 공고",
+      "region": "안동",
+      "start": "2026-12-23",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66199&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-23"
+    },
+    {
+      "category": [
+        "사회복지",
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66185&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "2027년 평화동행정복지센터 청사 및 관내 환경정비 기간제근로자 채용 공고",
+      "region": "안동",
+      "start": "2026-12-23",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66185&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-23"
+    },
+    {
+      "category": [
+        "사회복지",
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66187&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "2027년 산불피해 추가지원 전담인력 기간제근로자 채용 공고",
+      "region": "안동",
+      "start": "2026-12-23",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66187&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-23"
     },
     {
       "category": [
