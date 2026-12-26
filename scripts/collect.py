@@ -405,6 +405,32 @@ def fetch_nara(key: str) -> list[dict]:
 CITY_KEEP_DAYS = 14  # 본문에서도 마감일을 못 찾은 공고는 게시일로부터 며칠 동안 보여줄지
 
 
+# 제목에 직무가 안 적힌 공무원 채용 공고는 본문을 열어 기록물·사서·학예 직무가 있는지 봅니다.
+BODY_CHECK = re.compile(r"임기제|경력경쟁|채용\s*시험|임용\s*시험|채용\s*계획")
+
+
+def body_categories(url: str) -> list[str]:
+    import city_boards
+    import requests
+    try:
+        resp = requests.get(url, headers=city_boards.UA, timeout=15)
+        try:
+            page = resp.content.decode("utf-8")
+        except UnicodeDecodeError:
+            page = resp.content.decode("cp949", "ignore")
+    except Exception:  # noqa: BLE001
+        return []
+    text = city_boards._text(re.sub(r"<(script|style)\b.*?</\1>", " ", page, flags=re.S | re.I))
+    cats = []
+    if re.search(r"기록물\s*관리|기록연구|기록관리", text):
+        cats.append("기록물")
+    if LIBRARIAN_RE.search(text):
+        cats.append("사서·도서관")
+    if re.search(r"학예", text):
+        cats.append("박물관·역사관·문학관")
+    return cats
+
+
 def fetch_city(key: str) -> list[dict]:
     import city_boards
 
@@ -424,6 +450,8 @@ def fetch_city(key: str) -> list[dict]:
                 cats = board.get("cats", ["관심기관"]) if any(w in r["title"] for w in board["watch"]) else []
             else:
                 cats = watched(r["title"]) + is_archive_job(r["title"]) + intern(r["title"])
+                if not cats and BODY_CHECK.search(r["title"]) and not any(w in r["title"] for w in NOT_POSTING):
+                    cats = body_categories(r["url"])  # '임기제공무원 채용 공고'처럼 제목에 직무가 없으면 본문 확인
             if cats:
                 hits.append((r, cats))
         print(f"  {board['name']}: {len(rows)}건 중 {len(hits)}건")

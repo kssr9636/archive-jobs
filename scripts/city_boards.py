@@ -16,6 +16,9 @@ import requests
 UA = {"User-Agent": "Mozilla/5.0 (archive-jobs; personal job search)"}
 PAGES = 3  # 게시판마다 몇 쪽까지 볼지
 
+# 공고번호 칸("서울특별시 ○○구 공고 제2026-123호")은 제목이 아니므로 건너뜁니다.
+GOSI_NO = r"공고\s*제\s*\d{4}\s*-\s*\d+\s*호$"
+
 # name, region, 목록 주소, (onclick/javascript 안의 번호 → 상세 주소) 규칙
 BOARDS = [
     {
@@ -55,6 +58,62 @@ BOARDS = [
         "list": "https://www.sdm.go.kr/news/notice/notice.do?cp={page}",
         "id_re": r"goView\('(\d+)'\)",
         "view": "https://www.sdm.go.kr/news/notice/notice.do?mode=view&sdmBoardSeq={id}",
+    },
+    {
+        "name": "광진구청", "region": "서울 광진구", "mode": "anchors", "url_re": r"B0000004/view\.do",
+        "list": "https://www.gwangjin.go.kr/portal/bbs/B0000004/list.do?menuNo=200193&pageIndex={page}",
+    },
+    {
+        "name": "중랑구청", "region": "서울 중랑구",
+        "list": "https://www.jungnang.go.kr/portal/bbs/list/B0000118.do?menuNo=200476&pageIndex={page}",
+    },
+    {
+        "name": "도봉구청", "region": "서울 도봉구",
+        "list": "https://www.dobong.go.kr/Contents.asp?code=10008777&page={page}",
+    },
+    {
+        "name": "노원구청", "region": "서울 노원구",
+        "list": "https://www.nowon.kr/www/user/bbs/BD_selectBbsList.do?q_bbsCode=1003&q_estnColumn7=Y&q_currPage={page}",
+        "id_re": r"opView\('(\d+)'\)",
+        "view": "https://www.nowon.kr/www/user/bbs/BD_selectBbs.do?q_bbsCode=1003&q_estnColumn7=Y&q_bbscttSn={id}",
+    },
+    {
+        "name": "양천구청", "region": "서울 양천구",
+        "list": "https://www.yangcheon.go.kr/site/yangcheon/ex/seol/seolCollectRecruitList.do?pageIndex={page}",
+        "id_re": r"doSeolContentDeailView\('(\d+)'\)",
+        "view": "https://www.yangcheon.go.kr/site/yangcheon/ex/seol/seolContentRecruitDeailView.do?not_ancmt_mgt_no={id}",
+        "skip_title": GOSI_NO,
+    },
+    {
+        "name": "관악구청", "region": "서울 관악구",
+        "list": "https://www.gwanak.go.kr/site/gwanak/ex/bbsNew/List.do?typeCode=4&pageIndex={page}",
+        "id_re": r"doBbsFView\('(\d+)'\)",
+        "view": "https://www.gwanak.go.kr/site/gwanak/ex/bbsNew/View.do?typeCode=4&not_ancmt_mgt_no={id}",
+    },
+    {
+        "name": "동대문구청", "region": "서울 동대문구",
+        "list": "https://www.ddm.go.kr/www/selectBbsNttList.do?bbsNo=42&key=208&pageIndex={page}",
+    },
+    {
+        "name": "성북구청", "region": "서울 성북구",
+        "list": "https://www.sb.go.kr/www/selectEminwonList.do?key=5930&searchCnd=employment&pageIndex={page}",
+    },
+    {
+        "name": "강남구청", "region": "서울 강남구",
+        "list": "https://www.gangnam.go.kr/notice/list.do?gubunfield=05&mid=ID05_040202&pgno={page}",
+    },
+    {
+        "name": "송파구청", "region": "서울 송파구",
+        "list": "https://www.songpa.go.kr/www/selectBbsNttList.do?bbsNo=94&key=5140&pageIndex={page}",
+    },
+    {
+        "name": "강동구청", "region": "서울 강동구",
+        "list": "https://www.gangdong.go.kr/web/newportal/notice/02?cp={page}",
+        "skip_title": GOSI_NO,
+    },
+    {
+        "name": "중구청", "region": "서울 중구",
+        "list": "https://www.junggu.seoul.kr/content.do?cmsid=15450&page={page}",
     },
     {
         "name": "국가기록원", "region": "",  # 국가기록원·대통령기록관·유네스코 국제기록유산센터 채용 게시판
@@ -208,7 +267,9 @@ def parse_list(page_html: str, board: dict, base_url: str) -> list[dict]:
         return parse_anchors(page_html, board, base_url)
     rows = []
     for row in re.findall(r"<tr\b.*?</tr>", page_html, re.S | re.I):
-        m = re.search(r"<a\b([^>]*)>(.*?)</a>", row, re.S | re.I)
+        # 'skip_title'에 맞는 링크(예: '공고 제2026-123호' 같은 공고번호 칸)는 건너뛰고 제목 링크를 씁니다.
+        m = next((a for a in re.finditer(r"<a\b([^>]*)>(.*?)</a>", row, re.S | re.I)
+                  if not (board.get("skip_title") and re.search(board["skip_title"], _text(a.group(2))))), None)
         if not m:
             continue
         attrs, title = m.group(1), _text(m.group(2))
