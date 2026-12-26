@@ -781,6 +781,8 @@ def main() -> None:
     keep_from = (now - timedelta(days=CITY_KEEP_DAYS)).strftime("%Y-%m-%d")
     found_ids = {j["id"] for j in found}
     for j in old.values():
+        if j.get("source") == "직접 추가":
+            continue  # 직접 추가 목록에서 지운 공고는 다시 살리지 않습니다
         if j.get("sticky") and j["id"] not in found_ids and (j.get("end") or (j.get("start") or "") >= keep_from):
             found.append(j)
 
