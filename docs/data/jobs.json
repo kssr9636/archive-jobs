@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 11:14",
+  "updated_at": "2026-12-26 11:53",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -1124,6 +1124,26 @@
       "focus": false
     },
     {
+      "id": "manual-seocho-2027-records",
+      "source": "직접 추가",
+      "org": "서울특별시 서초구",
+      "title": "서초구 일반임기제공무원(기록물관리) 채용계획 공고 (8급상당, 1명)",
+      "category": [
+        "기록물"
+      ],
+      "hire_type": "일반임기제 8급상당 (2년, 연장 가능)",
+      "region": "서울 서초구 (오케이민원센터)",
+      "start": "2026-12-24",
+      "end": "2027-01-07",
+      "note": "기록물관리전문요원 자격만 필수(경력 요건 없음) · 영어 없음 · 접수 1/4~1/7 09~18시 서초구청 1층 방문접수(수입증지 5천원, 인성검사) · 서류발표 1/11 · 면접 1/18 · 합격 1/20 · 문의 02-2155-6298",
+      "url": "https://www.seocho.go.kr/",
+      "status": "",
+      "headcount": "",
+      "sticky": true,
+      "first_seen": "2026-12-26",
+      "focus": false
+    },
+    {
       "category": [
         "박물관·역사관·문학관"
       ],
@@ -1159,6 +1179,26 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96153",
       "sticky": true,
       "first_seen": "2026-12-18",
+      "focus": false
+    },
+    {
+      "id": "manual-cheonan-2026-11-records",
+      "source": "직접 추가",
+      "org": "충청남도 천안시",
+      "title": "2026년 제11회 천안시 지방임기제공무원 채용시험(재공고) - 기록물관리 전문요원 (시간선택제 라급, 1명)",
+      "category": [
+        "기록물"
+      ],
+      "hire_type": "시간선택제임기제 라급(8급상당) 주35시간, 2년",
+      "region": "충남 천안 (행정지원과)",
+      "start": "2026-12-16",
+      "end": "2027-01-08",
+      "note": "경력 필수: 고졸 후 기록물관리 1년 이상 또는 2년 이상 또는 9급 이상 공무원 1년 이상 · 전문요원 자격은 우대 · 접수 1/6~1/8 방문/우편 · 서류발표 1/18 · 문의 041-521-2214",
+      "url": "https://www.cheonan.go.kr/",
+      "status": "",
+      "headcount": "",
+      "sticky": true,
+      "first_seen": "2026-12-26",
       "focus": false
     },
     {
@@ -1384,6 +1424,25 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96202",
       "sticky": true,
       "first_seen": "2026-12-22",
+      "focus": false
+    },
+    {
+      "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "artmore-96268",
+      "source": "아트모아",
+      "org": "주식회사 성원그룹",
+      "title": "[시흥] 한국공예체험박물관 학예사 채용 (준학예사 이상 · 풀타임/단시간 협의)",
+      "hire_type": "정규직, 시간선택제",
+      "status": "",
+      "region": "경기 시흥시",
+      "headcount": "",
+      "start": "2026-12-26",
+      "end": null,
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96268",
+      "sticky": true,
+      "first_seen": "2026-12-26",
       "focus": false
     }
   ]
