@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 12:11",
+  "updated_at": "2026-12-26 12:39",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -1177,6 +1177,25 @@
       "url": "https://www.seocho.go.kr/",
       "status": "",
       "headcount": "",
+      "sticky": true,
+      "first_seen": "2026-12-26",
+      "focus": false
+    },
+    {
+      "category": [
+        "기록물"
+      ],
+      "id": "city-eminwon.seocho.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=05&not_ancmt_mgt_no=47205",
+      "source": "서초구청",
+      "org": "서초구청",
+      "title": "일반임기제공무원(기록물관리 전문요원) 경력경쟁임용시험 채용계획 공고",
+      "hire_type": "",
+      "status": "",
+      "region": "서울 서초구",
+      "headcount": "",
+      "start": "2026-12-24",
+      "end": "2027-01-07",
+      "url": "https://eminwon.seocho.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=05&not_ancmt_mgt_no=47205",
       "sticky": true,
       "first_seen": "2026-12-26",
       "focus": false
