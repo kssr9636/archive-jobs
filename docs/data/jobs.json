@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 19:53",
+  "updated_at": "2026-12-27 10:24",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -11,44 +11,6 @@
     "한국기록전문가협회"
   ],
   "jobs": [
-    {
-      "category": [
-        "청년인턴"
-      ],
-      "id": "artmore-96075",
-      "source": "아트모아",
-      "org": "주식회사 우손갤러리",
-      "title": "[우손갤러리 서울점 인턴 모집]",
-      "hire_type": "인턴",
-      "status": "",
-      "region": "서울 성북구",
-      "headcount": "",
-      "start": "2026-12-12",
-      "end": "2026-12-26",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96075",
-      "sticky": true,
-      "first_seen": "2026-12-12",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
-      "id": "nara-402513",
-      "source": "나라일터",
-      "org": "충청남도 홍성군",
-      "title": "2027년 미래교육담당관 공공도서관 환경관리원 기간제근로자 채용 재공고",
-      "hire_type": "지방자치단체",
-      "status": "",
-      "region": "충남",
-      "headcount": "",
-      "start": "2026-12-26",
-      "end": "2026-12-26",
-      "note": "",
-      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402513&searchJobsecode=020&menuNo=401&selMenuNo=400",
-      "first_seen": "2026-12-21",
-      "focus": false
-    },
     {
       "category": [
         "문화재단"
@@ -1442,6 +1404,25 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96248",
       "sticky": true,
       "first_seen": "2026-12-24",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "city-www.mju.ac.kr/bbs/mjukr/141/238059/artclView.do",
+      "source": "명지대 채용",
+      "org": "명지대 채용",
+      "title": "[대학원교학팀] 인문캠퍼스 인턴사무원 채용 공고",
+      "hire_type": "",
+      "status": "",
+      "region": "서울 서대문구·경기 용인",
+      "headcount": "",
+      "start": "2026-12-15",
+      "end": null,
+      "url": "https://www.mju.ac.kr/bbs/mjukr/141/238059/artclView.do",
+      "sticky": true,
+      "first_seen": "2026-12-27",
       "focus": false
     },
     {
