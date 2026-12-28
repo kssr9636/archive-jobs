@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 20:03",
+  "updated_at": "2026-12-28 11:03",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -11,120 +11,6 @@
     "한국기록전문가협회"
   ],
   "jobs": [
-    {
-      "category": [
-        "문화재단"
-      ],
-      "id": "artmore-96206",
-      "source": "아트모아",
-      "org": "(재)대림문화재단",
-      "title": "[대림문화재단] 디뮤지엄 크루 채용(취향가옥 3)",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "서울 성동구",
-      "headcount": "",
-      "start": "2026-12-22",
-      "end": "2026-12-27",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96206",
-      "sticky": true,
-      "first_seen": "2026-12-22",
-      "focus": false
-    },
-    {
-      "category": [
-        "문화재단"
-      ],
-      "id": "artmore-96142",
-      "source": "아트모아",
-      "org": "(재)속초문화관광재단",
-      "title": "(재)속초문화관광재단 문화도시센터 기간제 근로자 채용 재공고",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "강원특별자치도 속초시",
-      "headcount": "",
-      "start": "2026-12-17",
-      "end": "2026-12-27",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96142",
-      "sticky": true,
-      "first_seen": "2026-12-17",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
-      "id": "artmore-96237",
-      "source": "아트모아",
-      "org": "(주)오픈갤러리",
-      "title": "[오픈갤러리] 학예팀 채용",
-      "hire_type": "정규직",
-      "status": "",
-      "region": "서울 성동구",
-      "headcount": "",
-      "start": "2026-12-23",
-      "end": "2026-12-27",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96237",
-      "sticky": true,
-      "first_seen": "2026-12-23",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
-      "id": "artmore-96221",
-      "source": "아트모아",
-      "org": "대담미술관",
-      "title": "대담미술관 '학예사' 모집 공고",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "전남광주통합특별시 담양군",
-      "headcount": "",
-      "start": "2026-12-22",
-      "end": "2026-12-27",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96221",
-      "sticky": true,
-      "first_seen": "2026-12-23",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
-      "id": "nara-402038",
-      "source": "나라일터",
-      "org": "문화체육관광부 국립현대미술관 과천관운영부",
-      "title": "국립현대미술관 과천관운영부 공무직근로자(전시레지스트라, 미술관교육) 채용 공고",
-      "hire_type": "국가기관",
-      "status": "",
-      "region": "경기",
-      "headcount": "",
-      "start": "2026-12-18",
-      "end": "2026-12-27",
-      "note": "본문: o 문의처: 과천관운영부 학예연구팀 (전시레지스트라 02-2188-6057 / 미술관교육 02-2188-6226)",
-      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402038&searchJobsecode=020&menuNo=401&selMenuNo=400",
-      "first_seen": "2026-12-14",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
-      "id": "nara-402474",
-      "source": "나라일터",
-      "org": "서울특별시교육청 용화여자고등학교",
-      "title": "2026학년도 용화여자고등학교 시간강사 채용공고 (사서1명)",
-      "hire_type": "교육청",
-      "status": "",
-      "region": "서울",
-      "headcount": "",
-      "start": "2026-12-21",
-      "end": "2026-12-27",
-      "note": "",
-      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402474&searchJobsecode=020&menuNo=401&selMenuNo=400",
-      "first_seen": "2026-12-21",
-      "focus": false
-    },
     {
       "category": [
         "박물관·역사관·문학관"
@@ -1106,6 +992,25 @@
     },
     {
       "category": [
+        "기록물"
+      ],
+      "id": "nara-403083",
+      "source": "나라일터",
+      "org": "공정거래위원회",
+      "title": "공정거래위원회 시간선택제 일반임기제 9급(기록물 관리) 공무원 경력경쟁채용시험 공고",
+      "hire_type": "국가기관",
+      "status": "",
+      "region": "경기",
+      "headcount": "",
+      "start": "2027-01-05",
+      "end": "2027-01-07",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403083&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-28",
+      "focus": false
+    },
+    {
+      "category": [
         "사서·도서관"
       ],
       "id": "nara-402571",
@@ -1257,6 +1162,25 @@
     },
     {
       "category": [
+        "문화재단"
+      ],
+      "id": "artmore-96273",
+      "source": "아트모아",
+      "org": "국립현대미술관문화재단",
+      "title": "(재)국립현대미술관문화재단 사무국장 채용공고",
+      "hire_type": "정규직",
+      "status": "",
+      "region": "서울 종로구",
+      "headcount": "",
+      "start": "2026-12-28",
+      "end": "2027-01-10",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96273",
+      "sticky": true,
+      "first_seen": "2026-12-28",
+      "focus": false
+    },
+    {
+      "category": [
         "청년인턴"
       ],
       "id": "alio-308247",
@@ -1351,6 +1275,25 @@
     },
     {
       "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "city-www.seoul.go.kr/news/news_employ.do?bbsNo=166&nttNo=472719",
+      "source": "서울시 채용",
+      "org": "서울시 채용",
+      "title": "- 2027년 제2차 - 서울공예박물관 기간제노동자 채용공고",
+      "hire_type": "",
+      "status": "",
+      "region": "서울",
+      "headcount": "",
+      "start": "2026-12-28",
+      "end": "2027-02-22",
+      "url": "https://www.seoul.go.kr/news/news_employ.do?bbsNo=166&nttNo=472719",
+      "sticky": true,
+      "first_seen": "2026-12-28",
+      "focus": false
+    },
+    {
+      "category": [
         "청년인턴"
       ],
       "id": "artmore-96186",
@@ -1404,25 +1347,6 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96248",
       "sticky": true,
       "first_seen": "2026-12-24",
-      "focus": false
-    },
-    {
-      "category": [
-        "청년인턴"
-      ],
-      "id": "city-www.mju.ac.kr/bbs/mjukr/141/238059/artclView.do",
-      "source": "명지대 채용",
-      "org": "명지대 채용",
-      "title": "[대학원교학팀] 인문캠퍼스 인턴사무원 채용 공고",
-      "hire_type": "",
-      "status": "",
-      "region": "서울 서대문구·경기 용인",
-      "headcount": "",
-      "start": "2026-12-15",
-      "end": null,
-      "url": "https://www.mju.ac.kr/bbs/mjukr/141/238059/artclView.do",
-      "sticky": true,
-      "first_seen": "2026-12-27",
       "focus": false
     },
     {
