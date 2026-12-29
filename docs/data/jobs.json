@@ -1,8 +1,14 @@
 {
-  "updated_at": "2026-12-29 13:11",
+  "updated_at": "2026-12-29 21:16",
   "sources": [
+    "클린아이 잡플러스",
+    "잡알리오",
+    "나라일터",
     "시·구청 홈페이지",
-    "아트모아"
+    "아트모아",
+    "외교부 국제기구 인턴",
+    "한국관광공사",
+    "한국기록전문가협회"
   ],
   "jobs": [
     {
@@ -686,6 +692,24 @@
     },
     {
       "category": [
+        "청년인턴"
+      ],
+      "id": "alio-308448",
+      "source": "잡알리오",
+      "org": "주택관리공단(주)",
+      "title": "채용형 인턴 채용공고(주택관리공단 인천지사)",
+      "hire_type": "청년인턴(채용형)",
+      "status": "모집중",
+      "region": "인천",
+      "headcount": 5,
+      "start": "2026-12-29",
+      "end": "2027-01-05",
+      "url": "https://www.kohom.or.kr",
+      "first_seen": "2026-12-29",
+      "focus": false
+    },
+    {
+      "category": [
         "기록물"
       ],
       "id": "nara-403045",
@@ -824,7 +848,7 @@
       "org": "경기신용보증재단",
       "title": "2027년 경기신용보증재단 제1차 청년인턴(체험형) 자체채용 채용공고",
       "hire_type": "인턴",
-      "status": "모집예정",
+      "status": "모집중",
       "region": "경기도",
       "headcount": "35",
       "start": "2026-12-29",
@@ -869,6 +893,25 @@
       "note": "",
       "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402571&searchJobsecode=020&menuNo=401&selMenuNo=400",
       "first_seen": "2026-12-21",
+      "focus": false
+    },
+    {
+      "category": [
+        "기록물"
+      ],
+      "id": "nara-403348",
+      "source": "나라일터",
+      "org": "산림청",
+      "title": "2027년 산림청 수목원조성사업단 기간제근로자(행정실무원) 채용 공고(산림청 제2026-482호)",
+      "hire_type": "국가기관",
+      "status": "",
+      "region": "대전",
+      "headcount": "",
+      "start": "2026-12-29",
+      "end": "2027-01-07",
+      "note": "본문: 문서 수발신 및 기록물 관리, 물품 관리",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403348&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-29",
       "focus": false
     },
     {
@@ -1211,6 +1254,25 @@
     },
     {
       "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "nara-403301",
+      "source": "나라일터",
+      "org": "경기도 수원시",
+      "title": "2026년 제10회 수원시 지방임기제공무원 채용시험 시행계획 공고(9개 분야, 9명)",
+      "hire_type": "지방자치단체",
+      "status": "",
+      "region": "경기",
+      "headcount": "",
+      "start": "2027-01-08",
+      "end": "2027-01-12",
+      "note": "본문: (학예연구) 지방행정주사보(일반임기제 7급) 1명",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403301&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-29",
+      "focus": false
+    },
+    {
+      "category": [
         "청년인턴"
       ],
       "id": "alio-308428",
@@ -1262,6 +1324,25 @@
       "end": "2027-01-13",
       "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82827",
       "first_seen": "2026-12-24",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "nara-403243",
+      "source": "나라일터",
+      "org": "부산광역시 동구",
+      "title": "부산광역시 동구 임기제공무원 임용시험 공고(동구도서관 사서)(마을건강센터 간호사)",
+      "hire_type": "지방자치단체",
+      "status": "",
+      "region": "부산",
+      "headcount": "",
+      "start": "2027-01-11",
+      "end": "2027-01-14",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403243&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-29",
       "focus": false
     },
     {
