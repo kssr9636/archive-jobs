@@ -1,205 +1,10 @@
 {
-  "updated_at": "2026-12-28 21:56",
+  "updated_at": "2026-12-29 13:11",
   "sources": [
-    "클린아이 잡플러스",
-    "잡알리오",
-    "나라일터",
     "시·구청 홈페이지",
-    "아트모아",
-    "외교부 국제기구 인턴",
-    "한국관광공사",
-    "한국기록전문가협회"
+    "아트모아"
   ],
   "jobs": [
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
-      "id": "artmore-96225",
-      "source": "아트모아",
-      "org": "가회민화박물관",
-      "title": "가회민화박물관 예비학예인력 채용",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "서울특별시 종로구",
-      "headcount": "",
-      "start": "2026-12-22",
-      "end": "2026-12-28",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96225",
-      "sticky": true,
-      "first_seen": "2026-12-23",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
-      "id": "artmore-96226",
-      "source": "아트모아",
-      "org": "가회민화박물관",
-      "title": "가회민화박물관 학예인력 채용",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "서울특별시 종로구",
-      "headcount": "",
-      "start": "2026-12-22",
-      "end": "2026-12-28",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96226",
-      "sticky": true,
-      "first_seen": "2026-12-23",
-      "focus": false
-    },
-    {
-      "category": [
-        "관심기관",
-        "사서·도서관"
-      ],
-      "id": "nara-402033",
-      "source": "나라일터",
-      "org": "국회 국회도서관",
-      "title": "국회도서관 전문경력관 나군(자료조사) 채용계획 공고",
-      "hire_type": "국가기관",
-      "status": "",
-      "region": "서울",
-      "headcount": "",
-      "start": "2026-12-14",
-      "end": "2026-12-28",
-      "note": "",
-      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402033&searchJobsecode=020&menuNo=401&selMenuNo=400",
-      "first_seen": "2026-12-14",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
-      "id": "city-www.dongguk.edu/article/EMPLHIRE/detail/26767307",
-      "source": "동국대 직원채용",
-      "org": "동국대 직원채용",
-      "title": "동국대학교 중앙도서관 학술정보서비스팀 직원(한시계약직) 채용 공고(~12/28(월) 오후 12시)",
-      "hire_type": "",
-      "status": "",
-      "region": "서울 중구",
-      "headcount": "",
-      "start": "2026-12-15",
-      "end": "2026-12-28",
-      "url": "https://www.dongguk.edu/article/EMPLHIRE/detail/26767307",
-      "sticky": true,
-      "first_seen": "2026-12-16",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
-      "id": "city-www.ddm.go.kr/www/selectBbsNttView.do?key=208&bbsNo=42&nttNo=198301&searchCtgry=&searchCnd=all&searchKrwd=&integrDeptCode=&pageIndex=1",
-      "source": "동대문구청",
-      "org": "동대문구청",
-      "title": "동대문구정보화도서관 기간제근로자(개관연장직원) 채용 공고",
-      "hire_type": "",
-      "status": "",
-      "region": "서울 동대문구",
-      "headcount": "",
-      "start": "2026-12-21",
-      "end": "2026-12-28",
-      "url": "https://www.ddm.go.kr/www/selectBbsNttView.do?key=208&bbsNo=42&nttNo=198301&searchCtgry=&searchCnd=all&searchKrwd=&integrDeptCode=&pageIndex=1",
-      "sticky": true,
-      "first_seen": "2026-12-26",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
-      "id": "cleaneye-82677",
-      "source": "클린아이 잡플러스",
-      "org": "재단법인 중랑문화재단",
-      "title": "(재)중랑문화재단 2027년 중화어린이도서관 및 작은도서관 시간제근로자(사서) 채용",
-      "hire_type": "기간제",
-      "status": "모집중",
-      "region": "서울특별시",
-      "headcount": "5",
-      "start": "2026-12-21",
-      "end": "2026-12-28",
-      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82677",
-      "first_seen": "2026-12-18",
-      "focus": false
-    },
-    {
-      "category": [
-        "문화재단"
-      ],
-      "id": "artmore-96094",
-      "source": "아트모아",
-      "org": "재단법인 화성시문화재단",
-      "title": "2027년 제1회 (재)화성시문화관광재단 화성예술의전당 하우스부매니저 채용공고 (~12/28 16:00)",
-      "hire_type": "계약직",
-      "status": "",
-      "region": "경기 화성시",
-      "headcount": "",
-      "start": "2026-12-15",
-      "end": "2026-12-28",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96094",
-      "sticky": true,
-      "first_seen": "2026-12-16",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
-      "id": "cleaneye-82661",
-      "source": "클린아이 잡플러스",
-      "org": "중구문화재단",
-      "title": "어울림도서관 개관시간연장 지원사업 근로자 채용 공고(~12.28.)",
-      "hire_type": "기간제",
-      "status": "모집중",
-      "region": "서울특별시",
-      "headcount": "1",
-      "start": "2026-12-18",
-      "end": "2026-12-28",
-      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82661",
-      "first_seen": "2026-12-18",
-      "focus": false
-    },
-    {
-      "id": "manual-koagi-2026-4-records",
-      "source": "직접 추가",
-      "org": "한국수목원정원관리원",
-      "title": "2026년 제4차 신규직원 채용 - 기록물관리 (일반직 5급가, 1명)",
-      "category": [
-        "기록물"
-      ],
-      "hire_type": "정규직 (5급가, 수습 3개월)",
-      "region": "전국 (본원 세종 등 7개 사업장, 전보 가능)",
-      "start": "2026-12-18",
-      "end": "2026-12-28",
-      "note": "기록물관리전문요원 필수 · 영어성적 평가 없음 · 서류(자격증30+자소서·직무수행계획서70) → 필기 1/16(행정·경영·경제학 + NCS) → AI면접·토론면접 · 접수 12/18~12/28 오전 11시",
-      "url": "https://koagi.ai-recruit.kr/recruits/6b1a4b4e1751a9526f24fefd",
-      "status": "",
-      "headcount": "",
-      "sticky": true,
-      "first_seen": "2026-12-12",
-      "focus": false
-    },
-    {
-      "category": [
-        "청년인턴"
-      ],
-      "id": "alio-308038",
-      "source": "잡알리오",
-      "org": "한국형사·법무정책연구원",
-      "title": "한국형사·법무정책연구원 2026년도 제14차 채용공고[청년인턴, 취업지원대상자 제한경쟁]",
-      "hire_type": "청년인턴(체험형)",
-      "status": "모집중",
-      "region": "서울",
-      "headcount": 1,
-      "start": "2026-12-14",
-      "end": "2026-12-28",
-      "url": "https://www.kicj.re.kr/board.es?mid=a10305000000&bid=0015&act=view&list_no=19296",
-      "first_seen": "2026-12-14",
-      "focus": false
-    },
     {
       "category": [
         "문화재단"
@@ -1329,6 +1134,25 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96273",
       "sticky": true,
       "first_seen": "2026-12-28",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "city-www.paju.go.kr/user/board/BD_board.view.do?seq=20261229113928744&bbsCd=1022&q_ctgCd=4064",
+      "source": "파주시청",
+      "org": "파주시청",
+      "title": "공장·창고 화재안전 실태조사 기간제노동자(청년인턴) 채용공고문",
+      "hire_type": "",
+      "status": "",
+      "region": "경기 파주",
+      "headcount": "",
+      "start": "2026-12-29",
+      "end": "2027-01-10",
+      "url": "https://www.paju.go.kr/user/board/BD_board.view.do?seq=20261229113928744&bbsCd=1022&q_ctgCd=4064",
+      "sticky": true,
+      "first_seen": "2026-12-29",
       "focus": false
     },
     {
