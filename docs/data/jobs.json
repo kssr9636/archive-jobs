@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 11:37",
+  "updated_at": "2026-12-30 20:43",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -11,25 +11,6 @@
     "한국기록전문가협회"
   ],
   "jobs": [
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
-      "id": "artmore-96279",
-      "source": "아트모아",
-      "org": "(주)오픈갤러리",
-      "title": "[오픈갤러리] 학예팀 채용",
-      "hire_type": "정규직",
-      "status": "",
-      "region": "서울 성동구",
-      "headcount": "",
-      "start": "2026-12-28",
-      "end": "2026-12-30",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96279",
-      "sticky": true,
-      "first_seen": "2026-12-28",
-      "focus": false
-    },
     {
       "category": [
         "청년인턴"
@@ -465,6 +446,25 @@
     },
     {
       "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "artmore-96306",
+      "source": "아트모아",
+      "org": "(주)오픈갤러리",
+      "title": "[오픈갤러리] 학예팀 채용",
+      "hire_type": "정규직",
+      "status": "",
+      "region": "서울 성동구",
+      "headcount": "",
+      "start": "2026-12-30",
+      "end": "2027-01-04",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96306",
+      "sticky": true,
+      "first_seen": "2026-12-30",
+      "focus": false
+    },
+    {
+      "category": [
         "기록물"
       ],
       "id": "alio-308233",
@@ -521,6 +521,25 @@
     },
     {
       "category": [
+        "사서·도서관"
+      ],
+      "id": "nara-403505",
+      "source": "나라일터",
+      "org": "인천광역시교육청 인천광역시동부교육지원청 구월여자중학교",
+      "title": "2027학년도 구월여자중학교 기간제교사(과학,특수,사서,미술) 임용 공고",
+      "hire_type": "교육청",
+      "status": "",
+      "region": "인천",
+      "headcount": "",
+      "start": "2026-12-31",
+      "end": "2027-01-04",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403505&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-30",
+      "focus": false
+    },
+    {
+      "category": [
         "문화재단"
       ],
       "id": "artmore-96215",
@@ -536,6 +555,25 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96215",
       "sticky": true,
       "first_seen": "2026-12-22",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "nara-403433",
+      "source": "나라일터",
+      "org": "경기도교육청 경기도성남교육지원청 숭신중학교",
+      "title": "2026학년도 숭신중학교 기간제교원(수학,사서)채용 공고",
+      "hire_type": "교육청",
+      "status": "",
+      "region": "경기",
+      "headcount": "",
+      "start": "2026-12-30",
+      "end": "2027-01-05",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403433&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-30",
       "focus": false
     },
     {
@@ -711,6 +749,60 @@
       "category": [
         "청년인턴"
       ],
+      "id": "alio-308496",
+      "source": "잡알리오",
+      "org": "한국장애인고용공단",
+      "title": "[한국장애인고용공단 경기북부지사] 기간제 근로자(체험형 청년인턴) 채용 공고",
+      "hire_type": "비정규직,청년인턴(체험형)",
+      "status": "모집중",
+      "region": "경기",
+      "headcount": 1,
+      "start": "2026-12-30",
+      "end": "2027-01-06",
+      "url": "https://www.kead.or.kr/bbs/deptgongji/bbsView.do?pageIndex=1&menuId=MENU0895&bbsCode=deptgongji&bbsCnId=218600",
+      "first_seen": "2026-12-30",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "alio-308491",
+      "source": "잡알리오",
+      "org": "한국장애인고용공단",
+      "title": "[한국장애인고용공단 인천지사] 기간제 및 대체근로자(체험형 청년인턴) 채용 공고",
+      "hire_type": "비정규직,청년인턴(체험형)",
+      "status": "모집중",
+      "region": "인천",
+      "headcount": 4,
+      "start": "2026-12-30",
+      "end": "2027-01-06",
+      "url": "https://www.kead.or.kr/bbs/deptgongji/bbsView.do?pageIndex=1&menuId=MENU0895&bbsCode=deptgongji&bbsCnId=218598",
+      "first_seen": "2026-12-30",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "alio-308490",
+      "source": "잡알리오",
+      "org": "한국장애인고용공단",
+      "title": "[한국장애인고용공단 경기지역본부] 기간제 및 대체근로자(체험형 청년인턴) 채용 공고",
+      "hire_type": "비정규직,청년인턴(체험형)",
+      "status": "모집중",
+      "region": "경기",
+      "headcount": 2,
+      "start": "2026-12-30",
+      "end": "2027-01-06",
+      "url": "https://www.kead.or.kr/bbs/deptgongji/bbsPage.do?menuId=MENU0895",
+      "first_seen": "2026-12-30",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
       "id": "alio-308272",
       "source": "잡알리오",
       "org": "한국토지주택공사",
@@ -855,6 +947,24 @@
       "note": "",
       "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402966&searchJobsecode=020&menuNo=401&selMenuNo=400",
       "first_seen": "2026-12-25",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "cleaneye-82943",
+      "source": "클린아이 잡플러스",
+      "org": "고산도서관",
+      "title": "2027년 고산도서관 기간제근로자(사서보조) 채용 재공고",
+      "hire_type": "기간제",
+      "status": "모집중",
+      "region": "대구광역시",
+      "headcount": "1",
+      "start": "2026-12-30",
+      "end": "2027-01-08",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82943",
+      "first_seen": "2026-12-30",
       "focus": false
     },
     {
@@ -1158,6 +1268,25 @@
     },
     {
       "category": [
+        "문화재단"
+      ],
+      "id": "artmore-96305",
+      "source": "아트모아",
+      "org": "간송미술문화재단",
+      "title": "대구간송미술관 신규직원(기간제) 채용계획(2026-0019호)",
+      "hire_type": "계약직, 시간선택제",
+      "status": "",
+      "region": "대구 수성구",
+      "headcount": "",
+      "start": "2026-12-30",
+      "end": "2027-01-12",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96305",
+      "sticky": true,
+      "first_seen": "2026-12-30",
+      "focus": false
+    },
+    {
+      "category": [
         "박물관·역사관·문학관"
       ],
       "id": "nara-403301",
@@ -1219,7 +1348,7 @@
       "id": "alio-308487",
       "source": "잡알리오",
       "org": "재단법인 대한건설기계안전관리원",
-      "title": "대한건설기계안전관리원 제2027-01호 채용공고",
+      "title": "대한건설기계안전관리원 제2027-01호 채용 공고",
       "hire_type": "정규직,비정규직,청년인턴(체험형),청년인턴(채용형)",
       "status": "모집중",
       "region": "서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주",
@@ -1250,6 +1379,24 @@
     },
     {
       "category": [
+        "청년인턴"
+      ],
+      "id": "alio-308512",
+      "source": "잡알리오",
+      "org": "한국보훈복지의료공단",
+      "title": "[수원보훈요양원] 체험형 청년인턴(장애인) 채용 공고",
+      "hire_type": "청년인턴(체험형)",
+      "status": "모집중",
+      "region": "경기",
+      "headcount": 5,
+      "start": "2026-12-30",
+      "end": "2027-01-13",
+      "url": "https://www.bohun.or.kr/suwon/na/ntt/selectNttInfo.do?mi=37037&bbsId=1768&bbsSysId=suwon&nttSn=192923",
+      "first_seen": "2026-12-30",
+      "focus": false
+    },
+    {
+      "category": [
         "사서·도서관"
       ],
       "id": "nara-403243",
@@ -1265,6 +1412,43 @@
       "note": "",
       "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403243&searchJobsecode=020&menuNo=401&selMenuNo=400",
       "first_seen": "2026-12-29",
+      "focus": false
+    },
+    {
+      "category": [
+        "기록물"
+      ],
+      "id": "alio-308530",
+      "source": "잡알리오",
+      "org": "세종학당재단",
+      "title": "2027년 세종학당재단 상반기 직원 채용 공고(정규직·무기계약직)",
+      "hire_type": "정규직,무기계약직",
+      "status": "모집중",
+      "region": "서울,세종,해외",
+      "headcount": 9,
+      "start": "2026-12-30",
+      "end": "2027-01-14",
+      "url": "http://www.ksif.or.kr/index.do, https://ksif.fairyhr.com/",
+      "first_seen": "2026-12-30",
+      "focus": false
+    },
+    {
+      "category": [
+        "기록물"
+      ],
+      "id": "nara-403514",
+      "source": "나라일터",
+      "org": "세종학당재단",
+      "title": "2027년 세종학당재단 상반기 직원 채용 공고",
+      "hire_type": "공공기관",
+      "status": "",
+      "region": "서울",
+      "headcount": "",
+      "start": "2026-12-30",
+      "end": "2027-01-14",
+      "note": "본문: 모집분야: 정규직 6급(사업 기획·관리, 정보화-개인정보보호), 무기계약직(기록물 관리, 사업관리, 국외사업),",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403514&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-30",
       "focus": false
     },
     {
@@ -1327,6 +1511,24 @@
     },
     {
       "category": [
+        "청년인턴"
+      ],
+      "id": "alio-308527",
+      "source": "잡알리오",
+      "org": "한국국방연구원",
+      "title": "한국국방연구원 2027년도 정기 1차 채용공고",
+      "hire_type": "정규직,무기계약직,비정규직,청년인턴(체험형)",
+      "status": "모집중",
+      "region": "서울,충남",
+      "headcount": 23,
+      "start": "2026-12-30",
+      "end": "2027-01-15",
+      "url": "https://kida.brms.kr/",
+      "first_seen": "2026-12-30",
+      "focus": false
+    },
+    {
+      "category": [
         "사서·도서관"
       ],
       "id": "cleaneye-82871",
@@ -1341,6 +1543,25 @@
       "end": "2027-01-17",
       "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82871",
       "first_seen": "2026-12-28",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "artmore-96312",
+      "source": "아트모아",
+      "org": "아르테위드",
+      "title": "프로덕션 아르테위드 주니어 피디 채용 (정규직 전환형 인턴)",
+      "hire_type": "정규직, 인턴",
+      "status": "",
+      "region": "서울 강남구",
+      "headcount": "",
+      "start": "2026-12-30",
+      "end": "2027-01-20",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96312",
+      "sticky": true,
+      "first_seen": "2026-12-30",
       "focus": false
     },
     {
@@ -1531,6 +1752,25 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96268",
       "sticky": true,
       "first_seen": "2026-12-26",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "city-www.junggu.seoul.kr/content.do?cmsid=15450&mode=view&cid=1500671383",
+      "source": "중구청",
+      "org": "중구청",
+      "title": "어울림도서관 단시간 근로자 채용 공고",
+      "hire_type": "",
+      "status": "",
+      "region": "서울 중구",
+      "headcount": "",
+      "start": "2026-12-30",
+      "end": null,
+      "url": "https://www.junggu.seoul.kr/content.do?cmsid=15450&mode=view&cid=1500671383",
+      "sticky": true,
+      "first_seen": "2026-12-30",
       "focus": false
     },
     {
