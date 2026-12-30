@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29 21:50",
+  "updated_at": "2026-12-30 12:04",
   "sources": [
     "나라일터",
     "클린아이 잡플러스",
@@ -124,6 +124,51 @@
       "category": [
         "관공서 기간제·공무직"
       ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66258&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "2027년도 도산서원 기간제 근로자(육아휴직 대체인력) 채용공고",
+      "region": "안동",
+      "start": "2026-12-30",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66258&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-30"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66257&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "2026년 12월 안동시 생활폐기물처리시설 기간제 근로자 채용 공고",
+      "region": "안동",
+      "start": "2026-12-30",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66257&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-30"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66255&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "2027년도 서구동 공중화장실 유지관리 기간제근로자 채용 계획",
+      "region": "안동",
+      "start": "2026-12-30",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66255&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-30"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
       "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66251&isLinkage=Y&mId=0401020100",
       "source": "안동시청 고시공고",
       "org": "안동시청",
@@ -134,6 +179,36 @@
       "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66251&isLinkage=Y&mId=0401020100",
       "sticky": true,
       "first_seen": "2026-12-29"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66231&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "남선면 산불특별법 피해자 지원 신청업무 사무보조 기간제근로자 모집공고(4차)",
+      "region": "안동",
+      "start": "2026-12-28",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66231&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-28"
+    },
+    {
+      "category": [
+        "사회복지"
+      ],
+      "id": "board-www.andong.go.kr/portal/bbs/view.do?bIdx=783655&ptIdx=69&mId=0602020000",
+      "source": "안동시청 구인구직",
+      "org": "안동시청",
+      "title": "의성군가족센터 직원채용(상담사, 긴급24시돌봄센터 전담인력)",
+      "region": "안동",
+      "start": "2026-12-22",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/bbs/view.do?bIdx=783655&ptIdx=69&mId=0602020000",
+      "sticky": true,
+      "first_seen": "2026-12-22"
     },
     {
       "category": [
@@ -169,21 +244,6 @@
       "category": [
         "관공서 기간제·공무직"
       ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66231&isLinkage=Y&mId=0401020100",
-      "source": "안동시청 고시공고",
-      "org": "안동시청",
-      "title": "남선면 산불특별법 피해자 지원 신청업무 사무보조 기간제근로자 모집공고(4차)",
-      "region": "안동",
-      "start": "2026-12-28",
-      "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66231&isLinkage=Y&mId=0401020100",
-      "sticky": true,
-      "first_seen": "2026-12-28"
-    },
-    {
-      "category": [
-        "관공서 기간제·공무직"
-      ],
       "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66225&isLinkage=Y&mId=0401020100",
       "source": "안동시청 고시공고",
       "org": "안동시청",
@@ -194,21 +254,6 @@
       "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66225&isLinkage=Y&mId=0401020100",
       "sticky": true,
       "first_seen": "2026-12-28"
-    },
-    {
-      "category": [
-        "사회복지"
-      ],
-      "id": "board-www.andong.go.kr/portal/bbs/view.do?bIdx=783655&ptIdx=69&mId=0602020000",
-      "source": "안동시청 구인구직",
-      "org": "안동시청",
-      "title": "의성군가족센터 직원채용(상담사, 긴급24시돌봄센터 전담인력)",
-      "region": "안동",
-      "start": "2026-12-22",
-      "end": null,
-      "url": "https://www.andong.go.kr/portal/bbs/view.do?bIdx=783655&ptIdx=69&mId=0602020000",
-      "sticky": true,
-      "first_seen": "2026-12-22"
     },
     {
       "category": [
@@ -283,21 +328,6 @@
       "start": "2026-12-23",
       "end": null,
       "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66185&isLinkage=Y&mId=0401020100",
-      "sticky": true,
-      "first_seen": "2026-12-23"
-    },
-    {
-      "category": [
-        "관공서 기간제·공무직"
-      ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66181&isLinkage=Y&mId=0401020100",
-      "source": "안동시청 고시공고",
-      "org": "안동시청",
-      "title": "2026년 12월 안동시 생활폐기물처리시설 기간제 근로자 채용 공고",
-      "region": "안동",
-      "start": "2026-12-23",
-      "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66181&isLinkage=Y&mId=0401020100",
       "sticky": true,
       "first_seen": "2026-12-23"
     },
