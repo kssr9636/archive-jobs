@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 20:43",
+  "updated_at": "2026-12-31 11:30",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -11,61 +11,6 @@
     "한국기록전문가협회"
   ],
   "jobs": [
-    {
-      "category": [
-        "청년인턴"
-      ],
-      "id": "alio-308092",
-      "source": "잡알리오",
-      "org": "대한무역투자진흥공사",
-      "title": "2027년 1기 체험형 청년인턴 모집",
-      "hire_type": "청년인턴(체험형)",
-      "status": "모집중",
-      "region": "서울,부산,대구,인천,대전,울산,경기,강원,충북,충남,전북,전남광주,경북,경남",
-      "headcount": "",
-      "start": "2026-12-17",
-      "end": "2026-12-30",
-      "url": "https://kotra.applyin.co.kr/jobs/23614",
-      "first_seen": "2026-12-17",
-      "focus": false
-    },
-    {
-      "category": [
-        "박물관·역사관·문학관"
-      ],
-      "id": "nara-402354",
-      "source": "나라일터",
-      "org": "문화체육관광부 국립한글박물관",
-      "title": "국립한글박물관 전시운영과 공무직 근로자(전시그래픽 디자인, 전시기획) 채용 공고",
-      "hire_type": "국가기관",
-      "status": "",
-      "region": "서울",
-      "headcount": "",
-      "start": "2026-12-21",
-      "end": "2026-12-30",
-      "note": "",
-      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402354&searchJobsecode=020&menuNo=401&selMenuNo=400",
-      "first_seen": "2026-12-17",
-      "focus": false
-    },
-    {
-      "category": [
-        "청년인턴"
-      ],
-      "id": "alio-308132",
-      "source": "잡알리오",
-      "org": "해양환경공단",
-      "title": "2027년 상반기 해양환경공단 체험형 청년인턴(장애인 제한경쟁) 채용 공고",
-      "hire_type": "청년인턴(체험형)",
-      "status": "모집중",
-      "region": "서울,부산",
-      "headcount": 8,
-      "start": "2026-12-16",
-      "end": "2026-12-30",
-      "url": "https://www.koem.or.kr/site/insa/ex/board/View.do?cbIdx=478&bcIdx=36638",
-      "first_seen": "2026-12-16",
-      "focus": false
-    },
     {
       "category": [
         "문화재단"
@@ -398,7 +343,7 @@
       "hire_type": "기간제",
       "status": "모집중",
       "region": "서울특별시",
-      "headcount": "16",
+      "headcount": "2",
       "start": "2026-12-14",
       "end": "2027-01-03",
       "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82504",
@@ -426,22 +371,40 @@
     },
     {
       "category": [
-        "박물관·역사관·문학관",
-        "문화재단"
+        "사서·도서관"
       ],
-      "id": "artmore-96178",
-      "source": "아트모아",
-      "org": "(재단법인)대유문화재단(영은미술관)",
-      "title": "영은미술관 '예비학예인력' 모집 공고",
-      "hire_type": "계약직",
+      "id": "nara-403553",
+      "source": "나라일터",
+      "org": "인천광역시교육청 인천광역시동부교육지원청 능허대중학교",
+      "title": "2027학년도 능허대중학교 한시적기간제 채용 공고 2차(기술)",
+      "hire_type": "교육청",
       "status": "",
-      "region": "경기도 광주시",
+      "region": "인천",
       "headcount": "",
-      "start": "2026-12-18",
-      "end": "2027-01-04",
-      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96178",
-      "sticky": true,
-      "first_seen": "2026-12-19",
+      "start": "2026-12-31",
+      "end": "2027-01-03",
+      "note": "본문: 나. 특수, 사서, 전문상담, 보건, 영양교사 등: 해당 교과 교원자격증 소지자",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403553&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-31",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "nara-403554",
+      "source": "나라일터",
+      "org": "인천광역시교육청 인천광역시동부교육지원청 능허대중학교",
+      "title": "2027학년도 능허대중 기간제교원 채용 공고(체육, 특수)",
+      "hire_type": "교육청",
+      "status": "",
+      "region": "인천",
+      "headcount": "",
+      "start": "2026-12-31",
+      "end": "2027-01-03",
+      "note": "본문: 나. 특수, 사서, 전문상담, 보건, 영양교사 등: 해당 교과 교원자격증 소지자",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403554&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-31",
       "focus": false
     },
     {
@@ -612,6 +575,25 @@
       "note": "",
       "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402187&searchJobsecode=020&menuNo=401&selMenuNo=400",
       "first_seen": "2026-12-16",
+      "focus": false
+    },
+    {
+      "category": [
+        "박물관·역사관·문학관"
+      ],
+      "id": "nara-403522",
+      "source": "나라일터",
+      "org": "인천광역시교육청 인천과학예술영재학교",
+      "title": "2027학년도 인천과학예술영재학교 계약제교원 채용",
+      "hire_type": "교육청",
+      "status": "",
+      "region": "인천",
+      "headcount": "",
+      "start": "2026-12-31",
+      "end": "2027-01-05",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403522&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-31",
       "focus": false
     },
     {
@@ -913,6 +895,26 @@
     },
     {
       "category": [
+        "박물관·역사관·문학관",
+        "문화재단"
+      ],
+      "id": "artmore-96178",
+      "source": "아트모아",
+      "org": "(재단법인)대유문화재단(영은미술관)",
+      "title": "영은미술관 '예비학예인력' 모집 공고",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "경기도 광주시",
+      "headcount": "",
+      "start": "2026-12-18",
+      "end": "2027-01-08",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96178",
+      "sticky": true,
+      "first_seen": "2026-12-19",
+      "focus": false
+    },
+    {
+      "category": [
         "박물관·역사관·문학관"
       ],
       "id": "nara-403234",
@@ -1003,6 +1005,25 @@
       "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96153",
       "sticky": true,
       "first_seen": "2026-12-18",
+      "focus": false
+    },
+    {
+      "category": [
+        "문화재단"
+      ],
+      "id": "artmore-96323",
+      "source": "아트모아",
+      "org": "재단법인 영등포문화재단",
+      "title": "2027 꿈의 오케스트라 영등포 코디네이터 채용 공고",
+      "hire_type": "계약직",
+      "status": "",
+      "region": "서울 영등포구",
+      "headcount": "",
+      "start": "2026-12-31",
+      "end": "2027-01-08",
+      "url": "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96323",
+      "sticky": true,
+      "first_seen": "2026-12-31",
       "focus": false
     },
     {
@@ -1216,6 +1237,24 @@
       "category": [
         "사서·도서관"
       ],
+      "id": "cleaneye-82971",
+      "source": "클린아이 잡플러스",
+      "org": "종로문화재단",
+      "title": "2026년 제9차 종로문화재단 직원 공개모집 재공고(문화예술행정1)",
+      "hire_type": "기간제",
+      "status": "모집중",
+      "region": "서울특별시",
+      "headcount": "1",
+      "start": "2026-12-31",
+      "end": "2027-01-11",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82971",
+      "first_seen": "2026-12-31",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
       "id": "cleaneye-82934",
       "source": "클린아이 잡플러스",
       "org": "중구문화재단",
@@ -1339,6 +1378,25 @@
       "note": "",
       "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403230&searchJobsecode=020&menuNo=401&selMenuNo=400",
       "first_seen": "2026-12-28",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "nara-403529",
+      "source": "나라일터",
+      "org": "부산광역시 사상구",
+      "title": "2027년 제1회 부산광역시 사상구 임기제공무원 임용시험 공고(사서)",
+      "hire_type": "지방자치단체",
+      "status": "",
+      "region": "부산",
+      "headcount": "",
+      "start": "2027-01-11",
+      "end": "2027-01-13",
+      "note": "",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403529&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-31",
       "focus": false
     },
     {
