@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 11:52",
+  "updated_at": "2026-12-31 21:33",
   "sources": [
     "나라일터",
     "클린아이 잡플러스",
@@ -122,6 +122,21 @@
     },
     {
       "category": [
+        "사회복지"
+      ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66281&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "2027년 임하면 산불피해 추가지원 전담인력 채용 변경 공고",
+      "region": "안동",
+      "start": "2026-12-31",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66281&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-31"
+    },
+    {
+      "category": [
         "관공서 기간제·공무직"
       ],
       "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66258&isLinkage=Y&mId=0401020100",
@@ -167,21 +182,6 @@
     },
     {
       "category": [
-        "관공서 기간제·공무직"
-      ],
-      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66251&isLinkage=Y&mId=0401020100",
-      "source": "안동시청 고시공고",
-      "org": "안동시청",
-      "title": "안동시보건소 기간제근로자(육아휴직 대체) 채용 공고",
-      "region": "안동",
-      "start": "2026-12-29",
-      "end": null,
-      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66251&isLinkage=Y&mId=0401020100",
-      "sticky": true,
-      "first_seen": "2026-12-29"
-    },
-    {
-      "category": [
         "사회복지"
       ],
       "id": "board-www.andong.go.kr/portal/bbs/view.do?bIdx=783655&ptIdx=69&mId=0602020000",
@@ -194,6 +194,21 @@
       "url": "https://www.andong.go.kr/portal/bbs/view.do?bIdx=783655&ptIdx=69&mId=0602020000",
       "sticky": true,
       "first_seen": "2026-12-22"
+    },
+    {
+      "category": [
+        "관공서 기간제·공무직"
+      ],
+      "id": "board-www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66251&isLinkage=Y&mId=0401020100",
+      "source": "안동시청 고시공고",
+      "org": "안동시청",
+      "title": "안동시보건소 기간제근로자(육아휴직 대체) 채용 공고",
+      "region": "안동",
+      "start": "2026-12-29",
+      "end": null,
+      "url": "https://www.andong.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=66251&isLinkage=Y&mId=0401020100",
+      "sticky": true,
+      "first_seen": "2026-12-29"
     },
     {
       "category": [

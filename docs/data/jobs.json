@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 11:30",
+  "updated_at": "2026-12-31 21:07",
   "sources": [
     "클린아이 잡플러스",
     "잡알리오",
@@ -461,6 +461,25 @@
       "note": "",
       "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402636&searchJobsecode=020&menuNo=401&selMenuNo=400",
       "first_seen": "2026-12-21",
+      "focus": false
+    },
+    {
+      "category": [
+        "사서·도서관"
+      ],
+      "id": "nara-403640",
+      "source": "나라일터",
+      "org": "서울특별시교육청 대진여자고등학교",
+      "title": "2027학년도 대진여고 기간제교원(국어 외 7과목) 채용공고",
+      "hire_type": "교육청",
+      "status": "",
+      "region": "서울",
+      "headcount": "",
+      "start": "2026-12-31",
+      "end": "2027-01-04",
+      "note": "본문: 1. 과목 및 인원: 국어,물리,지구과학,체육,일본어,정보,사서 각 1명/사회 2명 총 9명",
+      "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=403640&searchJobsecode=020&menuNo=401&selMenuNo=400",
+      "first_seen": "2026-12-31",
       "focus": false
     },
     {
@@ -1235,6 +1254,24 @@
     },
     {
       "category": [
+        "기록물"
+      ],
+      "id": "cleaneye-82993",
+      "source": "클린아이 잡플러스",
+      "org": "연천군시설관리공단",
+      "title": "2026년도 제5회 신규직원 공개채용 공고(일반직_기록관리)",
+      "hire_type": "일반정규직",
+      "status": "모집예정",
+      "region": "경기도",
+      "headcount": "1",
+      "start": "2027-01-05",
+      "end": "2027-01-11",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82993",
+      "first_seen": "2026-12-31",
+      "focus": false
+    },
+    {
+      "category": [
         "사서·도서관"
       ],
       "id": "cleaneye-82971",
@@ -1437,24 +1474,6 @@
     },
     {
       "category": [
-        "청년인턴"
-      ],
-      "id": "alio-308512",
-      "source": "잡알리오",
-      "org": "한국보훈복지의료공단",
-      "title": "[수원보훈요양원] 체험형 청년인턴(장애인) 채용 공고",
-      "hire_type": "청년인턴(체험형)",
-      "status": "모집중",
-      "region": "경기",
-      "headcount": 5,
-      "start": "2026-12-30",
-      "end": "2027-01-13",
-      "url": "https://www.bohun.or.kr/suwon/na/ntt/selectNttInfo.do?mi=37037&bbsId=1768&bbsSysId=suwon&nttSn=192923",
-      "first_seen": "2026-12-30",
-      "focus": false
-    },
-    {
-      "category": [
         "사서·도서관"
       ],
       "id": "nara-403243",
@@ -1527,6 +1546,24 @@
       "url": "https://unojobs.mofa.go.kr/",
       "sticky": true,
       "first_seen": "2026-12-14",
+      "focus": false
+    },
+    {
+      "category": [
+        "청년인턴"
+      ],
+      "id": "alio-308583",
+      "source": "잡알리오",
+      "org": "한국보훈복지의료공단",
+      "title": "[수원보훈요양원] 체험형 청년인턴(장애인) 채용 공고",
+      "hire_type": "청년인턴(체험형)",
+      "status": "모집중",
+      "region": "경기",
+      "headcount": 5,
+      "start": "2026-12-31",
+      "end": "2027-01-14",
+      "url": "https://www.bohun.or.kr/suwon/na/ntt/selectNttInfo.do?mi=37037&bbsId=1768&bbsSysId=suwon&nttSn=192923",
+      "first_seen": "2026-12-31",
       "focus": false
     },
     {
