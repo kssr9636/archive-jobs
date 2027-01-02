@@ -1,8 +1,14 @@
 {
-  "updated_at": "2027-01-01 21:31",
+  "updated_at": "2027-01-02 11:38",
   "sources": [
+    "클린아이 잡플러스",
+    "잡알리오",
+    "나라일터",
     "시·구청 홈페이지",
-    "아트모아"
+    "아트모아",
+    "외교부 국제기구 인턴",
+    "한국관광공사",
+    "한국기록전문가협회"
   ],
   "jobs": [
     {
@@ -1151,6 +1157,25 @@
     },
     {
       "category": [
+        "사서·도서관"
+      ],
+      "id": "city-www.eplib.or.kr/intro/menu/10041/bbs/20002/bbsPostDetail.do?bbsPostIdx=242340",
+      "source": "은평구립도서관",
+      "org": "은평구립도서관",
+      "title": "은평구립도서관 계약직 직원(개관연장사서) 공개경쟁채용 공고(~1/12)",
+      "hire_type": "",
+      "status": "",
+      "region": "서울 은평구",
+      "headcount": "",
+      "start": "2027-01-02",
+      "end": "2027-01-12",
+      "url": "https://www.eplib.or.kr/intro/menu/10041/bbs/20002/bbsPostDetail.do?bbsPostIdx=242340",
+      "sticky": true,
+      "first_seen": "2027-01-02",
+      "focus": false
+    },
+    {
+      "category": [
         "청년인턴"
       ],
       "id": "alio-308428",
@@ -1651,25 +1676,6 @@
       "start": "2026-12-24",
       "end": null,
       "url": "https://www.junggu.seoul.kr/content.do?cmsid=15450&mode=view&cid=1499826863",
-      "sticky": true,
-      "first_seen": "2026-12-26",
-      "focus": false
-    },
-    {
-      "category": [
-        "사서·도서관"
-      ],
-      "id": "city-www.junggu.seoul.kr/content.do?cmsid=15450&mode=view&cid=1498306290",
-      "source": "중구청",
-      "org": "중구청",
-      "title": "어울림도서관 개관시간연장 지원사업 근로자 채용 공고",
-      "hire_type": "",
-      "status": "",
-      "region": "서울 중구",
-      "headcount": "",
-      "start": "2026-12-18",
-      "end": null,
-      "url": "https://www.junggu.seoul.kr/content.do?cmsid=15450&mode=view&cid=1498306290",
       "sticky": true,
       "first_seen": "2026-12-26",
       "focus": false
